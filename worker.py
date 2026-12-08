@@ -8,7 +8,9 @@ SERVER = (sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1", 1111)
 WORKER_ID = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 JOIN_TIMEOUT = 65
 IDLE_TIMEOUT = 60
-ACK_TIMEOUT = 10
+ACK_TIMEOUT = 0.2
+MAX_ACK_TIMEOUT = 1.0 
+MAX_ATTEMPTS = 8 
 
 logfile = None
 
@@ -114,6 +116,42 @@ def validate_packet(addr, worker_id, task_id, attempt,
     return True
 
 
+def wait_for_ack(sock, task_id, sent_attempt, timeout):
+
+    deadline = time.monotonic() + timeout
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return None
+        sock.settimeout(remaining)
+        try:
+            data, addr = sock.recvfrom(65535)
+        except socket.timeout:
+            return None
+        try:
+            version, msg_type, got_task, worker_id, attempt, payload = p.decode_packet(data)
+        except ValueError as e:
+            log(f"DROP invalid packet from {addr}: {e}")
+            continue
+
+        if not validate_packet(addr, worker_id, got_task, attempt):
+            continue
+        log(f"RECV {msg_type.name} task={got_task} worker={worker_id} attempt={attempt}")
+
+        if (msg_type == p.MessageTypes.ACK_RESULT and got_task == task_id
+                and attempt <= sent_attempt):
+            return "ack", None
+        if msg_type == p.MessageTypes.TASK_DISPATCH and got_task != task_id:
+            log(f"task {got_task} arrived before the ACK for task {task_id}; "
+                f"it also acknowledges task {task_id}")
+            return "task", (got_task, attempt, payload)
+        if msg_type == p.MessageTypes.SHUTDOWN:
+            log(f"SHUTDOWN arrived before the ACK for task {task_id}; "
+                f"the server is finished, so task {task_id} is complete")
+            return "shutdown", None
+        log(f"ignored {msg_type.name} task={got_task} attempt={attempt}")
+
+
 def main():
     global logfile
     logfile = open(f"client_{WORKER_ID}.log", "w")
@@ -155,32 +193,43 @@ def main():
             log(f"task {task_id}: {num1} + {num2}")
             result = num1 + num2
 
-            log(f"SEND TASK_RESULT task={task_id} attempt={attempt} result={result}")
+            result_payload = str(result).encode("ascii")
+            outcome = None
+            timeout = ACK_TIMEOUT
 
-            packet = p.create_packet(
-                p.MessageTypes.TASK_RESULT,
-                task_id,
-                WORKER_ID,
-                attempt,
-                str(result).encode("ascii")
-            )
-            sock.settimeout(ACK_TIMEOUT)
-            reply = send_and_wait(
-                sock,
-                packet,
-                p.MessageTypes.ACK_RESULT,
-                expected_task_id=task_id,
-                expected_attempt=attempt
-            )
+            # Attempt_Num on a TASK_RESULT counts this worker's transmissions of the result.
+            # If no ACK arrives in time the result is sent again, waiting twice as long each time.
+            for attempt_no in range(1, MAX_ATTEMPTS + 1):
+                log(f"SEND TASK_RESULT task={task_id} attempt={attempt_no} result={result}")
+                packet = p.create_packet(
+                    p.MessageTypes.TASK_RESULT,
+                    task_id,
+                    WORKER_ID,
+                    attempt_no,
+                    result_payload
+                )
+                sock.sendto(packet, SERVER)
+                outcome = wait_for_ack(sock, task_id, attempt_no, timeout)
+                if outcome is not None:
+                    break
+                log(f"ACK timeout task={task_id} attempt={attempt_no} (waited {timeout:.2f}s)")
+                timeout = min(timeout * 2, MAX_ACK_TIMEOUT)
 
-            if reply is None:
-                log(f"ERROR: ACK timeout task={task_id} attempt={attempt}")
+            if outcome is None:
+                log(f"ERROR: no ACK for task={task_id} after {MAX_ATTEMPTS} attempts")
                 return 1
+
+            kind, reply = outcome
 
             log(f"task {task_id} acknowledged.")
 
 
-            status, reply = receive_next_task(sock)
+            if kind == "ack":
+                status, reply = receive_next_task(sock)
+            elif kind == "task":
+                status = "task"        # the next task arrived before the ACK
+            else:
+                status = "shutdown"
 
             if status == "shutdown":
                 log("Worker shutting down.")

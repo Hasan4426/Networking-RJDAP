@@ -8,6 +8,7 @@ from Protocol import MessageTypes, create_packet, decode_packet
 SERVER_ADDRESS = ("127.0.0.1", 1111)
 JOIN_TIMEOUT = 60
 RESULT_TIMEOUT = 10
+LINGER_TIME = 2  
 WORKER_COUNT = 4
 TASK_COUNT = 1000
 ATTEMPT_NUM = 1
@@ -25,7 +26,10 @@ def receive_message(server, deadline):
             raise TimeoutError("No expected message arrived before the deadline")
         server.settimeout(remaining)
 
-        packet, address = server.recvfrom(65535)
+        try:
+            packet, address = server.recvfrom(65535)
+        except ConnectionResetError:
+            continue
         log(f"RECEIVE from={address} bytes={len(packet)}")
         try:
             message = decode_packet(packet)
@@ -81,6 +85,7 @@ def main():
             worker_ids = sorted(workers)
             completed_tasks = set()
             tasks_per_worker = {worker_id: 0 for worker_id in worker_ids}
+            duplicate_results_dropped = 0
             started = time.monotonic()
 
 
@@ -98,16 +103,22 @@ def main():
                     message, address = receive_message(server, deadline)
                     (version, message_type, received_task_id, received_worker_id,
                      received_attempt, payload) = message
+                    if (message_type == MessageTypes.TASK_RESULT
+                            and received_task_id in completed_tasks
+                            and workers.get(received_worker_id) == address):
+                        duplicate_results_dropped += 1
+                        log(f"DUPLICATE: task {received_task_id} is already complete; "
+                            f"re-sending ACK_RESULT (attempt {received_attempt})")
+                        send_message(server, address, MessageTypes.ACK_RESULT,
+                                     received_task_id, received_worker_id, received_attempt)
+                        continue
                     if address != worker_address or received_worker_id != worker_id:
                         log("DROP: result is not from the assigned worker")
                         continue
                     if message_type != MessageTypes.TASK_RESULT:
                         log("DROP: expected TASK_RESULT")
                         continue
-                    if received_task_id in completed_tasks:
-                        log(f"DROP: duplicate result for task {received_task_id}")
-                        continue
-                    if received_task_id != task_id or received_attempt != ATTEMPT_NUM:
+                    if received_task_id != task_id or received_attempt < 1:
                         log("DROP: wrong task ID or attempt number")
                         continue
                     try:
@@ -123,7 +134,7 @@ def main():
                     tasks_per_worker[worker_id] += 1
                     log(f"Task {task_id} completed: {number_1} + {number_2} = {result}")
                     send_message(server, worker_address, MessageTypes.ACK_RESULT,
-                                 task_id, worker_id, ATTEMPT_NUM)
+                                 task_id, worker_id, received_attempt)
                     break
 
             elapsed = time.monotonic() - started
@@ -133,6 +144,26 @@ def main():
             log(f"Completed {len(completed_tasks)}/{TASK_COUNT} tasks in {elapsed:.3f} seconds")
             for worker_id, count in tasks_per_worker.items():
                 log(f"Worker {worker_id} completed {count} tasks")
+            linger_deadline = time.monotonic() + LINGER_TIME
+            while True:
+                try:
+                    message, address = receive_message(server, linger_deadline)
+                except (TimeoutError, socket.timeout):
+                    break
+                (version, message_type, received_task_id, received_worker_id,
+                 received_attempt, payload) = message
+                if (message_type == MessageTypes.TASK_RESULT
+                        and received_task_id in completed_tasks
+                        and workers.get(received_worker_id) == address):
+                    duplicate_results_dropped += 1
+                    log(f"DUPLICATE: task {received_task_id} is already complete; "
+                        f"re-sending ACK_RESULT and SHUTDOWN (attempt {received_attempt})")
+                    send_message(server, address, MessageTypes.ACK_RESULT,
+                                 received_task_id, received_worker_id, received_attempt)
+                    send_message(server, address, MessageTypes.SHUTDOWN,
+                                 0, received_worker_id, 0)
+
+            log(f"Duplicate results dropped: {duplicate_results_dropped}")
             log("Exchange complete; server closing")
         return 0
 
