@@ -2,7 +2,7 @@ import socket
 import time
 from datetime import datetime
 
-from Protocol import MessageTypes, create_packet, decode_packet
+from Protocol import MessageTypes,FragmentationFlag, create_packet, decode_packet,split_payload,get_fragment_info,reassemble_payload
 
 
 SERVER_ADDRESS = ("127.0.0.1", 1111)
@@ -33,19 +33,91 @@ def receive_message(server, deadline):
             log(f"DROP invalid packet: {error}")
             continue
 
-        version, message_type, task_id, worker_id, attempt_num, payload = message
-        log(f"DECODE type={message_type.name} task={task_id} "
-            f"worker={worker_id} attempt={attempt_num} payload={payload!r}")
-        return message, address
+        (version, message_type, task_id, worker_id, attempt_num,fragmentation_flag, payload )= message
+        if fragmentation_flag == FragmentationFlag.NOT_FRAGMENTED:
+            log(f"DECODE type={message_type.name} "
+                f"task={task_id} worker={worker_id} "
+                f"attempt={attempt_num} payload={payload!r}"
+            )
+            return message, address
 
+        try:
+            first_index,total=get_fragment_info(payload)
+        except ValueError as error:
+            log(f"DROP invalid fragment: {error}")
+            continue
 
-def send_message(server, address, message_type, task_id, worker_id,
-                 attempt_num, payload=b""):
-    packet = create_packet(message_type, task_id, worker_id, attempt_num, payload)
-    server.sendto(packet, address)
-    log(f"SEND to={address} type={message_type.name} task={task_id} "
-        f"worker={worker_id} attempt={attempt_num} bytes={len(packet)} "
-        f"payload={payload!r}")
+        identity = (message_type,task_id,worker_id,attempt_num)
+
+        pieces={first_index:payload}
+
+        log(f"FRAGMENT received {first_index + 1}/{total} "
+            f"for task={task_id}"
+        )
+
+        while len(pieces) < total:
+            remaining = deadline - time.monotonic()
+
+            if remaining <= 0:
+                raise TimeoutError(f"Timed out receiving fragments for task {task_id}")
+
+            server.settimeout(remaining)
+            packet, fragment_address = server.recvfrom(65535)
+
+            try:
+                fragment_message = decode_packet(packet)
+            except ValueError as error:
+                log(f"DROP invalid fragment packet: {error}")
+                continue
+
+            (fragment_version,fragment_type,fragment_task,fragment_worker,fragment_attempt,fragment_flag,fragment_payload) = fragment_message
+            fragment_identity = ( fragment_type,fragment_task,fragment_worker,fragment_attempt)
+
+            if ( fragment_address != address or fragment_identity != identity or fragment_flag != FragmentationFlag.FRAGMENTED):
+                log("DROP: fragment belongs to another message")
+                continue
+
+            try:
+                index, fragment_total= get_fragment_info(fragment_payload)
+            except ValueError as error:
+                log(f"DROP invalid fragment: {error}")
+                continue
+
+            if fragment_total != total:
+                log("DROP: inconsistent fragment count")
+                continue
+
+            if index in pieces:
+                if pieces[index] != fragment_payload:
+                    log("DROP: conflicting duplicate fragment")
+                continue
+
+            pieces[index] = fragment_payload
+
+            log(f"FRAGMENT received {index + 1}/{total} "
+                f"for task={task_id}"
+            )
+
+        payload= reassemble_payload(list(pieces.values()))
+
+        log(f"REASSEMBLED type={message_type.name} "
+            f"task={task_id} payload={payload!r}"
+        )
+
+        complete_message = (version,message_type,task_id,worker_id,attempt_num,fragmentation_flag,payload)
+
+        return complete_message, address
+
+def send_message(server, address, message_type, task_id, worker_id,attempt_num, payload=b""):
+
+    fragments = split_payload(payload)
+    for fragmentation_flag, fragment_payload in fragments:
+        packet = create_packet(message_type, task_id, worker_id, attempt_num, fragment_payload,fragmentation_flag)
+        server.sendto(packet, address)
+        log(f"SEND to={address} type={message_type.name} task={task_id} "
+            f"worker={worker_id} attempt={attempt_num} bytes={len(packet)} "
+            f"payload={payload!r}")
+
 
 
 def main():
@@ -63,7 +135,7 @@ def main():
             deadline = time.monotonic() + JOIN_TIMEOUT
             while len(workers) < WORKER_COUNT:
                 message, address = receive_message(server, deadline)
-                version, message_type, task_id, worker_id, attempt_num, payload = message
+                (version, message_type, task_id, worker_id, attempt_num,fragmentation_flag, payload) = message
                 if (message_type != MessageTypes.WORKER_JOIN or task_id != 0
                         or worker_id <= 0 or payload != b""):
                     log("DROP: expected a valid WORKER_JOIN")
@@ -90,14 +162,14 @@ def main():
                 number_1, number_2 = task_id, 100
                 expected_result = number_1 + number_2
                 task_payload = f"{number_1},{number_2}".encode("ascii")
-                send_message(server, worker_address, MessageTypes.TASK_DISPATCH,
-                             task_id, worker_id, ATTEMPT_NUM, task_payload)
+                send_message(server, worker_address, MessageTypes.TASK_DISPATCH,task_id, worker_id, ATTEMPT_NUM, task_payload)
+
 
                 deadline = time.monotonic() + RESULT_TIMEOUT
                 while True:
                     message, address = receive_message(server, deadline)
-                    (version, message_type, received_task_id, received_worker_id,
-                     received_attempt, payload) = message
+                    (version, message_type, received_task_id, received_worker_id,received_attempt,fragmentation_flag, payload) = message
+
                     if address != worker_address or received_worker_id != worker_id:
                         log("DROP: result is not from the assigned worker")
                         continue
