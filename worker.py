@@ -20,63 +20,149 @@ def log(text):
         logfile.write(line + "\n")
         logfile.flush()
 
+def send_message(sock, message_type, task_id, attempt_num, payload=b""):
+    fragments = p.split_payload(payload)
+    for fragmentation_flag, fragment_payload in fragments:
+        packet = p.create_packet(message_type,task_id,WORKER_ID,attempt_num,fragment_payload,fragmentation_flag)
 
-def send_and_wait(sock, packet, expected_type, expected_task_id=None, expected_attempt=None):
-    deadline = time.monotonic() + sock.gettimeout()
-    sock.sendto(packet, SERVER)
+        sock.sendto(packet, SERVER)
+
+        log(f"SEND {message_type.name} "
+            f"task={task_id} "
+            f"flag={fragmentation_flag.name} "
+            f"bytes={len(packet)}"
+        )
+
+def receive_message(sock,deadline,expected_task_id=None,expected_attempt=None):
     while True:
         remaining = deadline - time.monotonic()
+
         if remaining <= 0:
             return None
+
         sock.settimeout(remaining)
+
         try:
             data, addr = sock.recvfrom(65535)
         except socket.timeout:
             return None
+
         try:
-            version, msg_type, task_id, worker_id, attempt, payload = p.decode_packet(data)
-        except ValueError as e:
-            log(f"DROP invalid packet from {addr}: {e}")
+            message = p.decode_packet(data)
+        except ValueError as error:
+            log(f"DROP invalid packet from {addr}: {error}")
             continue
-        
 
-        if not validate_packet(
-            addr, worker_id, task_id, attempt,
-            expected_task_id, expected_attempt
-        ):
+        (version,msg_type,task_id,worker_id,attempt,fragmentation_flag,payload) = message
+
+        if not validate_packet(addr,worker_id,task_id,attempt,expected_task_id,expected_attempt):
             continue
-        
-        log(f"RECV {msg_type.name} task={task_id} worker={worker_id}")
-        if msg_type == expected_type:
-            return task_id, attempt, payload
-        log(f"ignored {msg_type.name} (waiting for {expected_type.name})")
 
+        if fragmentation_flag == p.FragmentationFlag.NOT_FRAGMENTED:
+            log(f"RECV {msg_type.name} task={task_id}")
+            return msg_type, task_id, attempt, payload
+
+        try:
+            first_index, total = p.get_fragment_info(payload)
+        except ValueError as error:
+            log(f"DROP invalid fragment: {error}")
+            continue
+
+        identity = (msg_type,task_id,worker_id,attempt)
+
+        pieces = {first_index: payload}
+
+        log( f"FRAGMENT received {first_index + 1}/{total} "
+            f"for task={task_id}"
+        )
+
+        while len(pieces) < total:
+            remaining = deadline - time.monotonic()
+
+            if remaining <= 0:
+                log(f"ERROR: incomplete message for task={task_id}")
+                return None
+
+            sock.settimeout(remaining)
+
+            try:
+                data, fragment_addr = sock.recvfrom(65535)
+            except socket.timeout:
+                return None
+
+            try:
+                fragment_message = p.decode_packet(data)
+            except ValueError as error:
+                log(f"DROP invalid fragment: {error}")
+                continue
+
+            (fragment_version,fragment_type,fragment_task,fragment_worker,fragment_attempt,fragment_flag,fragment_payload) = fragment_message
+
+            fragment_identity = (fragment_type,fragment_task,fragment_worker,fragment_attempt )
+
+            if (fragment_addr != addr or fragment_identity != identity  or fragment_flag != p.FragmentationFlag.FRAGMENTED):
+                log("DROP: fragment belongs to another message")
+                continue
+
+            if not validate_packet(fragment_addr, fragment_worker,fragment_task,fragment_attempt,expected_task_id,expected_attempt):
+                continue
+
+            try:
+                index, fragment_total = p.get_fragment_info(fragment_payload)
+            except ValueError as error:
+                log(f"DROP invalid fragment: {error}")
+                continue
+
+            if fragment_total != total:
+                log("DROP: inconsistent fragment count")
+                continue
+
+            if index in pieces:
+                if pieces[index] != fragment_payload:
+                    log("DROP: conflicting duplicate fragment")
+                continue
+
+            pieces[index] = fragment_payload
+
+            log(f"FRAGMENT received {index + 1}/{total} "
+                f"for task={task_id}"
+            )
+
+        payload = p.reassemble_payload(list(pieces.values()))
+
+        log(f"REASSEMBLED {msg_type.name} task={task_id}")
+
+        return msg_type, task_id, attempt, payload
+
+def send_and_wait(sock, message_type, task_id,attempt_num,payload, expected_type, expected_task_id=None, expected_attempt=None):
+    deadline = time.monotonic() + sock.gettimeout()
+    send_message(sock,message_type,task_id,attempt_num,payload)
+
+    while True:
+        reply = receive_message( sock,deadline,expected_task_id,expected_attempt)
+
+        if reply is None:
+            return None
+
+        received_type, received_task, received_attempt, received_payload = reply
+
+        if received_type == expected_type:
+            return received_task, received_attempt, received_payload
+
+        log( f"ignored {received_type.name}; "
+            f"waiting for {expected_type.name}"
+        )
 
 def receive_next_task(sock):
     deadline = time.monotonic() + IDLE_TIMEOUT
     while True:
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
+        reply = receive_message(sock, deadline)
+
+        if reply is None:
             log("Idle timeout.")
             return "timeout", None
-        sock.settimeout(remaining)
-        try:
-            data, addr = sock.recvfrom(65535)
-        except socket.timeout:
-            log("Idle timeout.")
-            return "timeout", None
-        try:
-            version, msg_type, task_id, worker_id, attempt, payload = (
-                p.decode_packet(data)
-            )
-        except ValueError as e:
-            log(f"DROP invalid packet from {addr}: {e}")
-            continue
 
-
-        if not validate_packet(addr, worker_id, task_id, attempt):
-            continue
-        log(f"RECV {msg_type.name} task={task_id} worker={worker_id}")
+        msg_type, task_id, attempt, payload = reply
 
         if msg_type == p.MessageTypes.SHUTDOWN:
             log("Server requested shutdown.")
@@ -84,12 +170,10 @@ def receive_next_task(sock):
 
         if msg_type == p.MessageTypes.TASK_DISPATCH:
             return "task", (task_id, attempt, payload)
+
         log(f"ignored {msg_type.name}")
 
-
-def validate_packet(addr, worker_id, task_id, attempt,
-                    expected_task_id=None, expected_attempt=None):
-
+def validate_packet(addr, worker_id, task_id, attempt,expected_task_id=None, expected_attempt=None):
 
     expected_ip = socket.gethostbyname(SERVER[0])
     if addr[0] != expected_ip or addr[1] != SERVER[1]:
@@ -125,15 +209,7 @@ def main():
     try:
 
         log("SEND WORKER_JOIN")
-        join = p.create_packet(
-            p.MessageTypes.WORKER_JOIN, 0, WORKER_ID, 1
-        )
-
-        reply = send_and_wait(
-            sock,
-            join,
-            p.MessageTypes.TASK_DISPATCH
-        )
+        reply = send_and_wait(sock,p.MessageTypes.WORKER_JOIN,0,1,b"",p.MessageTypes.TASK_DISPATCH)
 
         if reply is None:
             log("ERROR: JOIN timeout.")
@@ -157,21 +233,10 @@ def main():
 
             log(f"SEND TASK_RESULT task={task_id} attempt={attempt} result={result}")
 
-            packet = p.create_packet(
-                p.MessageTypes.TASK_RESULT,
-                task_id,
-                WORKER_ID,
-                attempt,
-                str(result).encode("ascii")
-            )
             sock.settimeout(ACK_TIMEOUT)
-            reply = send_and_wait(
-                sock,
-                packet,
-                p.MessageTypes.ACK_RESULT,
-                expected_task_id=task_id,
-                expected_attempt=attempt
-            )
+
+            reply = send_and_wait(sock,p.MessageTypes.TASK_RESULT,task_id,attempt,str(result).encode("ascii"),p.MessageTypes.ACK_RESULT,expected_task_id=task_id,
+                                  expected_attempt=attempt)
 
             if reply is None:
                 log(f"ERROR: ACK timeout task={task_id} attempt={attempt}")
