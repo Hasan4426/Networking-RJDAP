@@ -25,7 +25,13 @@ def log(text):
         logfile.write(line + "\n")
         logfile.flush()
 
+def compute_task(task_id, number, iterations):
+    result = number
 
+    for i in range(iterations):
+        result += task_id
+
+    return result
 def send_message(sock, message_type, task_id, attempt_num, payload=b""):
     fragments = p.split_payload(payload)
     for fragmentation_flag, fragment_payload in fragments:
@@ -290,19 +296,24 @@ def main():
 
         task_id, attempt, payload = reply
 
-
         while True:
 
             try:
-                num1, num2 = (
+                number, iterations = (
                     int(x) for x in payload.decode("ascii").split(",")
                 )
-            except ValueError:
+
+                if iterations < 1 or iterations > 10000:
+                    raise ValueError("Invalid number of iterations")
+
+            except (UnicodeDecodeError, ValueError):
                 log(f"Bad TASK_DISPATCH payload: {payload!r}")
                 return 1
 
-            log(f"task {task_id}: {num1} + {num2}")
-            result = num1 + num2
+            log(f"task {task_id}: starting at {number}, "
+                f"adding task ID {task_id} {iterations} times")
+
+            result = compute_task(task_id, number, iterations)
 
             result_payload = str(result).encode("ascii")
             outcome = None

@@ -17,6 +17,7 @@ TASK_COUNT = 1000
 MAX_TASK_ATTEMPTS = 8
 
 
+
 def log(message):
     timestamp = datetime.now().astimezone().isoformat(timespec="milliseconds")
     print(f"[{timestamp}] {message}", flush=True)
@@ -146,6 +147,13 @@ def select_worker(worker_ids, suspected, start_index, previous_worker=None):
             return worker_id
     return None
 
+def compute_task(task_id, number, iterations):
+    result = number
+
+    for i in range(iterations):
+        result += task_id
+
+    return result
 
 def main():
 
@@ -191,11 +199,13 @@ def main():
             assignment_history = {}
             started = time.monotonic()
 
-
             for task_id in range(1, TASK_COUNT + 1):
-                number_1, number_2 = task_id, 100
-                expected_result = number_1 + number_2
-                task_payload = f"{number_1},{number_2}".encode("ascii")
+                number = 100
+                iterations = 5
+
+                expected_result = compute_task(task_id, number, iterations)
+                task_payload = f"{number},{iterations}".encode("ascii")
+
                 assignment_history[task_id] = {}
                 previous_worker = None
                 start_index = (task_id - 1) % len(worker_ids)
@@ -271,10 +281,13 @@ def main():
 
                         completed_tasks.add(task_id)
                         tasks_per_worker[worker_id] += 1
-                        log(f"Task {task_id} completed: {number_1} + {number_2} = {result}")
+                        log(f"Task {task_id} completed: start={number}, "
+                            f"task_id={task_id}, iterations={iterations}, result={result}")
                         send_message(server, worker_address, MessageTypes.ACK_RESULT,
                                      task_id, worker_id, received_attempt)
                         break
+
+
                     if task_id in completed_tasks:
                         break
                 else:

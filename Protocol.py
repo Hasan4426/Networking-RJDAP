@@ -2,11 +2,11 @@ import struct
 import zlib
 from enum import IntEnum
 
-Max_Packet_Size=512
-VERSION=1
-Header_Format="!BBIHBBI"
-Header_Size=struct.calcsize(Header_Format)
-Max_Payload_Size=Max_Packet_Size-Header_Size
+MAX_PACKET_SIZE = 512
+VERSION = 1
+HEADER_FORMAT = "!BBIHBBI"
+HEADER_SIZE = struct.calcsize(HEADER_FORMAT)
+MAX_PAYLOAD_SIZE = MAX_PACKET_SIZE - HEADER_SIZE
 
 class MessageTypes(IntEnum):
     WORKER_JOIN=1
@@ -22,7 +22,8 @@ class FragmentationFlag(IntEnum):
 
 FRAG_FORMAT="!HH"
 FRAG_HEADER_SIZE=struct.calcsize(FRAG_FORMAT)
-MAX_FRAG_DATA_SIZE=Max_Payload_Size-FRAG_HEADER_SIZE
+MAX_FRAG_DATA_SIZE=MAX_PAYLOAD_SIZE-FRAG_HEADER_SIZE
+MAX_FRAGMENTS=65535
 
 def calculate_checksum(payload: bytes)->int:
     return zlib.crc32(payload) & 0xFFFFFFFF
@@ -32,26 +33,32 @@ def create_packet(message_type,Task_id,worker_id,attempt_num,payload=b"" ,fragme
     if not isinstance(payload,bytes):
         raise TypeError("Payload must be bytes")
 
-    if len(payload)>Max_Payload_Size:
-        raise ValueError(f"Payload exceeds {Max_Payload_Size} bytes")
+    if len(payload)>MAX_PAYLOAD_SIZE:
+        raise ValueError(f"Payload exceeds {MAX_PAYLOAD_SIZE} bytes")
+
+    message_type = MessageTypes(message_type)
+    fragmentation_flag = FragmentationFlag(fragmentation_flag)
 
     checksum=calculate_checksum(payload)
 
-    header= struct.pack(Header_Format, VERSION,int(message_type),Task_id,worker_id,attempt_num,int(fragmentation_flag),checksum)
+    header= struct.pack(HEADER_FORMAT, VERSION,int(message_type),Task_id,worker_id,attempt_num,int(fragmentation_flag),checksum)
 
     return header+ payload
 
 def decode_packet(packet):
-    if len(packet) < Header_Size:
+    if not isinstance(packet, bytes):
+        raise TypeError("Packet must be bytes")
+
+    if len(packet) < HEADER_SIZE:
         raise ValueError("Packet is too short")
 
-    if len(packet) > Max_Packet_Size:
+    if len(packet) > MAX_PACKET_SIZE:
         raise ValueError("packet exceeds 512 bytes")
 
-    header=packet[:Header_Size]
-    payload=packet[Header_Size:]
+    header=packet[:HEADER_SIZE]
+    payload=packet[HEADER_SIZE:]
 
-    (version,message_type, Task_id, worker_id, attempt_num,fragmentation_flag, received_checksum)=struct.unpack(Header_Format,header)
+    (version,message_type, Task_id, worker_id, attempt_num,fragmentation_flag, received_checksum)=struct.unpack(HEADER_FORMAT,header)
 
     if version != VERSION:
         raise ValueError(f"Unsupported protocol version: {version}")
@@ -62,20 +69,20 @@ def decode_packet(packet):
     expected_checksum=calculate_checksum(payload)
 
     if received_checksum != expected_checksum:
-        raise ValueError("checksum mismatch")
+        raise ValueError("Checksum mismatch")
 
     return(version, message_type, Task_id, worker_id, attempt_num,fragmentation_flag, payload)
 
 
-def split_payload(payload: bytes) -> list[bytes]:
+def split_payload(payload: bytes) -> list[tuple[FragmentationFlag, bytes]]:
     if not isinstance(payload, bytes):
         raise TypeError("Payload must be bytes")
-    if len(payload) <= Max_Payload_Size:
+    if len(payload) <= MAX_PAYLOAD_SIZE:
         return [(FragmentationFlag.NOT_FRAGMENTED, payload)]
 
     total_fragments=max(1,(len(payload)+MAX_FRAG_DATA_SIZE-1)//MAX_FRAG_DATA_SIZE)
 
-    if total_fragments > 65535:
+    if total_fragments > MAX_FRAGMENTS:
         raise ValueError("Payload requires too many fragments")
 
     fragments = []
@@ -93,15 +100,18 @@ def split_payload(payload: bytes) -> list[bytes]:
     return fragments
 
 def get_fragment_info(fragment: bytes):
-    if len(fragment) < FRAG_HEADER_SIZE:
+    if not isinstance(fragment, bytes):
+        raise TypeError("Fragment must be bytes")
+
+    if len(fragment) <= FRAG_HEADER_SIZE:
         raise ValueError("Fragment is too short")
 
-    index, total = struct.unpack(
-        FRAG_FORMAT,
-        fragment[:FRAG_HEADER_SIZE]
-    )
+    if len(fragment) > MAX_PAYLOAD_SIZE:
+        raise ValueError("Fragment exceeds maximum packet payload")
 
-    if total == 0 or index >= total:
+    index, total = struct.unpack(FRAG_FORMAT,fragment[:FRAG_HEADER_SIZE])
+
+    if total <2 or index >= total:
         raise ValueError("Invalid fragment index or total")
 
     fragment_data = fragment[FRAG_HEADER_SIZE:]
@@ -119,16 +129,10 @@ def reassemble_payload(fragments: list[bytes]) -> bytes:
         expected_total = None
 
         for fragment in fragments:
-            if len(fragment)< FRAG_HEADER_SIZE:
-                raise ValueError("Fragment is too short")
-            index,total=struct.unpack(FRAG_FORMAT,fragment[:FRAG_HEADER_SIZE])
+
+            index, total = get_fragment_info(fragment)
+
             fragment_data = fragment[FRAG_HEADER_SIZE:]
-
-            if total == 0 or index >= total:
-                raise ValueError("Invalid fragment index or total")
-
-            if len(fragment_data) > MAX_FRAG_DATA_SIZE:
-                raise ValueError("Fragment data exceeds maximum size")
 
             if expected_total is None:
                 expected_total = total
@@ -144,5 +148,9 @@ def reassemble_payload(fragments: list[bytes]) -> bytes:
 
         if len(pieces) != expected_total:
                 raise ValueError("Missing fragments")
+
+        for index in range(expected_total - 1):
+            if len(pieces[index]) != MAX_FRAG_DATA_SIZE:
+                raise ValueError("Invalid fragment size")
 
         return b"".join(pieces[index] for index in range(expected_total))
