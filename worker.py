@@ -83,13 +83,13 @@ def receive_message(sock,deadline,expected_task_id=None,expected_attempt=None):
         identity = (msg_type,task_id,worker_id,attempt)
 
         pieces = {first_index: payload}
-
+        fragment_deadline = time.monotonic() + 2.0
         log( f"FRAGMENT received {first_index + 1}/{total} "
             f"for task={task_id}"
         )
 
         while len(pieces) < total:
-            remaining = deadline - time.monotonic()
+            remaining = fragment_deadline - time.monotonic()
 
             if remaining <= 0:
                 log(f"ERROR: incomplete message for task={task_id}")
