@@ -1,3 +1,4 @@
+import os
 import socket
 import time
 from datetime import datetime
@@ -9,7 +10,11 @@ SERVER_ADDRESS = ("127.0.0.1", 1111)
 HEARTBEAT_TIMEOUT = 3.0
 JOIN_TIMEOUT = 60
 RESULT_TIMEOUT = 0.5
-LINGER_TIME = 2
+LINGER_TIME = 8
+ACK_DELAY_SECONDS = float(os.environ.get("ACK_DELAY_SECONDS", "0.0"))
+ACK_DROP_COUNT = int(os.environ.get("ACK_DROP_COUNT", "0"))
+DROP_ACK_HOLD_SECONDS = float(os.environ.get("DROP_ACK_HOLD_SECONDS", "0.30"))
+ack_attempt_count = 0
 SHUTDOWN_SEND_COUNT = 3
 SHUTDOWN_RETRY_INTERVAL = 0.15
 WORKER_COUNT = 4
@@ -140,6 +145,27 @@ def send_message(server, address, message_type, task_id, worker_id,attempt_num, 
 
 
 
+def send_ack(server, address, task_id, worker_id, attempt_num):
+    """Send ACK_RESULT, optionally injecting loss/delay for reliability tests."""
+    global ack_attempt_count
+    ack_attempt_count += 1
+
+    if ack_attempt_count <= ACK_DROP_COUNT:
+        log(f"TEST: intentionally dropped ACK_RESULT task={task_id} "
+            f"worker={worker_id} attempt={attempt_num}")
+        # Allow the worker's ACK timer to expire and trigger a result retry.
+        time.sleep(DROP_ACK_HOLD_SECONDS)
+        return
+
+    if ACK_DELAY_SECONDS > 0:
+        log(f"TEST: delaying ACK_RESULT task={task_id} by "
+            f"{ACK_DELAY_SECONDS * 1000:.0f} ms")
+        time.sleep(ACK_DELAY_SECONDS)
+
+    send_message(server, address, MessageTypes.ACK_RESULT,
+                 task_id, worker_id, attempt_num)
+
+
 def select_worker(worker_ids, suspected, start_index, previous_worker=None):
     for offset in range(len(worker_ids)):
         worker_id = worker_ids[(start_index + offset) % len(worker_ids)]
@@ -252,14 +278,14 @@ def main():
                             duplicate_results_dropped += 1
                             log(f"DUPLICATE: task {received_task_id} is already complete; "
                                 f"re-sending ACK_RESULT (attempt {received_attempt})")
-                            send_message(server, address, MessageTypes.ACK_RESULT,
-                                         received_task_id, received_worker_id, received_attempt)
+                            send_ack(server, address, received_task_id,
+                                     received_worker_id, received_attempt)
                             continue
                         if (message_type == MessageTypes.TASK_RESULT and received_task_id == task_id
                                 and received_attempt < attempt_num):
                             log(f"LATE RESULT: task={task_id} worker={received_worker_id} attempt={received_attempt}")
-                            send_message(server, address, MessageTypes.ACK_RESULT,
-                                         task_id, received_worker_id, received_attempt)
+                            send_ack(server, address, task_id,
+                                     received_worker_id, received_attempt)
                             continue
                         if address != worker_address or received_worker_id != worker_id:
                             log("DROP: result is not from the assigned worker")
@@ -283,8 +309,8 @@ def main():
                         tasks_per_worker[worker_id] += 1
                         log(f"Task {task_id} completed: start={number}, "
                             f"task_id={task_id}, iterations={iterations}, result={result}")
-                        send_message(server, worker_address, MessageTypes.ACK_RESULT,
-                                     task_id, worker_id, received_attempt)
+                        send_ack(server, worker_address, task_id,
+                                 worker_id, received_attempt)
                         break
 
 
@@ -322,8 +348,8 @@ def main():
                     duplicate_results_dropped += 1
                     log(f"DUPLICATE: task {received_task_id} is already complete; "
                         f"re-sending ACK_RESULT and SHUTDOWN (attempt {received_attempt})")
-                    send_message(server, address, MessageTypes.ACK_RESULT,
-                                 received_task_id, received_worker_id, received_attempt)
+                    send_ack(server, address, received_task_id,
+                             received_worker_id, received_attempt)
                     send_message(server, address, MessageTypes.SHUTDOWN,
                                  0, received_worker_id, 0)
 
