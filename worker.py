@@ -250,11 +250,13 @@ def wait_for_ack(sock, task_id, sent_attempt, timeout):
             log(f"task {got_task} arrived before the ACK for task {task_id}; "
                 f"it also acknowledges task {task_id}")
             return "task", (got_task, attempt, payload)
-        if msg_type == p.MessageTypes.SHUTDOWN:
-            log(f"SHUTDOWN arrived before the ACK for task {task_id}; "
-                f"the server is finished, so task {task_id} is complete")
+        if (msg_type == p.MessageTypes.SHUTDOWN
+                and got_task == 0 and attempt == 0):
+            log(f"IMPLICIT ACK: valid SHUTDOWN confirms task {task_id}; "
+                "the server has finished")
             return "shutdown", None
         log(f"ignored {msg_type.name} task={got_task} attempt={attempt}")
+
 
 
 def send_heartbeats(sock, stop):
@@ -336,7 +338,12 @@ def main():
 
             kind, reply = outcome
 
-            log(f"task {task_id} acknowledged.")
+            if kind == "ack":
+                log(f"task {task_id} acknowledged explicitly.")
+            elif kind == "task":
+                log(f"IMPLICIT ACK: newer task {reply[0]} confirms task {task_id}.")
+            else:
+                log(f"IMPLICIT ACK: shutdown confirms task {task_id}.")
 
 
             if kind == "ack":
@@ -358,7 +365,7 @@ def main():
                 return 1
 
             task_id, attempt, payload = reply
-
+            
     except OSError as e:
         log(f"Network error: {e}")
         return 1
