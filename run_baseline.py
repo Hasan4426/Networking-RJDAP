@@ -26,20 +26,20 @@ def stop_process(process):
 
 def verify_logs(folder):
     server_text = read_log(folder / "server.log")
-    completed = re.findall(r"Task (\d+) completed: (-?\d+) \+ (-?\d+) = (-?\d+)", server_text)
+    completed = re.findall(r"Task (\d+) completed: start=(-?\d+), task_id=(\d+), iterations=(\d+), result=(-?\d+)", server_text)
     expected = list(range(1, 1001))
     if [int(row[0]) for row in completed] != expected:
         raise RuntimeError("Server must complete tasks 1..1000 exactly once and in order")
-    if any(int(a) != int(task) or int(b) != 100 or int(answer) != int(a) + int(b)
-           for task, a, b, answer in completed):
+    if any(int(a) != 100 or int(b) != int(task) or int(c) != 5 or int(answer) != int(a) + int(b)*int(c)
+           for task, a, b, c, answer in completed):
         raise RuntimeError("Incorrect task inputs or result")
     for worker_id in range(1, 5):
         text = read_log(folder / f"worker_{worker_id}.log")
         assigned = list(range(worker_id, 1001, 4))
-        executions = re.findall(r"\| task (\d+): (-?\d+) \+ (-?\d+)", text)
+        executions = re.findall(r"\| task (\d+): starting at (-?\d+), adding task ID (\d+) (\d+) times", text)
         if [int(row[0]) for row in executions] != assigned:
             raise RuntimeError(f"Worker {worker_id}: missing, duplicate, or incorrectly assigned executions")
-        if any(int(a) != int(task) or int(b) != 100 for task, a, b in executions):
+        if any(int(a) != 100 or int(b) != int(task) or int(c) != 5 for task, a, b, c in executions):
             raise RuntimeError(f"Worker {worker_id}: incorrect inputs")
         acks = [int(task) for task in re.findall(r"\| task (\d+) acknowledged\.", text)]
         if acks != assigned or "Worker shutting down." not in text:
