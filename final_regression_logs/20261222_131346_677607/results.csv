@@ -1,0 +1,4 @@
+scenario,status,task_completion_ms,reason
+lost_join,PASS,259.0,First JOIN dropped; retry registered Worker 1; all 1000 tasks passed
+lost_shutdown,PASS,293.0,First SHUTDOWN dropped; Worker 1 exited normally; all 1000 tasks passed
+idle_accuracy,PASS,402.0,Controlled idle wait measured; final metrics cross-checked; all 1000 tasks passed
