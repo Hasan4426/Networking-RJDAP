@@ -11,7 +11,6 @@ HEARTBEAT_TIMEOUT = 3.0
 JOIN_TIMEOUT = 60
 RESULT_TIMEOUT = 0.5
 LINGER_TIME = 8
-# The experiment script overrides these through environment variables.
 ACK_DELAY_SECONDS = float(os.environ.get("ACK_DELAY_SECONDS", "0.0"))
 ACK_DROP_COUNT = int(os.environ.get("ACK_DROP_COUNT", "0"))
 DROP_ACK_HOLD_SECONDS = float(os.environ.get("DROP_ACK_HOLD_SECONDS", "0.30"))
