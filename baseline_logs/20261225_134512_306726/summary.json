@@ -1,0 +1,14 @@
+{
+  "scenario": "Local baseline: four workers, 1000 sequential tasks, no injected impairment",
+  "status": "PASS",
+  "requested_runs": 1,
+  "completed_runs": 1,
+  "passed_runs": 1,
+  "timing_definition": "task_completion_ms: server-reported task-loop duration (1 ms reporting precision); duration_ms: total process startup through shutdown",
+  "successful_task_completion_ms": {
+    "min": 267.0,
+    "median": 267.0,
+    "max": 267.0
+  },
+  "notes": "No pcap capture. Log checks apply to the current server/worker output format."
+}

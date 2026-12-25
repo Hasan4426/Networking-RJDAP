@@ -41,7 +41,7 @@ def verify_logs(folder):
             raise RuntimeError(f"Worker {worker_id}: missing, duplicate, or incorrectly assigned executions")
         if any(int(a) != 100 or int(b) != int(task) or int(c) != 5 for task, a, b, c in executions):
             raise RuntimeError(f"Worker {worker_id}: incorrect inputs")
-        acks = [int(task) for task in re.findall(r"\| task (\d+) acknowledged\.", text)]
+        acks = [int(task) for task in re.findall(r"\| task (\d+) acknowledged(?: explicitly)?\.", text)]
         if acks != assigned or "Worker shutting down." not in text:
             raise RuntimeError(f"Worker {worker_id}: missing acknowledgments or shutdown")
     timing = re.search(r"Completed 1000/1000 tasks in ([0-9.]+) seconds", server_text)

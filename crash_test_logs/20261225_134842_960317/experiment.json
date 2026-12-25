@@ -1,0 +1,17 @@
+{
+  "scenario": "Worker Crash",
+  "source_sha256": {
+    "Protocol.py": "3cee41749b7b2e775245272713947a2d192fb5d594aa831825b3f884d11f4ee7",
+    "server.py": "8697a4b29fdfa197d7632c58470c805687f34b37da080ad38fcaf3b308ed3755",
+    "worker.py": "91763258e5459e0c2306c8432cafa5ac792c3ad92e8c527219c4c2cccbbd17ce"
+  },
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32",
+  "crash_task": 161,
+  "simulated_work_seconds": 0.015,
+  "crash_gate_seconds": 0.35,
+  "worker_1_idle": "Partial last completed snapshot; not final",
+  "time_definition": "Server task-loop wall time in ms; excludes startup and linger",
+  "capture": "Manual Wireshark, if selected; capture validity requires inspection",
+  "runs": 1
+}

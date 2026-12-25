@@ -74,7 +74,7 @@ def idle_verify(text, worker):
         if not match:
             continue
         t, msg = ms(match[1]), match[2]
-        if msg.startswith(f"Worker {worker} starting,") or re.fullmatch(r"task \d+ acknowledged\.", msg):
+        if msg.startswith(f"Worker {worker} starting,") or re.fullmatch(r"task \d+ acknowledged(?: explicitly)?\.", msg):
             start = t
         elif msg.startswith(f"METRIC_SNAPSHOT worker_id={worker} "):
             require(start is not None, f"Worker {worker}: snapshot has no waiting start")
