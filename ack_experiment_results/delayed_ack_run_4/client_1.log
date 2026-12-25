@@ -1,0 +1,14 @@
+14:37:51.966 | Worker 1 starting, server = ('127.0.0.1', 1111)
+14:37:51.966 | JOIN retry=1
+14:37:51.967 | SEND WORKER_JOIN task=0 flag=NOT_FRAGMENTED bytes=14
+14:37:51.996 | RECV TASK_DISPATCH task=1
+14:37:51.996 | METRIC_SNAPSHOT worker_id=1 worker_idle_time_ms=29.465
+14:37:51.996 | task 1: starting at 100, adding task ID 1 5 times
+14:37:51.996 | SEND TASK_RESULT task=1 attempt=1 retry=1 result=105
+14:37:51.996 | SEND TASK_RESULT task=1 flag=NOT_FRAGMENTED bytes=17
+14:37:51.996 | RECV ACK_RESULT task=1
+14:37:51.996 | RECV ACK_RESULT task=1 worker=1 attempt=1
+14:37:51.996 | task 1 acknowledged explicitly.
+14:37:52.972 | SEND HEARTBEAT worker=1
+14:37:52.972 | Network error: [WinError 10054] An existing connection was forcibly closed by the remote host
+14:37:52.991 | METRIC worker_id=1 worker_idle_time_ms=29.465
