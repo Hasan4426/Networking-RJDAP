@@ -1,0 +1,17 @@
+{
+  "source_sha256": {
+    "Protocol.py": "3cee41749b7b2e775245272713947a2d192fb5d594aa831825b3f884d11f4ee7",
+    "server.py": "6613abd6c1c3ad99ad8b63e66056b99a3cb36f619b2da4fc0383424d1111ecba",
+    "worker.py": "3424d32e375610497f35cd50ed03ca798ce05baedea299ad3ce4473dbbfdd509",
+    "run_baseline.py": "4274b6064ac4e915c56e7ccb978940176f1612aa9c2b768a25ad576510399e48"
+  },
+  "platform": "win32",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "scenarios": [
+    "lost_join",
+    "lost_shutdown",
+    "idle_accuracy"
+  ],
+  "injection": "temporary copies only",
+  "idle_check": "750 ms pre-dispatch wait; monotonic snapshots; timestamp cross-check"
+}

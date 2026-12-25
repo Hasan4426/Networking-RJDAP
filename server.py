@@ -123,7 +123,11 @@ def receive_message(server, deadline, workers=None, last_seen=None, suspected=No
                 f"for task={task_id}"
             )
 
-        payload= reassemble_payload(list(pieces.values()))
+        try:
+            payload = reassemble_payload(list(pieces.values()))
+        except ValueError as error:
+            log(f"DROP invalid fragmented message for task={task_id}: {error}")
+            continue
 
         log(f"REASSEMBLED type={message_type.name} "
             f"task={task_id} payload={payload!r}"
