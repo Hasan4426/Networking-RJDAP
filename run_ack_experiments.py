@@ -219,6 +219,13 @@ def run_one(label: str, ack_delay: float, ack_drop_count: int) -> tuple[bool, di
                 and metrics["dropped_task_check"] == "PASS"
             )
             metrics["dropped_ack_evidence"] = "PASS" if evidence_ok else "INCOMPLETE - inspect logs"
+        elif ack_delay == 0:
+            clean = (
+                metrics["worker_ack_timeouts_and_retries"] == "0"
+                and metrics["duplicate_results_suppressed"] == "0"
+            )
+            metrics["baseline_check"] = "PASS" if clean else "FAIL - retries or duplicates seen"
+            evidence_ok = clean
         else:
             delayed_count = len(re.findall(r"delaying ACK_RESULT.*150 ms", server_text))
             retries = int(metrics["worker_ack_timeouts_and_retries"])
@@ -255,9 +262,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run ACK tests with server.py and worker.py.")
     parser.add_argument("--drop-only", action="store_true", help="Run only the dropped-ACK experiment.")
     parser.add_argument("--delayed-only", action="store_true", help="Run five 150 ms delayed-ACK experiments.")
+    parser.add_argument("--baseline-only", action="store_true", help="Run only the no-fault baseline.")
     args = parser.parse_args()
-    if args.drop_only and args.delayed_only:
-        parser.error("Choose either --drop-only or --delayed-only, not both.")
+    if args.drop_only + args.delayed_only + args.baseline_only > 1:
+        parser.error("Choose only one of --baseline-only, --drop-only or --delayed-only.")
 
     require_files()
     RESULTS_DIR.mkdir(exist_ok=True)
@@ -268,11 +276,15 @@ def main() -> int:
     print(f"Results folder: {RESULTS_DIR}")
 
     results: list[tuple[str, bool, dict[str, str]]] = []
-    if not args.delayed_only:
+    if not (args.drop_only or args.delayed_only):
+        ok, metrics = run_one("baseline", ack_delay=0.0, ack_drop_count=0)
+        results.append(("Baseline", ok, metrics))
+
+    if not (args.delayed_only or args.baseline_only):
         ok, metrics = run_one("dropped_ack", ack_delay=0.0, ack_drop_count=1)
         results.append(("Dropped ACK", ok, metrics))
 
-    if not args.drop_only:
+    if not (args.drop_only or args.baseline_only):
         for run_number in range(1, 6):
             label = f"delayed_ack_run_{run_number}"
             ok, metrics = run_one(label, ack_delay=0.15, ack_drop_count=0)
