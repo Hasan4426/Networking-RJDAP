@@ -6,7 +6,7 @@ from datetime import datetime
 import Protocol as p
 
 SERVER = (sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1", 1111)
-WORKER_ID = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+WORKER_ID = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 1
 HEARTBEAT_INTERVAL = 1.0
 JOIN_TIMEOUT = 65
 JOIN_RETRY_INTERVAL = 1.0
@@ -140,7 +140,11 @@ def receive_message(sock,deadline,expected_task_id=None,expected_attempt=None):
                 f"for task={task_id}"
             )
 
-        payload = p.reassemble_payload(list(pieces.values()))
+        try:
+            payload = p.reassemble_payload(list(pieces.values()))
+        except ValueError as error:
+            log(f"DROP invalid fragmented message for task={task_id}: {error}")
+            continue
 
         log(f"REASSEMBLED {msg_type.name} task={task_id}")
 

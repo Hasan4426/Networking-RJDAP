@@ -3,7 +3,8 @@ import socket
 import struct
 import time
 import unittest
-
+from unittest.mock import patch
+import worker
 from server import receive_message
 from Protocol import (
     MessageTypes,
@@ -146,6 +147,82 @@ class TestUDPReliability(unittest.TestCase):
         self.assertEqual(message[6], original)
         print("\nPASS: Out-of-order fragments reassembled.")
 
+    def test_malformed_fragment_size(self):
+        # Create a malformed two-fragment message.
+        # The first fragment must contain exactly 494 data bytes,
+        # but we deliberately send only 300.
+        malformed_first = (
+            FragmentationFlag.FRAGMENTED,
+            struct.pack(FRAG_FORMAT, 0, 2) + b"A" * 300
+        )
+
+        malformed_second = (
+            FragmentationFlag.FRAGMENTED,
+            struct.pack(FRAG_FORMAT, 1, 2) + b"B" * 10
+        )
+
+        self.send_fragment(malformed_first)
+        self.send_fragment(malformed_second)
+
+        # Send a valid message immediately afterwards.
+        valid_packet = create_packet(
+            MessageTypes.TASK_RESULT,
+            2, 1, 1,
+            b"valid"
+        )
+        self.sender.sendto(valid_packet, self.address)
+
+        # The receiver must discard the malformed message
+        # and successfully receive the next valid message.
+        message, address = self.receive()
+
+        self.assertEqual(message[6], b"valid")
+        self.assertEqual(message[2], 2)
+
+        print("\nPASS: Malformed fragment size was dropped; receiver continued.")
+    def test_worker_malformed_fragment_size(self):
+        # Bind the sender so it has a known address.
+        self.sender.bind(("127.0.0.1", 0))
+        sender_address = self.sender.getsockname()
+
+        # Create a malformed two-fragment message.
+        malformed_first = (
+            FragmentationFlag.FRAGMENTED,
+            struct.pack(FRAG_FORMAT, 0, 2) + b"A" * 300
+        )
+
+        malformed_second = (
+            FragmentationFlag.FRAGMENTED,
+            struct.pack(FRAG_FORMAT, 1, 2) + b"B" * 10
+        )
+
+        self.send_fragment(malformed_first)
+        self.send_fragment(malformed_second)
+
+        # Send a valid message after the malformed one.
+        valid_packet = create_packet(
+            MessageTypes.TASK_RESULT,
+            2, 1, 1,
+            b"valid"
+        )
+        self.sender.sendto(valid_packet, self.address)
+
+        # Temporarily configure the worker to accept our test sender.
+        with patch.object(worker, "SERVER", sender_address), \
+             patch.object(worker, "WORKER_ID", 1):
+
+            message = worker.receive_message(
+                self.receiver,
+                time.monotonic() + 2
+            )
+
+        # The worker should discard the malformed message
+        # and successfully receive the valid one.
+        self.assertIsNotNone(message)
+        self.assertEqual(message[1], 2)
+        self.assertEqual(message[3], b"valid")
+
+        print("\nPASS: Worker dropped malformed fragments and continued.")
     def test_oversized_packet(self):
         # 513 bytes exceeds the maximum packet size.
         self.sender.sendto(
