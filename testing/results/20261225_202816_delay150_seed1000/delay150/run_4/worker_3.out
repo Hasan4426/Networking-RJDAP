@@ -1,0 +1,2175 @@
+20:37:36.463 | Worker 3 starting, server = ('127.0.0.1', 1111)
+20:37:36.465 | JOIN retry=1
+20:37:36.467 | SEND WORKER_JOIN task=0 flag=NOT_FRAGMENTED bytes=14
+20:37:36.973 | RECV TASK_DISPATCH task=3
+20:37:36.975 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=509.659
+20:37:36.976 | task 3: starting at 100, adding task ID 3 5 times
+20:37:36.977 | SEND TASK_RESULT task=3 attempt=1 retry=1 result=115
+20:37:36.978 | SEND TASK_RESULT task=3 flag=NOT_FRAGMENTED bytes=17
+20:37:37.131 | RECV ACK_RESULT task=3
+20:37:37.134 | RECV ACK_RESULT task=3 worker=3 attempt=1
+20:37:37.136 | task 3 acknowledged explicitly.
+20:37:37.463 | SEND HEARTBEAT worker=3
+20:37:37.628 | RECV TASK_DISPATCH task=7
+20:37:37.633 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=1005.398
+20:37:37.637 | task 7: starting at 100, adding task ID 7 5 times
+20:37:37.638 | SEND TASK_RESULT task=7 attempt=1 retry=1 result=135
+20:37:37.639 | SEND TASK_RESULT task=7 flag=NOT_FRAGMENTED bytes=17
+20:37:37.793 | RECV ACK_RESULT task=7
+20:37:37.799 | RECV ACK_RESULT task=7 worker=3 attempt=1
+20:37:37.802 | task 7 acknowledged explicitly.
+20:37:38.290 | RECV TASK_DISPATCH task=11
+20:37:38.292 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=1494.341
+20:37:38.294 | task 11: starting at 100, adding task ID 11 5 times
+20:37:38.295 | SEND TASK_RESULT task=11 attempt=1 retry=1 result=155
+20:37:38.297 | SEND TASK_RESULT task=11 flag=NOT_FRAGMENTED bytes=17
+20:37:38.451 | RECV ACK_RESULT task=11
+20:37:38.453 | RECV ACK_RESULT task=11 worker=3 attempt=1
+20:37:38.454 | task 11 acknowledged explicitly.
+20:37:38.467 | SEND HEARTBEAT worker=3
+20:37:38.937 | RECV TASK_DISPATCH task=15
+20:37:38.945 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=1983.295
+20:37:38.951 | task 15: starting at 100, adding task ID 15 5 times
+20:37:38.953 | SEND TASK_RESULT task=15 attempt=1 retry=1 result=175
+20:37:38.954 | SEND TASK_RESULT task=15 flag=NOT_FRAGMENTED bytes=17
+20:37:39.107 | RECV ACK_RESULT task=15
+20:37:39.109 | RECV ACK_RESULT task=15 worker=3 attempt=1
+20:37:39.110 | task 15 acknowledged explicitly.
+20:37:39.469 | SEND HEARTBEAT worker=3
+20:37:39.632 | RECV TASK_DISPATCH task=19
+20:37:39.636 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=2507.114
+20:37:39.637 | task 19: starting at 100, adding task ID 19 5 times
+20:37:39.639 | SEND TASK_RESULT task=19 attempt=1 retry=1 result=195
+20:37:39.640 | SEND TASK_RESULT task=19 flag=NOT_FRAGMENTED bytes=17
+20:37:39.793 | RECV ACK_RESULT task=19
+20:37:39.801 | RECV ACK_RESULT task=19 worker=3 attempt=1
+20:37:39.808 | task 19 acknowledged explicitly.
+20:37:40.310 | RECV TASK_DISPATCH task=23
+20:37:40.312 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=3006.725
+20:37:40.314 | task 23: starting at 100, adding task ID 23 5 times
+20:37:40.316 | SEND TASK_RESULT task=23 attempt=1 retry=1 result=215
+20:37:40.317 | SEND TASK_RESULT task=23 flag=NOT_FRAGMENTED bytes=17
+20:37:40.471 | RECV ACK_RESULT task=23
+20:37:40.473 | SEND HEARTBEAT worker=3
+20:37:40.473 | RECV ACK_RESULT task=23 worker=3 attempt=1
+20:37:40.477 | task 23 acknowledged explicitly.
+20:37:40.984 | RECV TASK_DISPATCH task=27
+20:37:40.992 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=3520.018
+20:37:40.999 | task 27: starting at 100, adding task ID 27 5 times
+20:37:41.007 | SEND TASK_RESULT task=27 attempt=1 retry=1 result=235
+20:37:41.009 | SEND TASK_RESULT task=27 flag=NOT_FRAGMENTED bytes=17
+20:37:41.162 | RECV ACK_RESULT task=27
+20:37:41.170 | RECV ACK_RESULT task=27 worker=3 attempt=1
+20:37:41.176 | task 27 acknowledged explicitly.
+20:37:41.475 | SEND HEARTBEAT worker=3
+20:37:41.676 | RECV TASK_DISPATCH task=31
+20:37:41.683 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=4024.947
+20:37:41.691 | task 31: starting at 100, adding task ID 31 5 times
+20:37:41.693 | SEND TASK_RESULT task=31 attempt=1 retry=1 result=255
+20:37:41.695 | SEND TASK_RESULT task=31 flag=NOT_FRAGMENTED bytes=17
+20:37:41.849 | RECV ACK_RESULT task=31
+20:37:41.856 | RECV ACK_RESULT task=31 worker=3 attempt=1
+20:37:41.865 | task 31 acknowledged explicitly.
+20:37:42.362 | RECV TASK_DISPATCH task=35
+20:37:42.370 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=4523.704
+20:37:42.378 | task 35: starting at 100, adding task ID 35 5 times
+20:37:42.384 | SEND TASK_RESULT task=35 attempt=1 retry=1 result=275
+20:37:42.387 | SEND TASK_RESULT task=35 flag=NOT_FRAGMENTED bytes=17
+20:37:42.479 | SEND HEARTBEAT worker=3
+20:37:42.541 | RECV ACK_RESULT task=35
+20:37:42.549 | RECV ACK_RESULT task=35 worker=3 attempt=1
+20:37:42.556 | task 35 acknowledged explicitly.
+20:37:43.053 | RECV TASK_DISPATCH task=39
+20:37:43.060 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=5020.134
+20:37:43.068 | task 39: starting at 100, adding task ID 39 5 times
+20:37:43.076 | SEND TASK_RESULT task=39 attempt=1 retry=1 result=295
+20:37:43.080 | SEND TASK_RESULT task=39 flag=NOT_FRAGMENTED bytes=17
+20:37:43.233 | RECV ACK_RESULT task=39
+20:37:43.236 | RECV ACK_RESULT task=39 worker=3 attempt=1
+20:37:43.238 | task 39 acknowledged explicitly.
+20:37:43.483 | SEND HEARTBEAT worker=3
+20:37:43.756 | RECV TASK_DISPATCH task=43
+20:37:43.763 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=5543.846
+20:37:43.769 | task 43: starting at 100, adding task ID 43 5 times
+20:37:43.770 | SEND TASK_RESULT task=43 attempt=1 retry=1 result=315
+20:37:43.772 | SEND TASK_RESULT task=43 flag=NOT_FRAGMENTED bytes=17
+20:37:43.925 | RECV ACK_RESULT task=43
+20:37:43.933 | RECV ACK_RESULT task=43 worker=3 attempt=1
+20:37:43.940 | task 43 acknowledged explicitly.
+20:37:44.443 | RECV TASK_DISPATCH task=47
+20:37:44.445 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=6044.573
+20:37:44.446 | task 47: starting at 100, adding task ID 47 5 times
+20:37:44.447 | SEND TASK_RESULT task=47 attempt=1 retry=1 result=335
+20:37:44.448 | SEND TASK_RESULT task=47 flag=NOT_FRAGMENTED bytes=17
+20:37:44.492 | SEND HEARTBEAT worker=3
+20:37:44.605 | RECV ACK_RESULT task=47
+20:37:44.613 | RECV ACK_RESULT task=47 worker=3 attempt=1
+20:37:44.620 | task 47 acknowledged explicitly.
+20:37:45.125 | RECV TASK_DISPATCH task=51
+20:37:45.133 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=6553.762
+20:37:45.140 | task 51: starting at 100, adding task ID 51 5 times
+20:37:45.146 | SEND TASK_RESULT task=51 attempt=1 retry=1 result=355
+20:37:45.151 | SEND TASK_RESULT task=51 flag=NOT_FRAGMENTED bytes=17
+20:37:45.307 | RECV ACK_RESULT task=51
+20:37:45.315 | RECV ACK_RESULT task=51 worker=3 attempt=1
+20:37:45.321 | task 51 acknowledged explicitly.
+20:37:45.496 | SEND HEARTBEAT worker=3
+20:37:45.803 | RECV TASK_DISPATCH task=55
+20:37:45.805 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=7035.531
+20:37:45.806 | task 55: starting at 100, adding task ID 55 5 times
+20:37:45.807 | SEND TASK_RESULT task=55 attempt=1 retry=1 result=375
+20:37:45.809 | SEND TASK_RESULT task=55 flag=NOT_FRAGMENTED bytes=17
+20:37:45.962 | RECV ACK_RESULT task=55
+20:37:45.970 | RECV ACK_RESULT task=55 worker=3 attempt=1
+20:37:45.977 | task 55 acknowledged explicitly.
+20:37:46.478 | RECV TASK_DISPATCH task=59
+20:37:46.480 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=7532.834
+20:37:46.481 | task 59: starting at 100, adding task ID 59 5 times
+20:37:46.483 | SEND TASK_RESULT task=59 attempt=1 retry=1 result=395
+20:37:46.484 | SEND TASK_RESULT task=59 flag=NOT_FRAGMENTED bytes=17
+20:37:46.498 | SEND HEARTBEAT worker=3
+20:37:46.637 | RECV ACK_RESULT task=59
+20:37:46.644 | RECV ACK_RESULT task=59 worker=3 attempt=1
+20:37:46.651 | task 59 acknowledged explicitly.
+20:37:47.155 | RECV TASK_DISPATCH task=63
+20:37:47.157 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=8032.206
+20:37:47.159 | task 63: starting at 100, adding task ID 63 5 times
+20:37:47.162 | SEND TASK_RESULT task=63 attempt=1 retry=1 result=415
+20:37:47.165 | SEND TASK_RESULT task=63 flag=NOT_FRAGMENTED bytes=17
+20:37:47.319 | RECV ACK_RESULT task=63
+20:37:47.322 | RECV ACK_RESULT task=63 worker=3 attempt=1
+20:37:47.323 | task 63 acknowledged explicitly.
+20:37:47.500 | SEND HEARTBEAT worker=3
+20:37:47.804 | RECV TASK_DISPATCH task=67
+20:37:47.806 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=8513.836
+20:37:47.808 | task 67: starting at 100, adding task ID 67 5 times
+20:37:47.809 | SEND TASK_RESULT task=67 attempt=1 retry=1 result=435
+20:37:47.810 | SEND TASK_RESULT task=67 flag=NOT_FRAGMENTED bytes=17
+20:37:47.963 | RECV ACK_RESULT task=67
+20:37:47.965 | RECV ACK_RESULT task=67 worker=3 attempt=1
+20:37:47.967 | task 67 acknowledged explicitly.
+20:37:48.446 | RECV TASK_DISPATCH task=71
+20:37:48.448 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=8992.604
+20:37:48.450 | task 71: starting at 100, adding task ID 71 5 times
+20:37:48.454 | SEND TASK_RESULT task=71 attempt=1 retry=1 result=455
+20:37:48.456 | SEND TASK_RESULT task=71 flag=NOT_FRAGMENTED bytes=17
+20:37:48.502 | SEND HEARTBEAT worker=3
+20:37:48.609 | RECV ACK_RESULT task=71
+20:37:48.617 | RECV ACK_RESULT task=71 worker=3 attempt=1
+20:37:48.626 | task 71 acknowledged explicitly.
+20:37:49.133 | RECV TASK_DISPATCH task=75
+20:37:49.141 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=9500.720
+20:37:49.146 | task 75: starting at 100, adding task ID 75 5 times
+20:37:49.148 | SEND TASK_RESULT task=75 attempt=1 retry=1 result=475
+20:37:49.149 | SEND TASK_RESULT task=75 flag=NOT_FRAGMENTED bytes=17
+20:37:49.303 | RECV ACK_RESULT task=75
+20:37:49.310 | RECV ACK_RESULT task=75 worker=3 attempt=1
+20:37:49.317 | task 75 acknowledged explicitly.
+20:37:49.505 | SEND HEARTBEAT worker=3
+20:37:49.804 | RECV TASK_DISPATCH task=79
+20:37:49.807 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=9984.302
+20:37:49.809 | task 79: starting at 100, adding task ID 79 5 times
+20:37:49.811 | SEND TASK_RESULT task=79 attempt=1 retry=1 result=495
+20:37:49.812 | SEND TASK_RESULT task=79 flag=NOT_FRAGMENTED bytes=17
+20:37:49.965 | RECV ACK_RESULT task=79
+20:37:49.968 | RECV ACK_RESULT task=79 worker=3 attempt=1
+20:37:49.969 | task 79 acknowledged explicitly.
+20:37:50.450 | RECV TASK_DISPATCH task=83
+20:37:50.457 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=10470.557
+20:37:50.462 | task 83: starting at 100, adding task ID 83 5 times
+20:37:50.467 | SEND TASK_RESULT task=83 attempt=1 retry=1 result=515
+20:37:50.472 | SEND TASK_RESULT task=83 flag=NOT_FRAGMENTED bytes=17
+20:37:50.509 | SEND HEARTBEAT worker=3
+20:37:50.626 | RECV ACK_RESULT task=83
+20:37:50.633 | RECV ACK_RESULT task=83 worker=3 attempt=1
+20:37:50.641 | task 83 acknowledged explicitly.
+20:37:51.146 | RECV TASK_DISPATCH task=87
+20:37:51.151 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=10973.351
+20:37:51.153 | task 87: starting at 100, adding task ID 87 5 times
+20:37:51.154 | SEND TASK_RESULT task=87 attempt=1 retry=1 result=535
+20:37:51.156 | SEND TASK_RESULT task=87 flag=NOT_FRAGMENTED bytes=17
+20:37:51.309 | RECV ACK_RESULT task=87
+20:37:51.313 | RECV ACK_RESULT task=87 worker=3 attempt=1
+20:37:51.315 | task 87 acknowledged explicitly.
+20:37:51.518 | SEND HEARTBEAT worker=3
+20:37:51.803 | RECV TASK_DISPATCH task=91
+20:37:51.811 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=11468.084
+20:37:51.819 | task 91: starting at 100, adding task ID 91 5 times
+20:37:51.821 | SEND TASK_RESULT task=91 attempt=1 retry=1 result=555
+20:37:51.823 | SEND TASK_RESULT task=91 flag=NOT_FRAGMENTED bytes=17
+20:37:51.976 | RECV ACK_RESULT task=91
+20:37:51.985 | RECV ACK_RESULT task=91 worker=3 attempt=1
+20:37:51.992 | task 91 acknowledged explicitly.
+20:37:52.490 | RECV TASK_DISPATCH task=95
+20:37:52.497 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=11970.526
+20:37:52.504 | task 95: starting at 100, adding task ID 95 5 times
+20:37:52.509 | SEND TASK_RESULT task=95 attempt=1 retry=1 result=575
+20:37:52.512 | SEND TASK_RESULT task=95 flag=NOT_FRAGMENTED bytes=17
+20:37:52.521 | SEND HEARTBEAT worker=3
+20:37:52.665 | RECV ACK_RESULT task=95
+20:37:52.673 | RECV ACK_RESULT task=95 worker=3 attempt=1
+20:37:52.680 | task 95 acknowledged explicitly.
+20:37:53.194 | RECV TASK_DISPATCH task=99
+20:37:53.203 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=12487.639
+20:37:53.207 | task 99: starting at 100, adding task ID 99 5 times
+20:37:53.210 | SEND TASK_RESULT task=99 attempt=1 retry=1 result=595
+20:37:53.212 | SEND TASK_RESULT task=99 flag=NOT_FRAGMENTED bytes=17
+20:37:53.365 | RECV ACK_RESULT task=99
+20:37:53.372 | RECV ACK_RESULT task=99 worker=3 attempt=1
+20:37:53.375 | task 99 acknowledged explicitly.
+20:37:53.522 | SEND HEARTBEAT worker=3
+20:37:53.864 | RECV TASK_DISPATCH task=103
+20:37:53.871 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=12982.151
+20:37:53.877 | task 103: starting at 100, adding task ID 103 5 times
+20:37:53.884 | SEND TASK_RESULT task=103 attempt=1 retry=1 result=615
+20:37:53.886 | SEND TASK_RESULT task=103 flag=NOT_FRAGMENTED bytes=17
+20:37:54.040 | RECV ACK_RESULT task=103
+20:37:54.047 | RECV ACK_RESULT task=103 worker=3 attempt=1
+20:37:54.054 | task 103 acknowledged explicitly.
+20:37:54.530 | SEND HEARTBEAT worker=3
+20:37:54.557 | RECV TASK_DISPATCH task=107
+20:37:54.560 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=13480.526
+20:37:54.562 | task 107: starting at 100, adding task ID 107 5 times
+20:37:54.563 | SEND TASK_RESULT task=107 attempt=1 retry=1 result=635
+20:37:54.564 | SEND TASK_RESULT task=107 flag=NOT_FRAGMENTED bytes=17
+20:37:54.717 | RECV ACK_RESULT task=107
+20:37:54.725 | RECV ACK_RESULT task=107 worker=3 attempt=1
+20:37:54.732 | task 107 acknowledged explicitly.
+20:37:55.238 | RECV TASK_DISPATCH task=111
+20:37:55.245 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=13989.732
+20:37:55.249 | task 111: starting at 100, adding task ID 111 5 times
+20:37:55.251 | SEND TASK_RESULT task=111 attempt=1 retry=1 result=655
+20:37:55.252 | SEND TASK_RESULT task=111 flag=NOT_FRAGMENTED bytes=17
+20:37:55.406 | RECV ACK_RESULT task=111
+20:37:55.513 | RECV ACK_RESULT task=111 worker=3 attempt=1
+20:37:55.514 | task 111 acknowledged explicitly.
+20:37:55.534 | SEND HEARTBEAT worker=3
+20:37:55.997 | RECV TASK_DISPATCH task=115
+20:37:55.999 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=14472.728
+20:37:56.001 | task 115: starting at 100, adding task ID 115 5 times
+20:37:56.002 | SEND TASK_RESULT task=115 attempt=1 retry=1 result=675
+20:37:56.003 | SEND TASK_RESULT task=115 flag=NOT_FRAGMENTED bytes=17
+20:37:56.159 | RECV ACK_RESULT task=115
+20:37:56.166 | RECV ACK_RESULT task=115 worker=3 attempt=1
+20:37:56.173 | task 115 acknowledged explicitly.
+20:37:56.536 | SEND HEARTBEAT worker=3
+20:37:56.677 | RECV TASK_DISPATCH task=119
+20:37:56.682 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=14978.025
+20:37:56.684 | task 119: starting at 100, adding task ID 119 5 times
+20:37:56.685 | SEND TASK_RESULT task=119 attempt=1 retry=1 result=695
+20:37:56.687 | SEND TASK_RESULT task=119 flag=NOT_FRAGMENTED bytes=17
+20:37:56.840 | RECV ACK_RESULT task=119
+20:37:56.849 | RECV ACK_RESULT task=119 worker=3 attempt=1
+20:37:56.856 | task 119 acknowledged explicitly.
+20:37:57.353 | RECV TASK_DISPATCH task=123
+20:37:57.360 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=15476.888
+20:37:57.363 | task 123: starting at 100, adding task ID 123 5 times
+20:37:57.364 | SEND TASK_RESULT task=123 attempt=1 retry=1 result=715
+20:37:57.365 | SEND TASK_RESULT task=123 flag=NOT_FRAGMENTED bytes=17
+20:37:57.518 | RECV ACK_RESULT task=123
+20:37:57.521 | RECV ACK_RESULT task=123 worker=3 attempt=1
+20:37:57.522 | task 123 acknowledged explicitly.
+20:37:57.539 | SEND HEARTBEAT worker=3
+20:37:58.014 | RECV TASK_DISPATCH task=127
+20:37:58.021 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=15974.311
+20:37:58.029 | task 127: starting at 100, adding task ID 127 5 times
+20:37:58.036 | SEND TASK_RESULT task=127 attempt=1 retry=1 result=735
+20:37:58.038 | SEND TASK_RESULT task=127 flag=NOT_FRAGMENTED bytes=17
+20:37:58.192 | RECV ACK_RESULT task=127
+20:37:58.200 | RECV ACK_RESULT task=127 worker=3 attempt=1
+20:37:58.208 | task 127 acknowledged explicitly.
+20:37:58.541 | SEND HEARTBEAT worker=3
+20:37:58.690 | RECV TASK_DISPATCH task=131
+20:37:58.694 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=16454.549
+20:37:58.697 | task 131: starting at 100, adding task ID 131 5 times
+20:37:58.698 | SEND TASK_RESULT task=131 attempt=1 retry=1 result=755
+20:37:58.699 | SEND TASK_RESULT task=131 flag=NOT_FRAGMENTED bytes=17
+20:37:58.852 | RECV ACK_RESULT task=131
+20:37:58.853 | RECV ACK_RESULT task=131 worker=3 attempt=1
+20:37:58.855 | task 131 acknowledged explicitly.
+20:37:59.349 | RECV TASK_DISPATCH task=135
+20:37:59.357 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=16955.146
+20:37:59.364 | task 135: starting at 100, adding task ID 135 5 times
+20:37:59.367 | SEND TASK_RESULT task=135 attempt=1 retry=1 result=775
+20:37:59.368 | SEND TASK_RESULT task=135 flag=NOT_FRAGMENTED bytes=17
+20:37:59.521 | RECV ACK_RESULT task=135
+20:37:59.523 | RECV ACK_RESULT task=135 worker=3 attempt=1
+20:37:59.525 | task 135 acknowledged explicitly.
+20:37:59.543 | SEND HEARTBEAT worker=3
+20:38:00.008 | RECV TASK_DISPATCH task=139
+20:38:00.012 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=17440.050
+20:38:00.014 | task 139: starting at 100, adding task ID 139 5 times
+20:38:00.015 | SEND TASK_RESULT task=139 attempt=1 retry=1 result=795
+20:38:00.017 | SEND TASK_RESULT task=139 flag=NOT_FRAGMENTED bytes=17
+20:38:00.171 | RECV ACK_RESULT task=139
+20:38:00.172 | RECV ACK_RESULT task=139 worker=3 attempt=1
+20:38:00.174 | task 139 acknowledged explicitly.
+20:38:00.545 | SEND HEARTBEAT worker=3
+20:38:00.652 | RECV TASK_DISPATCH task=143
+20:38:00.654 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=17918.876
+20:38:00.656 | task 143: starting at 100, adding task ID 143 5 times
+20:38:00.657 | SEND TASK_RESULT task=143 attempt=1 retry=1 result=815
+20:38:00.658 | SEND TASK_RESULT task=143 flag=NOT_FRAGMENTED bytes=17
+20:38:00.812 | RECV ACK_RESULT task=143
+20:38:00.819 | RECV ACK_RESULT task=143 worker=3 attempt=1
+20:38:00.827 | task 143 acknowledged explicitly.
+20:38:01.312 | RECV TASK_DISPATCH task=147
+20:38:01.320 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=18406.572
+20:38:01.328 | task 147: starting at 100, adding task ID 147 5 times
+20:38:01.331 | SEND TASK_RESULT task=147 attempt=1 retry=1 result=835
+20:38:01.333 | SEND TASK_RESULT task=147 flag=NOT_FRAGMENTED bytes=17
+20:38:01.485 | RECV ACK_RESULT task=147
+20:38:01.487 | RECV ACK_RESULT task=147 worker=3 attempt=1
+20:38:01.488 | task 147 acknowledged explicitly.
+20:38:01.548 | SEND HEARTBEAT worker=3
+20:38:01.966 | RECV TASK_DISPATCH task=151
+20:38:01.968 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=18884.922
+20:38:01.970 | task 151: starting at 100, adding task ID 151 5 times
+20:38:01.971 | SEND TASK_RESULT task=151 attempt=1 retry=1 result=855
+20:38:01.972 | SEND TASK_RESULT task=151 flag=NOT_FRAGMENTED bytes=17
+20:38:02.125 | RECV ACK_RESULT task=151
+20:38:02.128 | RECV ACK_RESULT task=151 worker=3 attempt=1
+20:38:02.130 | task 151 acknowledged explicitly.
+20:38:02.558 | SEND HEARTBEAT worker=3
+20:38:02.623 | RECV TASK_DISPATCH task=155
+20:38:02.626 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=19379.675
+20:38:02.627 | task 155: starting at 100, adding task ID 155 5 times
+20:38:02.629 | SEND TASK_RESULT task=155 attempt=1 retry=1 result=875
+20:38:02.630 | SEND TASK_RESULT task=155 flag=NOT_FRAGMENTED bytes=17
+20:38:02.783 | RECV ACK_RESULT task=155
+20:38:02.785 | RECV ACK_RESULT task=155 worker=3 attempt=1
+20:38:02.787 | task 155 acknowledged explicitly.
+20:38:03.298 | RECV TASK_DISPATCH task=159
+20:38:03.305 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=19897.061
+20:38:03.312 | task 159: starting at 100, adding task ID 159 5 times
+20:38:03.316 | SEND TASK_RESULT task=159 attempt=1 retry=1 result=895
+20:38:03.317 | SEND TASK_RESULT task=159 flag=NOT_FRAGMENTED bytes=17
+20:38:03.470 | RECV ACK_RESULT task=159
+20:38:03.472 | RECV ACK_RESULT task=159 worker=3 attempt=1
+20:38:03.473 | task 159 acknowledged explicitly.
+20:38:03.568 | SEND HEARTBEAT worker=3
+20:38:03.967 | RECV TASK_DISPATCH task=163
+20:38:03.975 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=20396.933
+20:38:03.981 | task 163: starting at 100, adding task ID 163 5 times
+20:38:03.983 | SEND TASK_RESULT task=163 attempt=1 retry=1 result=915
+20:38:03.984 | SEND TASK_RESULT task=163 flag=NOT_FRAGMENTED bytes=17
+20:38:04.137 | RECV ACK_RESULT task=163
+20:38:04.145 | RECV ACK_RESULT task=163 worker=3 attempt=1
+20:38:04.153 | task 163 acknowledged explicitly.
+20:38:04.571 | SEND HEARTBEAT worker=3
+20:38:04.675 | RECV TASK_DISPATCH task=167
+20:38:04.678 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=20913.800
+20:38:04.679 | task 167: starting at 100, adding task ID 167 5 times
+20:38:04.680 | SEND TASK_RESULT task=167 attempt=1 retry=1 result=935
+20:38:04.681 | SEND TASK_RESULT task=167 flag=NOT_FRAGMENTED bytes=17
+20:38:04.834 | RECV ACK_RESULT task=167
+20:38:04.842 | RECV ACK_RESULT task=167 worker=3 attempt=1
+20:38:04.848 | task 167 acknowledged explicitly.
+20:38:05.326 | RECV TASK_DISPATCH task=171
+20:38:05.329 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=21393.163
+20:38:05.330 | task 171: starting at 100, adding task ID 171 5 times
+20:38:05.332 | SEND TASK_RESULT task=171 attempt=1 retry=1 result=955
+20:38:05.333 | SEND TASK_RESULT task=171 flag=NOT_FRAGMENTED bytes=17
+20:38:05.486 | RECV ACK_RESULT task=171
+20:38:05.492 | RECV ACK_RESULT task=171 worker=3 attempt=1
+20:38:05.495 | task 171 acknowledged explicitly.
+20:38:05.581 | SEND HEARTBEAT worker=3
+20:38:06.001 | RECV TASK_DISPATCH task=175
+20:38:06.003 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=21900.221
+20:38:06.005 | task 175: starting at 100, adding task ID 175 5 times
+20:38:06.007 | SEND TASK_RESULT task=175 attempt=1 retry=1 result=975
+20:38:06.008 | SEND TASK_RESULT task=175 flag=NOT_FRAGMENTED bytes=17
+20:38:06.161 | RECV ACK_RESULT task=175
+20:38:06.163 | RECV ACK_RESULT task=175 worker=3 attempt=1
+20:38:06.164 | task 175 acknowledged explicitly.
+20:38:06.582 | SEND HEARTBEAT worker=3
+20:38:06.641 | RECV TASK_DISPATCH task=179
+20:38:06.643 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=22377.781
+20:38:06.644 | task 179: starting at 100, adding task ID 179 5 times
+20:38:06.646 | SEND TASK_RESULT task=179 attempt=1 retry=1 result=995
+20:38:06.647 | SEND TASK_RESULT task=179 flag=NOT_FRAGMENTED bytes=17
+20:38:06.800 | RECV ACK_RESULT task=179
+20:38:06.809 | RECV ACK_RESULT task=179 worker=3 attempt=1
+20:38:06.817 | task 179 acknowledged explicitly.
+20:38:07.311 | RECV TASK_DISPATCH task=183
+20:38:07.314 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=22868.613
+20:38:07.316 | task 183: starting at 100, adding task ID 183 5 times
+20:38:07.317 | SEND TASK_RESULT task=183 attempt=1 retry=1 result=1015
+20:38:07.319 | SEND TASK_RESULT task=183 flag=NOT_FRAGMENTED bytes=18
+20:38:07.472 | RECV ACK_RESULT task=183
+20:38:07.474 | RECV ACK_RESULT task=183 worker=3 attempt=1
+20:38:07.475 | task 183 acknowledged explicitly.
+20:38:07.593 | SEND HEARTBEAT worker=3
+20:38:07.962 | RECV TASK_DISPATCH task=187
+20:38:07.964 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=23355.781
+20:38:07.966 | task 187: starting at 100, adding task ID 187 5 times
+20:38:07.967 | SEND TASK_RESULT task=187 attempt=1 retry=1 result=1035
+20:38:07.968 | SEND TASK_RESULT task=187 flag=NOT_FRAGMENTED bytes=18
+20:38:08.121 | RECV ACK_RESULT task=187
+20:38:08.129 | RECV ACK_RESULT task=187 worker=3 attempt=1
+20:38:08.133 | task 187 acknowledged explicitly.
+20:38:08.599 | SEND HEARTBEAT worker=3
+20:38:08.623 | RECV TASK_DISPATCH task=191
+20:38:08.626 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=23847.473
+20:38:08.627 | task 191: starting at 100, adding task ID 191 5 times
+20:38:08.628 | SEND TASK_RESULT task=191 attempt=1 retry=1 result=1055
+20:38:08.630 | SEND TASK_RESULT task=191 flag=NOT_FRAGMENTED bytes=18
+20:38:08.783 | RECV ACK_RESULT task=191
+20:38:08.786 | RECV ACK_RESULT task=191 worker=3 attempt=1
+20:38:08.787 | task 191 acknowledged explicitly.
+20:38:09.285 | RECV TASK_DISPATCH task=195
+20:38:09.293 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=24351.945
+20:38:09.301 | task 195: starting at 100, adding task ID 195 5 times
+20:38:09.307 | SEND TASK_RESULT task=195 attempt=1 retry=1 result=1075
+20:38:09.311 | SEND TASK_RESULT task=195 flag=NOT_FRAGMENTED bytes=18
+20:38:09.464 | RECV ACK_RESULT task=195
+20:38:09.469 | RECV ACK_RESULT task=195 worker=3 attempt=1
+20:38:09.476 | task 195 acknowledged explicitly.
+20:38:09.609 | SEND HEARTBEAT worker=3
+20:38:09.954 | RECV TASK_DISPATCH task=199
+20:38:09.962 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=24834.730
+20:38:09.970 | task 199: starting at 100, adding task ID 199 5 times
+20:38:09.972 | SEND TASK_RESULT task=199 attempt=1 retry=1 result=1095
+20:38:09.973 | SEND TASK_RESULT task=199 flag=NOT_FRAGMENTED bytes=18
+20:38:10.126 | RECV ACK_RESULT task=199
+20:38:10.129 | RECV ACK_RESULT task=199 worker=3 attempt=1
+20:38:10.131 | task 199 acknowledged explicitly.
+20:38:10.617 | SEND HEARTBEAT worker=3
+20:38:10.626 | RECV TASK_DISPATCH task=203
+20:38:10.627 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=25329.831
+20:38:10.629 | task 203: starting at 100, adding task ID 203 5 times
+20:38:10.630 | SEND TASK_RESULT task=203 attempt=1 retry=1 result=1115
+20:38:10.632 | SEND TASK_RESULT task=203 flag=NOT_FRAGMENTED bytes=18
+20:38:10.785 | RECV ACK_RESULT task=203
+20:38:10.792 | RECV ACK_RESULT task=203 worker=3 attempt=1
+20:38:10.799 | task 203 acknowledged explicitly.
+20:38:11.279 | RECV TASK_DISPATCH task=207
+20:38:11.288 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=25813.871
+20:38:11.298 | task 207: starting at 100, adding task ID 207 5 times
+20:38:11.304 | SEND TASK_RESULT task=207 attempt=1 retry=1 result=1135
+20:38:11.306 | SEND TASK_RESULT task=207 flag=NOT_FRAGMENTED bytes=18
+20:38:11.459 | RECV ACK_RESULT task=207
+20:38:11.466 | RECV ACK_RESULT task=207 worker=3 attempt=1
+20:38:11.470 | task 207 acknowledged explicitly.
+20:38:11.624 | SEND HEARTBEAT worker=3
+20:38:11.965 | RECV TASK_DISPATCH task=211
+20:38:11.973 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=26314.556
+20:38:11.980 | task 211: starting at 100, adding task ID 211 5 times
+20:38:11.983 | SEND TASK_RESULT task=211 attempt=1 retry=1 result=1155
+20:38:11.984 | SEND TASK_RESULT task=211 flag=NOT_FRAGMENTED bytes=18
+20:38:12.138 | RECV ACK_RESULT task=211
+20:38:12.145 | RECV ACK_RESULT task=211 worker=3 attempt=1
+20:38:12.153 | task 211 acknowledged explicitly.
+20:38:12.635 | SEND HEARTBEAT worker=3
+20:38:12.670 | RECV TASK_DISPATCH task=215
+20:38:12.677 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=26835.006
+20:38:12.685 | task 215: starting at 100, adding task ID 215 5 times
+20:38:12.692 | SEND TASK_RESULT task=215 attempt=1 retry=1 result=1175
+20:38:12.695 | SEND TASK_RESULT task=215 flag=NOT_FRAGMENTED bytes=18
+20:38:12.849 | RECV ACK_RESULT task=215
+20:38:12.851 | RECV ACK_RESULT task=215 worker=3 attempt=1
+20:38:12.853 | task 215 acknowledged explicitly.
+20:38:13.349 | RECV TASK_DISPATCH task=219
+20:38:13.355 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=27335.966
+20:38:13.362 | task 219: starting at 100, adding task ID 219 5 times
+20:38:13.368 | SEND TASK_RESULT task=219 attempt=1 retry=1 result=1195
+20:38:13.370 | SEND TASK_RESULT task=219 flag=NOT_FRAGMENTED bytes=18
+20:38:13.524 | RECV ACK_RESULT task=219
+20:38:13.526 | RECV ACK_RESULT task=219 worker=3 attempt=1
+20:38:13.528 | task 219 acknowledged explicitly.
+20:38:13.642 | SEND HEARTBEAT worker=3
+20:38:14.023 | RECV TASK_DISPATCH task=223
+20:38:14.030 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=27836.678
+20:38:14.038 | task 223: starting at 100, adding task ID 223 5 times
+20:38:14.044 | SEND TASK_RESULT task=223 attempt=1 retry=1 result=1215
+20:38:14.047 | SEND TASK_RESULT task=223 flag=NOT_FRAGMENTED bytes=18
+20:38:14.201 | RECV ACK_RESULT task=223
+20:38:14.203 | RECV ACK_RESULT task=223 worker=3 attempt=1
+20:38:14.205 | task 223 acknowledged explicitly.
+20:38:14.651 | SEND HEARTBEAT worker=3
+20:38:14.699 | RECV TASK_DISPATCH task=227
+20:38:14.701 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=28331.040
+20:38:14.703 | task 227: starting at 100, adding task ID 227 5 times
+20:38:14.704 | SEND TASK_RESULT task=227 attempt=1 retry=1 result=1235
+20:38:14.706 | SEND TASK_RESULT task=227 flag=NOT_FRAGMENTED bytes=18
+20:38:14.859 | RECV ACK_RESULT task=227
+20:38:14.866 | RECV ACK_RESULT task=227 worker=3 attempt=1
+20:38:14.873 | task 227 acknowledged explicitly.
+20:38:15.369 | RECV TASK_DISPATCH task=231
+20:38:15.374 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=28829.262
+20:38:15.376 | task 231: starting at 100, adding task ID 231 5 times
+20:38:15.377 | SEND TASK_RESULT task=231 attempt=1 retry=1 result=1255
+20:38:15.379 | SEND TASK_RESULT task=231 flag=NOT_FRAGMENTED bytes=18
+20:38:15.532 | RECV ACK_RESULT task=231
+20:38:15.539 | RECV ACK_RESULT task=231 worker=3 attempt=1
+20:38:15.541 | task 231 acknowledged explicitly.
+20:38:15.660 | SEND HEARTBEAT worker=3
+20:38:16.059 | RECV TASK_DISPATCH task=235
+20:38:16.067 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=29353.135
+20:38:16.069 | task 235: starting at 100, adding task ID 235 5 times
+20:38:16.071 | SEND TASK_RESULT task=235 attempt=1 retry=1 result=1275
+20:38:16.072 | SEND TASK_RESULT task=235 flag=NOT_FRAGMENTED bytes=18
+20:38:16.226 | RECV ACK_RESULT task=235
+20:38:16.234 | RECV ACK_RESULT task=235 worker=3 attempt=1
+20:38:16.242 | task 235 acknowledged explicitly.
+20:38:16.665 | SEND HEARTBEAT worker=3
+20:38:16.742 | RECV TASK_DISPATCH task=239
+20:38:16.746 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=29853.167
+20:38:16.747 | task 239: starting at 100, adding task ID 239 5 times
+20:38:16.748 | SEND TASK_RESULT task=239 attempt=1 retry=1 result=1295
+20:38:16.750 | SEND TASK_RESULT task=239 flag=NOT_FRAGMENTED bytes=18
+20:38:16.903 | RECV ACK_RESULT task=239
+20:38:16.911 | RECV ACK_RESULT task=239 worker=3 attempt=1
+20:38:16.919 | task 239 acknowledged explicitly.
+20:38:17.426 | RECV TASK_DISPATCH task=243
+20:38:17.429 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=30355.603
+20:38:17.430 | task 243: starting at 100, adding task ID 243 5 times
+20:38:17.432 | SEND TASK_RESULT task=243 attempt=1 retry=1 result=1315
+20:38:17.433 | SEND TASK_RESULT task=243 flag=NOT_FRAGMENTED bytes=18
+20:38:17.586 | RECV ACK_RESULT task=243
+20:38:17.594 | RECV ACK_RESULT task=243 worker=3 attempt=1
+20:38:17.597 | task 243 acknowledged explicitly.
+20:38:17.668 | SEND HEARTBEAT worker=3
+20:38:18.099 | RECV TASK_DISPATCH task=247
+20:38:18.101 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=30858.228
+20:38:18.102 | task 247: starting at 100, adding task ID 247 5 times
+20:38:18.103 | SEND TASK_RESULT task=247 attempt=1 retry=1 result=1335
+20:38:18.105 | SEND TASK_RESULT task=247 flag=NOT_FRAGMENTED bytes=18
+20:38:18.258 | RECV ACK_RESULT task=247
+20:38:18.266 | RECV ACK_RESULT task=247 worker=3 attempt=1
+20:38:18.271 | task 247 acknowledged explicitly.
+20:38:18.672 | SEND HEARTBEAT worker=3
+20:38:18.752 | RECV TASK_DISPATCH task=251
+20:38:18.756 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=31341.549
+20:38:18.757 | task 251: starting at 100, adding task ID 251 5 times
+20:38:18.759 | SEND TASK_RESULT task=251 attempt=1 retry=1 result=1355
+20:38:18.760 | SEND TASK_RESULT task=251 flag=NOT_FRAGMENTED bytes=18
+20:38:18.913 | RECV ACK_RESULT task=251
+20:38:18.921 | RECV ACK_RESULT task=251 worker=3 attempt=1
+20:38:18.928 | task 251 acknowledged explicitly.
+20:38:19.421 | RECV TASK_DISPATCH task=255
+20:38:19.424 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=31829.527
+20:38:19.426 | task 255: starting at 100, adding task ID 255 5 times
+20:38:19.428 | SEND TASK_RESULT task=255 attempt=1 retry=1 result=1375
+20:38:19.429 | SEND TASK_RESULT task=255 flag=NOT_FRAGMENTED bytes=18
+20:38:19.583 | RECV ACK_RESULT task=255
+20:38:19.590 | RECV ACK_RESULT task=255 worker=3 attempt=1
+20:38:19.598 | task 255 acknowledged explicitly.
+20:38:19.680 | SEND HEARTBEAT worker=3
+20:38:20.104 | RECV TASK_DISPATCH task=259
+20:38:20.112 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=32339.288
+20:38:20.119 | task 259: starting at 100, adding task ID 259 5 times
+20:38:20.123 | SEND TASK_RESULT task=259 attempt=1 retry=1 result=1395
+20:38:20.125 | SEND TASK_RESULT task=259 flag=NOT_FRAGMENTED bytes=18
+20:38:20.278 | RECV ACK_RESULT task=259
+20:38:20.285 | RECV ACK_RESULT task=259 worker=3 attempt=1
+20:38:20.290 | task 259 acknowledged explicitly.
+20:38:20.689 | SEND HEARTBEAT worker=3
+20:38:20.780 | RECV TASK_DISPATCH task=263
+20:38:20.783 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=32830.647
+20:38:20.784 | task 263: starting at 100, adding task ID 263 5 times
+20:38:20.785 | SEND TASK_RESULT task=263 attempt=1 retry=1 result=1415
+20:38:20.787 | SEND TASK_RESULT task=263 flag=NOT_FRAGMENTED bytes=18
+20:38:20.940 | RECV ACK_RESULT task=263
+20:38:20.948 | RECV ACK_RESULT task=263 worker=3 attempt=1
+20:38:20.955 | task 263 acknowledged explicitly.
+20:38:21.464 | RECV TASK_DISPATCH task=267
+20:38:21.466 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=33336.573
+20:38:21.468 | task 267: starting at 100, adding task ID 267 5 times
+20:38:21.470 | SEND TASK_RESULT task=267 attempt=1 retry=1 result=1435
+20:38:21.471 | SEND TASK_RESULT task=267 flag=NOT_FRAGMENTED bytes=18
+20:38:21.624 | RECV ACK_RESULT task=267
+20:38:21.632 | RECV ACK_RESULT task=267 worker=3 attempt=1
+20:38:21.641 | task 267 acknowledged explicitly.
+20:38:21.693 | SEND HEARTBEAT worker=3
+20:38:22.155 | RECV TASK_DISPATCH task=271
+20:38:22.162 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=33851.042
+20:38:22.170 | task 271: starting at 100, adding task ID 271 5 times
+20:38:22.177 | SEND TASK_RESULT task=271 attempt=1 retry=1 result=1455
+20:38:22.181 | SEND TASK_RESULT task=271 flag=NOT_FRAGMENTED bytes=18
+20:38:22.335 | RECV ACK_RESULT task=271
+20:38:22.343 | RECV ACK_RESULT task=271 worker=3 attempt=1
+20:38:22.349 | task 271 acknowledged explicitly.
+20:38:22.704 | SEND HEARTBEAT worker=3
+20:38:22.847 | RECV TASK_DISPATCH task=275
+20:38:22.853 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=34351.792
+20:38:22.855 | task 275: starting at 100, adding task ID 275 5 times
+20:38:22.857 | SEND TASK_RESULT task=275 attempt=1 retry=1 result=1475
+20:38:22.858 | SEND TASK_RESULT task=275 flag=NOT_FRAGMENTED bytes=18
+20:38:23.012 | RECV ACK_RESULT task=275
+20:38:23.019 | RECV ACK_RESULT task=275 worker=3 attempt=1
+20:38:23.026 | task 275 acknowledged explicitly.
+20:38:23.525 | RECV TASK_DISPATCH task=279
+20:38:23.528 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=34846.354
+20:38:23.530 | task 279: starting at 100, adding task ID 279 5 times
+20:38:23.531 | SEND TASK_RESULT task=279 attempt=1 retry=1 result=1495
+20:38:23.532 | SEND TASK_RESULT task=279 flag=NOT_FRAGMENTED bytes=18
+20:38:23.685 | RECV ACK_RESULT task=279
+20:38:23.693 | RECV ACK_RESULT task=279 worker=3 attempt=1
+20:38:23.700 | task 279 acknowledged explicitly.
+20:38:23.706 | SEND HEARTBEAT worker=3
+20:38:24.216 | RECV TASK_DISPATCH task=283
+20:38:24.223 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=35362.138
+20:38:24.225 | task 283: starting at 100, adding task ID 283 5 times
+20:38:24.227 | SEND TASK_RESULT task=283 attempt=1 retry=1 result=1515
+20:38:24.228 | SEND TASK_RESULT task=283 flag=NOT_FRAGMENTED bytes=18
+20:38:24.381 | RECV ACK_RESULT task=283
+20:38:24.389 | RECV ACK_RESULT task=283 worker=3 attempt=1
+20:38:24.396 | task 283 acknowledged explicitly.
+20:38:24.712 | SEND HEARTBEAT worker=3
+20:38:24.886 | RECV TASK_DISPATCH task=287
+20:38:24.894 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=35853.917
+20:38:24.900 | task 287: starting at 100, adding task ID 287 5 times
+20:38:24.902 | SEND TASK_RESULT task=287 attempt=1 retry=1 result=1535
+20:38:24.903 | SEND TASK_RESULT task=287 flag=NOT_FRAGMENTED bytes=18
+20:38:25.056 | RECV ACK_RESULT task=287
+20:38:25.059 | RECV ACK_RESULT task=287 worker=3 attempt=1
+20:38:25.060 | task 287 acknowledged explicitly.
+20:38:25.542 | RECV TASK_DISPATCH task=291
+20:38:25.549 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=36341.301
+20:38:25.552 | task 291: starting at 100, adding task ID 291 5 times
+20:38:25.553 | SEND TASK_RESULT task=291 attempt=1 retry=1 result=1555
+20:38:25.555 | SEND TASK_RESULT task=291 flag=NOT_FRAGMENTED bytes=18
+20:38:25.708 | RECV ACK_RESULT task=291
+20:38:25.716 | RECV ACK_RESULT task=291 worker=3 attempt=1
+20:38:25.719 | SEND HEARTBEAT worker=320:38:25.726 | task 291 acknowledged explicitly.
+
+20:38:26.230 | RECV TASK_DISPATCH task=295
+20:38:26.232 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=36839.419
+20:38:26.234 | task 295: starting at 100, adding task ID 295 5 times
+20:38:26.235 | SEND TASK_RESULT task=295 attempt=1 retry=1 result=1575
+20:38:26.237 | SEND TASK_RESULT task=295 flag=NOT_FRAGMENTED bytes=18
+20:38:26.390 | RECV ACK_RESULT task=295
+20:38:26.393 | RECV ACK_RESULT task=295 worker=3 attempt=1
+20:38:26.394 | task 295 acknowledged explicitly.
+20:38:26.735 | SEND HEARTBEAT worker=3
+20:38:26.900 | RECV TASK_DISPATCH task=299
+20:38:26.903 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=37346.762
+20:38:26.905 | task 299: starting at 100, adding task ID 299 5 times
+20:38:26.907 | SEND TASK_RESULT task=299 attempt=1 retry=1 result=1595
+20:38:26.908 | SEND TASK_RESULT task=299 flag=NOT_FRAGMENTED bytes=18
+20:38:27.062 | RECV ACK_RESULT task=299
+20:38:27.070 | RECV ACK_RESULT task=299 worker=3 attempt=1
+20:38:27.077 | task 299 acknowledged explicitly.
+20:38:27.579 | RECV TASK_DISPATCH task=303
+20:38:27.586 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=37851.883
+20:38:27.592 | task 303: starting at 100, adding task ID 303 5 times
+20:38:27.594 | SEND TASK_RESULT task=303 attempt=1 retry=1 result=1615
+20:38:27.595 | SEND TASK_RESULT task=303 flag=NOT_FRAGMENTED bytes=18
+20:38:27.741 | SEND HEARTBEAT worker=3
+20:38:27.748 | RECV ACK_RESULT task=303
+20:38:27.749 | RECV ACK_RESULT task=303 worker=3 attempt=1
+20:38:27.751 | task 303 acknowledged explicitly.
+20:38:28.254 | RECV TASK_DISPATCH task=307
+20:38:28.257 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=38355.746
+20:38:28.258 | task 307: starting at 100, adding task ID 307 5 times
+20:38:28.260 | SEND TASK_RESULT task=307 attempt=1 retry=1 result=1635
+20:38:28.261 | SEND TASK_RESULT task=307 flag=NOT_FRAGMENTED bytes=18
+20:38:28.415 | RECV ACK_RESULT task=307
+20:38:28.417 | RECV ACK_RESULT task=307 worker=3 attempt=1
+20:38:28.419 | task 307 acknowledged explicitly.
+20:38:28.745 | SEND HEARTBEAT worker=3
+20:38:28.916 | RECV TASK_DISPATCH task=311
+20:38:28.919 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=38854.381
+20:38:28.920 | task 311: starting at 100, adding task ID 311 5 times
+20:38:28.922 | SEND TASK_RESULT task=311 attempt=1 retry=1 result=1655
+20:38:28.923 | SEND TASK_RESULT task=311 flag=NOT_FRAGMENTED bytes=18
+20:38:29.076 | RECV ACK_RESULT task=311
+20:38:29.084 | RECV ACK_RESULT task=311 worker=3 attempt=1
+20:38:29.089 | task 311 acknowledged explicitly.
+20:38:29.593 | RECV TASK_DISPATCH task=315
+20:38:29.598 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=39361.280
+20:38:29.600 | task 315: starting at 100, adding task ID 315 5 times
+20:38:29.601 | SEND TASK_RESULT task=315 attempt=1 retry=1 result=1675
+20:38:29.602 | SEND TASK_RESULT task=315 flag=NOT_FRAGMENTED bytes=18
+20:38:29.755 | SEND HEARTBEAT worker=3
+20:38:29.755 | RECV ACK_RESULT task=315
+20:38:29.759 | RECV ACK_RESULT task=315 worker=3 attempt=1
+20:38:29.761 | task 315 acknowledged explicitly.
+20:38:30.267 | RECV TASK_DISPATCH task=319
+20:38:30.274 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=39873.054
+20:38:30.282 | task 319: starting at 100, adding task ID 319 5 times
+20:38:30.285 | SEND TASK_RESULT task=319 attempt=1 retry=1 result=1695
+20:38:30.286 | SEND TASK_RESULT task=319 flag=NOT_FRAGMENTED bytes=18
+20:38:30.439 | RECV ACK_RESULT task=319
+20:38:30.447 | RECV ACK_RESULT task=319 worker=3 attempt=1
+20:38:30.453 | task 319 acknowledged explicitly.
+20:38:30.758 | SEND HEARTBEAT worker=3
+20:38:30.932 | RECV TASK_DISPATCH task=323
+20:38:30.940 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=40357.514
+20:38:30.948 | task 323: starting at 100, adding task ID 323 5 times
+20:38:30.954 | SEND TASK_RESULT task=323 attempt=1 retry=1 result=1715
+20:38:30.955 | SEND TASK_RESULT task=323 flag=NOT_FRAGMENTED bytes=18
+20:38:31.108 | RECV ACK_RESULT task=323
+20:38:31.111 | RECV ACK_RESULT task=323 worker=3 attempt=1
+20:38:31.113 | task 323 acknowledged explicitly.
+20:38:31.601 | RECV TASK_DISPATCH task=327
+20:38:31.603 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=40846.692
+20:38:31.605 | task 327: starting at 100, adding task ID 327 5 times
+20:38:31.607 | SEND TASK_RESULT task=327 attempt=1 retry=1 result=1735
+20:38:31.609 | SEND TASK_RESULT task=327 flag=NOT_FRAGMENTED bytes=18
+20:38:31.763 | RECV ACK_RESULT task=327
+20:38:31.764 | SEND HEARTBEAT worker=3
+20:38:31.772 | RECV ACK_RESULT task=327 worker=3 attempt=1
+20:38:31.783 | task 327 acknowledged explicitly.
+20:38:32.271 | RECV TASK_DISPATCH task=331
+20:38:32.277 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=41338.644
+20:38:32.278 | task 331: starting at 100, adding task ID 331 5 times
+20:38:32.279 | SEND TASK_RESULT task=331 attempt=1 retry=1 result=1755
+20:38:32.281 | SEND TASK_RESULT task=331 flag=NOT_FRAGMENTED bytes=18
+20:38:32.434 | RECV ACK_RESULT task=331
+20:38:32.441 | RECV ACK_RESULT task=331 worker=3 attempt=1
+20:38:32.447 | task 331 acknowledged explicitly.
+20:38:32.779 | SEND HEARTBEAT worker=3
+20:38:32.942 | RECV TASK_DISPATCH task=335
+20:38:32.949 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=41838.718
+20:38:32.953 | task 335: starting at 100, adding task ID 335 5 times
+20:38:32.955 | SEND TASK_RESULT task=335 attempt=1 retry=1 result=1775
+20:38:32.956 | SEND TASK_RESULT task=335 flag=NOT_FRAGMENTED bytes=18
+20:38:33.110 | RECV ACK_RESULT task=335
+20:38:33.117 | RECV ACK_RESULT task=335 worker=3 attempt=1
+20:38:33.123 | task 335 acknowledged explicitly.
+20:38:33.611 | RECV TASK_DISPATCH task=339
+20:38:33.619 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=42332.309
+20:38:33.627 | task 339: starting at 100, adding task ID 339 5 times
+20:38:33.632 | SEND TASK_RESULT task=339 attempt=1 retry=1 result=1795
+20:38:33.633 | SEND TASK_RESULT task=339 flag=NOT_FRAGMENTED bytes=18
+20:38:33.782 | SEND HEARTBEAT worker=3
+20:38:33.786 | RECV ACK_RESULT task=339
+20:38:33.789 | RECV ACK_RESULT task=339 worker=3 attempt=1
+20:38:33.791 | task 339 acknowledged explicitly.
+20:38:34.281 | RECV TASK_DISPATCH task=343
+20:38:34.283 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=42822.263
+20:38:34.284 | task 343: starting at 100, adding task ID 343 5 times
+20:38:34.286 | SEND TASK_RESULT task=343 attempt=1 retry=1 result=1815
+20:38:34.287 | SEND TASK_RESULT task=343 flag=NOT_FRAGMENTED bytes=18
+20:38:34.440 | RECV ACK_RESULT task=343
+20:38:34.447 | RECV ACK_RESULT task=343 worker=3 attempt=1
+20:38:34.449 | task 343 acknowledged explicitly.
+20:38:34.788 | SEND HEARTBEAT worker=3
+20:38:34.939 | RECV TASK_DISPATCH task=347
+20:38:34.947 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=43319.074
+20:38:34.954 | task 347: starting at 100, adding task ID 347 5 times
+20:38:34.960 | SEND TASK_RESULT task=347 attempt=1 retry=1 result=1835
+20:38:34.964 | SEND TASK_RESULT task=347 flag=NOT_FRAGMENTED bytes=18
+20:38:35.118 | RECV ACK_RESULT task=347
+20:38:35.122 | RECV ACK_RESULT task=347 worker=3 attempt=1
+20:38:35.124 | task 347 acknowledged explicitly.
+20:38:35.626 | RECV TASK_DISPATCH task=351
+20:38:35.633 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=43826.306
+20:38:35.639 | task 351: starting at 100, adding task ID 351 5 times
+20:38:35.643 | SEND TASK_RESULT task=351 attempt=1 retry=1 result=1855
+20:38:35.644 | SEND TASK_RESULT task=351 flag=NOT_FRAGMENTED bytes=18
+20:38:35.790 | SEND HEARTBEAT worker=3
+20:38:35.797 | RECV ACK_RESULT task=351
+20:38:35.799 | RECV ACK_RESULT task=351 worker=3 attempt=1
+20:38:35.801 | task 351 acknowledged explicitly.
+20:38:36.292 | RECV TASK_DISPATCH task=355
+20:38:36.301 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=44324.716
+20:38:36.309 | task 355: starting at 100, adding task ID 355 5 times
+20:38:36.316 | SEND TASK_RESULT task=355 attempt=1 retry=1 result=1875
+20:38:36.322 | SEND TASK_RESULT task=355 flag=NOT_FRAGMENTED bytes=18
+20:38:36.479 | RECV ACK_RESULT task=355
+20:38:36.485 | RECV ACK_RESULT task=355 worker=3 attempt=1
+20:38:36.487 | task 355 acknowledged explicitly.
+20:38:36.794 | SEND HEARTBEAT worker=3
+20:38:36.980 | RECV TASK_DISPATCH task=359
+20:38:36.987 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=44823.495
+20:38:36.995 | task 359: starting at 100, adding task ID 359 5 times
+20:38:37.000 | SEND TASK_RESULT task=359 attempt=1 retry=1 result=1895
+20:38:37.002 | SEND TASK_RESULT task=359 flag=NOT_FRAGMENTED bytes=18
+20:38:37.155 | RECV ACK_RESULT task=359
+20:38:37.163 | RECV ACK_RESULT task=359 worker=3 attempt=1
+20:38:37.169 | task 359 acknowledged explicitly.
+20:38:37.646 | RECV TASK_DISPATCH task=363
+20:38:37.654 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=45306.073
+20:38:37.661 | task 363: starting at 100, adding task ID 363 5 times
+20:38:37.668 | SEND TASK_RESULT task=363 attempt=1 retry=1 result=1915
+20:38:37.671 | SEND TASK_RESULT task=363 flag=NOT_FRAGMENTED bytes=18
+20:38:37.802 | SEND HEARTBEAT worker=3
+20:38:37.824 | RECV ACK_RESULT task=363
+20:38:37.826 | RECV ACK_RESULT task=363 worker=3 attempt=1
+20:38:37.828 | task 363 acknowledged explicitly.
+20:38:38.338 | RECV TASK_DISPATCH task=367
+20:38:38.339 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=45816.244
+20:38:38.340 | task 367: starting at 100, adding task ID 367 5 times
+20:38:38.342 | SEND TASK_RESULT task=367 attempt=1 retry=1 result=1935
+20:38:38.343 | SEND TASK_RESULT task=367 flag=NOT_FRAGMENTED bytes=18
+20:38:38.497 | RECV ACK_RESULT task=367
+20:38:38.500 | RECV ACK_RESULT task=367 worker=3 attempt=1
+20:38:38.501 | task 367 acknowledged explicitly.
+20:38:38.808 | SEND HEARTBEAT worker=3
+20:38:38.979 | RECV TASK_DISPATCH task=371
+20:38:38.981 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=46294.115
+20:38:38.982 | task 371: starting at 100, adding task ID 371 5 times
+20:38:38.984 | SEND TASK_RESULT task=371 attempt=1 retry=1 result=1955
+20:38:38.985 | SEND TASK_RESULT task=371 flag=NOT_FRAGMENTED bytes=18
+20:38:39.139 | RECV ACK_RESULT task=371
+20:38:39.142 | RECV ACK_RESULT task=371 worker=3 attempt=1
+20:38:39.144 | task 371 acknowledged explicitly.
+20:38:39.622 | RECV TASK_DISPATCH task=375
+20:38:39.624 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=46773.141
+20:38:39.626 | task 375: starting at 100, adding task ID 375 5 times
+20:38:39.627 | SEND TASK_RESULT task=375 attempt=1 retry=1 result=1975
+20:38:39.628 | SEND TASK_RESULT task=375 flag=NOT_FRAGMENTED bytes=18
+20:38:39.781 | RECV ACK_RESULT task=375
+20:38:39.785 | RECV ACK_RESULT task=375 worker=3 attempt=1
+20:38:39.787 | task 375 acknowledged explicitly.
+20:38:39.812 | SEND HEARTBEAT worker=3
+20:38:40.274 | RECV TASK_DISPATCH task=379
+20:38:40.282 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=47266.733
+20:38:40.289 | task 379: starting at 100, adding task ID 379 5 times
+20:38:40.290 | SEND TASK_RESULT task=379 attempt=1 retry=1 result=1995
+20:38:40.292 | SEND TASK_RESULT task=379 flag=NOT_FRAGMENTED bytes=18
+20:38:40.444 | RECV ACK_RESULT task=379
+20:38:40.445 | RECV ACK_RESULT task=379 worker=3 attempt=1
+20:38:40.447 | task 379 acknowledged explicitly.
+20:38:40.816 | SEND HEARTBEAT worker=3
+20:38:40.928 | RECV TASK_DISPATCH task=383
+20:38:40.931 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=47749.257
+20:38:40.933 | task 383: starting at 100, adding task ID 383 5 times
+20:38:40.934 | SEND TASK_RESULT task=383 attempt=1 retry=1 result=2015
+20:38:40.935 | SEND TASK_RESULT task=383 flag=NOT_FRAGMENTED bytes=18
+20:38:41.088 | RECV ACK_RESULT task=383
+20:38:41.091 | RECV ACK_RESULT task=383 worker=3 attempt=1
+20:38:41.093 | task 383 acknowledged explicitly.
+20:38:41.582 | RECV TASK_DISPATCH task=387
+20:38:41.588 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=48242.948
+20:38:41.590 | task 387: starting at 100, adding task ID 387 5 times
+20:38:41.591 | SEND TASK_RESULT task=387 attempt=1 retry=1 result=2035
+20:38:41.593 | SEND TASK_RESULT task=387 flag=NOT_FRAGMENTED bytes=18
+20:38:41.746 | RECV ACK_RESULT task=387
+20:38:41.753 | RECV ACK_RESULT task=387 worker=3 attempt=1
+20:38:41.761 | task 387 acknowledged explicitly.
+20:38:41.820 | SEND HEARTBEAT worker=3
+20:38:42.285 | RECV TASK_DISPATCH task=391
+20:38:42.287 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=48764.478
+20:38:42.289 | task 391: starting at 100, adding task ID 391 5 times
+20:38:42.290 | SEND TASK_RESULT task=391 attempt=1 retry=1 result=2055
+20:38:42.292 | SEND TASK_RESULT task=391 flag=NOT_FRAGMENTED bytes=18
+20:38:42.444 | RECV ACK_RESULT task=391
+20:38:42.446 | RECV ACK_RESULT task=391 worker=3 attempt=1
+20:38:42.447 | task 391 acknowledged explicitly.
+20:38:42.831 | SEND HEARTBEAT worker=3
+20:38:42.952 | RECV TASK_DISPATCH task=395
+20:38:42.960 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=49275.131
+20:38:42.963 | task 395: starting at 100, adding task ID 395 5 times
+20:38:42.965 | SEND TASK_RESULT task=395 attempt=1 retry=1 result=2075
+20:38:42.966 | SEND TASK_RESULT task=395 flag=NOT_FRAGMENTED bytes=18
+20:38:43.120 | RECV ACK_RESULT task=395
+20:38:43.128 | RECV ACK_RESULT task=395 worker=3 attempt=1
+20:38:43.136 | task 395 acknowledged explicitly.
+20:38:43.621 | RECV TASK_DISPATCH task=399
+20:38:43.629 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=49762.144
+20:38:43.632 | task 399: starting at 100, adding task ID 399 5 times
+20:38:43.634 | SEND TASK_RESULT task=399 attempt=1 retry=1 result=2095
+20:38:43.635 | SEND TASK_RESULT task=399 flag=NOT_FRAGMENTED bytes=18
+20:38:43.789 | RECV ACK_RESULT task=399
+20:38:43.796 | RECV ACK_RESULT task=399 worker=3 attempt=1
+20:38:43.803 | task 399 acknowledged explicitly.
+20:38:43.840 | SEND HEARTBEAT worker=3
+20:38:44.298 | RECV TASK_DISPATCH task=403
+20:38:44.306 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=50258.399
+20:38:44.309 | task 403: starting at 100, adding task ID 403 5 times
+20:38:44.310 | SEND TASK_RESULT task=403 attempt=1 retry=1 result=2115
+20:38:44.312 | SEND TASK_RESULT task=403 flag=NOT_FRAGMENTED bytes=18
+20:38:44.465 | RECV ACK_RESULT task=403
+20:38:44.469 | RECV ACK_RESULT task=403 worker=3 attempt=1
+20:38:44.470 | task 403 acknowledged explicitly.
+20:38:44.843 | SEND HEARTBEAT worker=3
+20:38:44.969 | RECV TASK_DISPATCH task=407
+20:38:44.976 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=50762.823
+20:38:44.980 | task 407: starting at 100, adding task ID 407 5 times
+20:38:44.981 | SEND TASK_RESULT task=407 attempt=1 retry=1 result=2135
+20:38:44.982 | SEND TASK_RESULT task=407 flag=NOT_FRAGMENTED bytes=18
+20:38:45.136 | RECV ACK_RESULT task=407
+20:38:45.160 | RECV ACK_RESULT task=407 worker=3 attempt=1
+20:38:45.162 | task 407 acknowledged explicitly.
+20:38:45.643 | RECV TASK_DISPATCH task=411
+20:38:45.646 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=51245.294
+20:38:45.648 | task 411: starting at 100, adding task ID 411 5 times
+20:38:45.649 | SEND TASK_RESULT task=411 attempt=1 retry=1 result=2155
+20:38:45.651 | SEND TASK_RESULT task=411 flag=NOT_FRAGMENTED bytes=18
+20:38:45.804 | RECV ACK_RESULT task=411
+20:38:45.812 | RECV ACK_RESULT task=411 worker=3 attempt=1
+20:38:45.820 | task 411 acknowledged explicitly.
+20:38:45.852 | SEND HEARTBEAT worker=3
+20:38:46.309 | RECV TASK_DISPATCH task=415
+20:38:46.317 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=51738.416
+20:38:46.325 | task 415: starting at 100, adding task ID 415 5 times
+20:38:46.330 | SEND TASK_RESULT task=415 attempt=1 retry=1 result=2175
+20:38:46.334 | SEND TASK_RESULT task=415 flag=NOT_FRAGMENTED bytes=18
+20:38:46.487 | RECV ACK_RESULT task=415
+20:38:46.490 | RECV ACK_RESULT task=415 worker=3 attempt=1
+20:38:46.491 | task 415 acknowledged explicitly.
+20:38:46.863 | SEND HEARTBEAT worker=3
+20:38:46.998 | RECV TASK_DISPATCH task=419
+20:38:47.005 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=52250.936
+20:38:47.012 | task 419: starting at 100, adding task ID 419 5 times
+20:38:47.014 | SEND TASK_RESULT task=419 attempt=1 retry=1 result=2195
+20:38:47.015 | SEND TASK_RESULT task=419 flag=NOT_FRAGMENTED bytes=18
+20:38:47.168 | RECV ACK_RESULT task=419
+20:38:47.176 | RECV ACK_RESULT task=419 worker=3 attempt=1
+20:38:47.183 | task 419 acknowledged explicitly.
+20:38:47.669 | RECV TASK_DISPATCH task=423
+20:38:47.676 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=52738.205
+20:38:47.684 | task 423: starting at 100, adding task ID 423 5 times
+20:38:47.691 | SEND TASK_RESULT task=423 attempt=1 retry=1 result=2215
+20:38:47.694 | SEND TASK_RESULT task=423 flag=NOT_FRAGMENTED bytes=18
+20:38:47.848 | RECV ACK_RESULT task=423
+20:38:47.855 | RECV ACK_RESULT task=423 worker=3 attempt=1
+20:38:47.862 | task 423 acknowledged explicitly.
+20:38:47.866 | SEND HEARTBEAT worker=3
+20:38:48.366 | RECV TASK_DISPATCH task=427
+20:38:48.373 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=53247.105
+20:38:48.377 | task 427: starting at 100, adding task ID 427 5 times
+20:38:48.378 | SEND TASK_RESULT task=427 attempt=1 retry=1 result=2235
+20:38:48.379 | SEND TASK_RESULT task=427 flag=NOT_FRAGMENTED bytes=18
+20:38:48.533 | RECV ACK_RESULT task=427
+20:38:48.537 | RECV ACK_RESULT task=427 worker=3 attempt=1
+20:38:48.539 | task 427 acknowledged explicitly.
+20:38:48.867 | SEND HEARTBEAT worker=3
+20:38:49.041 | RECV TASK_DISPATCH task=431
+20:38:49.048 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=53754.820
+20:38:49.056 | task 431: starting at 100, adding task ID 431 5 times
+20:38:49.062 | SEND TASK_RESULT task=431 attempt=1 retry=1 result=2255
+20:38:49.066 | SEND TASK_RESULT task=431 flag=NOT_FRAGMENTED bytes=18
+20:38:49.219 | RECV ACK_RESULT task=431
+20:38:49.222 | RECV ACK_RESULT task=431 worker=3 attempt=1
+20:38:49.224 | task 431 acknowledged explicitly.
+20:38:49.710 | RECV TASK_DISPATCH task=435
+20:38:49.718 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=54247.201
+20:38:49.726 | task 435: starting at 100, adding task ID 435 5 times
+20:38:49.732 | SEND TASK_RESULT task=435 attempt=1 retry=1 result=2275
+20:38:49.734 | SEND TASK_RESULT task=435 flag=NOT_FRAGMENTED bytes=18
+20:38:49.878 | SEND HEARTBEAT worker=3
+20:38:49.888 | RECV ACK_RESULT task=435
+20:38:49.889 | RECV ACK_RESULT task=435 worker=3 attempt=1
+20:38:49.890 | task 435 acknowledged explicitly.
+20:38:50.376 | RECV TASK_DISPATCH task=439
+20:38:50.384 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=54739.775
+20:38:50.391 | task 439: starting at 100, adding task ID 439 5 times
+20:38:50.395 | SEND TASK_RESULT task=439 attempt=1 retry=1 result=2295
+20:38:50.397 | SEND TASK_RESULT task=439 flag=NOT_FRAGMENTED bytes=18
+20:38:50.550 | RECV ACK_RESULT task=439
+20:38:50.554 | RECV ACK_RESULT task=439 worker=3 attempt=1
+20:38:50.557 | task 439 acknowledged explicitly.
+20:38:50.881 | SEND HEARTBEAT worker=3
+20:38:51.039 | RECV TASK_DISPATCH task=443
+20:38:51.046 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=55228.104
+20:38:51.049 | task 443: starting at 100, adding task ID 443 5 times
+20:38:51.050 | SEND TASK_RESULT task=443 attempt=1 retry=1 result=2315
+20:38:51.052 | SEND TASK_RESULT task=443 flag=NOT_FRAGMENTED bytes=18
+20:38:51.205 | RECV ACK_RESULT task=443
+20:38:51.213 | RECV ACK_RESULT task=443 worker=3 attempt=1
+20:38:51.221 | task 443 acknowledged explicitly.
+20:38:51.721 | RECV TASK_DISPATCH task=447
+20:38:51.728 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=55731.070
+20:38:51.736 | task 447: starting at 100, adding task ID 447 5 times
+20:38:51.740 | SEND TASK_RESULT task=447 attempt=1 retry=1 result=2335
+20:38:51.742 | SEND TASK_RESULT task=447 flag=NOT_FRAGMENTED bytes=18
+20:38:51.883 | SEND HEARTBEAT worker=3
+20:38:51.894 | RECV ACK_RESULT task=447
+20:38:51.896 | RECV ACK_RESULT task=447 worker=3 attempt=1
+20:38:51.898 | task 447 acknowledged explicitly.
+20:38:52.402 | RECV TASK_DISPATCH task=451
+20:38:52.406 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=56237.534
+20:38:52.408 | task 451: starting at 100, adding task ID 451 5 times
+20:38:52.409 | SEND TASK_RESULT task=451 attempt=1 retry=1 result=2355
+20:38:52.410 | SEND TASK_RESULT task=451 flag=NOT_FRAGMENTED bytes=18
+20:38:52.563 | RECV ACK_RESULT task=451
+20:38:52.568 | RECV ACK_RESULT task=451 worker=3 attempt=1
+20:38:52.572 | task 451 acknowledged explicitly.
+20:38:52.891 | SEND HEARTBEAT worker=3
+20:38:53.067 | RECV TASK_DISPATCH task=455
+20:38:53.074 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=56738.708
+20:38:53.081 | task 455: starting at 100, adding task ID 455 5 times
+20:38:53.083 | SEND TASK_RESULT task=455 attempt=1 retry=1 result=2375
+20:38:53.084 | SEND TASK_RESULT task=455 flag=NOT_FRAGMENTED bytes=18
+20:38:53.237 | RECV ACK_RESULT task=455
+20:38:53.245 | RECV ACK_RESULT task=455 worker=3 attempt=1
+20:38:53.251 | task 455 acknowledged explicitly.
+20:38:53.746 | RECV TASK_DISPATCH task=459
+20:38:53.751 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=57236.466
+20:38:53.753 | task 459: starting at 100, adding task ID 459 5 times
+20:38:53.755 | SEND TASK_RESULT task=459 attempt=1 retry=1 result=2395
+20:38:53.757 | SEND TASK_RESULT task=459 flag=NOT_FRAGMENTED bytes=18
+20:38:53.899 | SEND HEARTBEAT worker=3
+20:38:53.911 | RECV ACK_RESULT task=459
+20:38:53.919 | RECV ACK_RESULT task=459 worker=3 attempt=1
+20:38:53.923 | task 459 acknowledged explicitly.
+20:38:54.428 | RECV TASK_DISPATCH task=463
+20:38:54.435 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=57746.901
+20:38:54.441 | task 463: starting at 100, adding task ID 463 5 times
+20:38:54.443 | SEND TASK_RESULT task=463 attempt=1 retry=1 result=2415
+20:38:54.444 | SEND TASK_RESULT task=463 flag=NOT_FRAGMENTED bytes=18
+20:38:54.598 | RECV ACK_RESULT task=463
+20:38:54.607 | RECV ACK_RESULT task=463 worker=3 attempt=1
+20:38:54.614 | task 463 acknowledged explicitly.
+20:38:54.910 | SEND HEARTBEAT worker=3
+20:38:55.114 | RECV TASK_DISPATCH task=467
+20:38:55.117 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=58245.081
+20:38:55.118 | task 467: starting at 100, adding task ID 467 5 times
+20:38:55.120 | SEND TASK_RESULT task=467 attempt=1 retry=1 result=2435
+20:38:55.121 | SEND TASK_RESULT task=467 flag=NOT_FRAGMENTED bytes=18
+20:38:55.274 | RECV ACK_RESULT task=467
+20:38:55.283 | RECV ACK_RESULT task=467 worker=3 attempt=1
+20:38:55.291 | task 467 acknowledged explicitly.
+20:38:55.781 | RECV TASK_DISPATCH task=471
+20:38:55.786 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=58734.199
+20:38:55.790 | task 471: starting at 100, adding task ID 471 5 times
+20:38:55.791 | SEND TASK_RESULT task=471 attempt=1 retry=1 result=2455
+20:38:55.793 | SEND TASK_RESULT task=471 flag=NOT_FRAGMENTED bytes=18
+20:38:55.915 | SEND HEARTBEAT worker=3
+20:38:55.945 | RECV ACK_RESULT task=471
+20:38:55.947 | RECV ACK_RESULT task=471 worker=3 attempt=1
+20:38:55.949 | task 471 acknowledged explicitly.
+20:38:56.461 | RECV TASK_DISPATCH task=475
+20:38:56.462 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=59246.090
+20:38:56.463 | task 475: starting at 100, adding task ID 475 5 times
+20:38:56.464 | SEND TASK_RESULT task=475 attempt=1 retry=1 result=2475
+20:38:56.465 | SEND TASK_RESULT task=475 flag=NOT_FRAGMENTED bytes=18
+20:38:56.618 | RECV ACK_RESULT task=475
+20:38:56.624 | RECV ACK_RESULT task=475 worker=3 attempt=1
+20:38:56.626 | task 475 acknowledged explicitly.
+20:38:56.920 | SEND HEARTBEAT worker=3
+20:38:57.117 | RECV TASK_DISPATCH task=479
+20:38:57.124 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=59742.261
+20:38:57.125 | task 479: starting at 100, adding task ID 479 5 times
+20:38:57.127 | SEND TASK_RESULT task=479 attempt=1 retry=1 result=2495
+20:38:57.128 | SEND TASK_RESULT task=479 flag=NOT_FRAGMENTED bytes=18
+20:38:57.282 | RECV ACK_RESULT task=479
+20:38:57.290 | RECV ACK_RESULT task=479 worker=3 attempt=1
+20:38:57.299 | task 479 acknowledged explicitly.
+20:38:57.791 | RECV TASK_DISPATCH task=483
+20:38:57.799 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=60236.509
+20:38:57.807 | task 483: starting at 100, adding task ID 483 5 times
+20:38:57.814 | SEND TASK_RESULT task=483 attempt=1 retry=1 result=2515
+20:38:57.817 | SEND TASK_RESULT task=483 flag=NOT_FRAGMENTED bytes=18
+20:38:57.928 | SEND HEARTBEAT worker=3
+20:38:57.970 | RECV ACK_RESULT task=483
+20:38:57.978 | RECV ACK_RESULT task=483 worker=3 attempt=1
+20:38:57.981 | task 483 acknowledged explicitly.
+20:38:58.484 | RECV TASK_DISPATCH task=487
+20:38:58.488 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=60740.891
+20:38:58.490 | task 487: starting at 100, adding task ID 487 5 times
+20:38:58.491 | SEND TASK_RESULT task=487 attempt=1 retry=1 result=2535
+20:38:58.492 | SEND TASK_RESULT task=487 flag=NOT_FRAGMENTED bytes=18
+20:38:58.645 | RECV ACK_RESULT task=487
+20:38:58.653 | RECV ACK_RESULT task=487 worker=3 attempt=1
+20:38:58.656 | task 487 acknowledged explicitly.
+20:38:58.936 | SEND HEARTBEAT worker=3
+20:38:59.154 | RECV TASK_DISPATCH task=491
+20:38:59.162 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=61245.619
+20:38:59.169 | task 491: starting at 100, adding task ID 491 5 times
+20:38:59.176 | SEND TASK_RESULT task=491 attempt=1 retry=1 result=2555
+20:38:59.178 | SEND TASK_RESULT task=491 flag=NOT_FRAGMENTED bytes=18
+20:38:59.331 | RECV ACK_RESULT task=491
+20:38:59.334 | RECV ACK_RESULT task=491 worker=3 attempt=1
+20:38:59.335 | task 491 acknowledged explicitly.
+20:38:59.825 | RECV TASK_DISPATCH task=495
+20:38:59.833 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=61741.152
+20:38:59.840 | task 495: starting at 100, adding task ID 495 5 times
+20:38:59.845 | SEND TASK_RESULT task=495 attempt=1 retry=1 result=2575
+20:38:59.846 | SEND TASK_RESULT task=495 flag=NOT_FRAGMENTED bytes=18
+20:38:59.942 | SEND HEARTBEAT worker=3
+20:38:59.999 | RECV ACK_RESULT task=495
+20:39:00.002 | RECV ACK_RESULT task=495 worker=3 attempt=1
+20:39:00.004 | task 495 acknowledged explicitly.
+20:39:00.498 | RECV TASK_DISPATCH task=499
+20:39:00.500 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=62236.724
+20:39:00.502 | task 499: starting at 100, adding task ID 499 5 times
+20:39:00.503 | SEND TASK_RESULT task=499 attempt=1 retry=1 result=2595
+20:39:00.504 | SEND TASK_RESULT task=499 flag=NOT_FRAGMENTED bytes=18
+20:39:00.657 | RECV ACK_RESULT task=499
+20:39:00.664 | RECV ACK_RESULT task=499 worker=3 attempt=1
+20:39:00.670 | task 499 acknowledged explicitly.
+20:39:00.949 | SEND HEARTBEAT worker=3
+20:39:01.183 | RECV TASK_DISPATCH task=503
+20:39:01.190 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=62755.569
+20:39:01.198 | task 503: starting at 100, adding task ID 503 5 times
+20:39:01.200 | SEND TASK_RESULT task=503 attempt=1 retry=1 result=2615
+20:39:01.201 | SEND TASK_RESULT task=503 flag=NOT_FRAGMENTED bytes=18
+20:39:01.354 | RECV ACK_RESULT task=503
+20:39:01.357 | RECV ACK_RESULT task=503 worker=3 attempt=1
+20:39:01.359 | task 503 acknowledged explicitly.
+20:39:01.856 | RECV TASK_DISPATCH task=507
+20:39:01.858 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=63252.878
+20:39:01.859 | task 507: starting at 100, adding task ID 507 5 times
+20:39:01.861 | SEND TASK_RESULT task=507 attempt=1 retry=1 result=2635
+20:39:01.862 | SEND TASK_RESULT task=507 flag=NOT_FRAGMENTED bytes=18
+20:39:01.959 | SEND HEARTBEAT worker=3
+20:39:02.015 | RECV ACK_RESULT task=507
+20:39:02.017 | RECV ACK_RESULT task=507 worker=3 attempt=1
+20:39:02.019 | task 507 acknowledged explicitly.
+20:39:02.519 | RECV TASK_DISPATCH task=511
+20:39:02.527 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=63760.126
+20:39:02.533 | task 511: starting at 100, adding task ID 511 5 times
+20:39:02.535 | SEND TASK_RESULT task=511 attempt=1 retry=1 result=2655
+20:39:02.536 | SEND TASK_RESULT task=511 flag=NOT_FRAGMENTED bytes=18
+20:39:02.689 | RECV ACK_RESULT task=511
+20:39:02.697 | RECV ACK_RESULT task=511 worker=3 attempt=1
+20:39:02.704 | task 511 acknowledged explicitly.
+20:39:02.965 | SEND HEARTBEAT worker=3
+20:39:03.195 | RECV TASK_DISPATCH task=515
+20:39:03.200 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=64250.650
+20:39:03.202 | task 515: starting at 100, adding task ID 515 5 times
+20:39:03.203 | SEND TASK_RESULT task=515 attempt=1 retry=1 result=2675
+20:39:03.204 | SEND TASK_RESULT task=515 flag=NOT_FRAGMENTED bytes=18
+20:39:03.358 | RECV ACK_RESULT task=515
+20:39:03.361 | RECV ACK_RESULT task=515 worker=3 attempt=1
+20:39:03.362 | task 515 acknowledged explicitly.
+20:39:03.850 | RECV TASK_DISPATCH task=519
+20:39:03.853 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=64740.098
+20:39:03.855 | task 519: starting at 100, adding task ID 519 5 times
+20:39:03.857 | SEND TASK_RESULT task=519 attempt=1 retry=1 result=2695
+20:39:03.858 | SEND TASK_RESULT task=519 flag=NOT_FRAGMENTED bytes=18
+20:39:03.972 | SEND HEARTBEAT worker=3
+20:39:04.012 | RECV ACK_RESULT task=519
+20:39:04.019 | RECV ACK_RESULT task=519 worker=3 attempt=1
+20:39:04.027 | task 519 acknowledged explicitly.
+20:39:04.507 | RECV TASK_DISPATCH task=523
+20:39:04.514 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=65224.076
+20:39:04.517 | task 523: starting at 100, adding task ID 523 5 times
+20:39:04.518 | SEND TASK_RESULT task=523 attempt=1 retry=1 result=2715
+20:39:04.520 | SEND TASK_RESULT task=523 flag=NOT_FRAGMENTED bytes=18
+20:39:04.673 | RECV ACK_RESULT task=523
+20:39:04.680 | RECV ACK_RESULT task=523 worker=3 attempt=1
+20:39:04.682 | task 523 acknowledged explicitly.
+20:39:04.981 | SEND HEARTBEAT worker=3
+20:39:05.179 | RECV TASK_DISPATCH task=527
+20:39:05.181 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=65721.960
+20:39:05.182 | task 527: starting at 100, adding task ID 527 5 times
+20:39:05.184 | SEND TASK_RESULT task=527 attempt=1 retry=1 result=2735
+20:39:05.185 | SEND TASK_RESULT task=527 flag=NOT_FRAGMENTED bytes=18
+20:39:05.338 | RECV ACK_RESULT task=527
+20:39:05.340 | RECV ACK_RESULT task=527 worker=3 attempt=1
+20:39:05.341 | task 527 acknowledged explicitly.
+20:39:05.818 | RECV TASK_DISPATCH task=531
+20:39:05.820 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=66199.461
+20:39:05.821 | task 531: starting at 100, adding task ID 531 5 times
+20:39:05.822 | SEND TASK_RESULT task=531 attempt=1 retry=1 result=2755
+20:39:05.824 | SEND TASK_RESULT task=531 flag=NOT_FRAGMENTED bytes=18
+20:39:05.977 | RECV ACK_RESULT task=531
+20:39:05.982 | RECV ACK_RESULT task=531 worker=3 attempt=1
+20:39:05.985 | task 531 acknowledged explicitly.
+20:39:05.986 | SEND HEARTBEAT worker=3
+20:39:06.478 | RECV TASK_DISPATCH task=535
+20:39:06.486 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=66697.890
+20:39:06.493 | task 535: starting at 100, adding task ID 535 5 times
+20:39:06.500 | SEND TASK_RESULT task=535 attempt=1 retry=1 result=2775
+20:39:06.507 | SEND TASK_RESULT task=535 flag=NOT_FRAGMENTED bytes=18
+20:39:06.662 | RECV ACK_RESULT task=535
+20:39:06.666 | RECV ACK_RESULT task=535 worker=3 attempt=1
+20:39:06.670 | task 535 acknowledged explicitly.
+20:39:06.988 | SEND HEARTBEAT worker=3
+20:39:07.154 | RECV TASK_DISPATCH task=539
+20:39:07.160 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=67187.452
+20:39:07.166 | task 539: starting at 100, adding task ID 539 5 times
+20:39:07.169 | SEND TASK_RESULT task=539 attempt=1 retry=1 result=2795
+20:39:07.170 | SEND TASK_RESULT task=539 flag=NOT_FRAGMENTED bytes=18
+20:39:07.323 | RECV ACK_RESULT task=539
+20:39:07.330 | RECV ACK_RESULT task=539 worker=3 attempt=1
+20:39:07.332 | task 539 acknowledged explicitly.
+20:39:07.808 | RECV TASK_DISPATCH task=543
+20:39:07.810 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=67663.304
+20:39:07.811 | task 543: starting at 100, adding task ID 543 5 times
+20:39:07.812 | SEND TASK_RESULT task=543 attempt=1 retry=1 result=2815
+20:39:07.814 | SEND TASK_RESULT task=543 flag=NOT_FRAGMENTED bytes=18
+20:39:07.967 | RECV ACK_RESULT task=543
+20:39:07.973 | RECV ACK_RESULT task=543 worker=3 attempt=1
+20:39:07.975 | task 543 acknowledged explicitly.
+20:39:07.990 | SEND HEARTBEAT worker=3
+20:39:08.466 | RECV TASK_DISPATCH task=547
+20:39:08.469 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=68155.381
+20:39:08.470 | task 547: starting at 100, adding task ID 547 5 times
+20:39:08.472 | SEND TASK_RESULT task=547 attempt=1 retry=1 result=2835
+20:39:08.473 | SEND TASK_RESULT task=547 flag=NOT_FRAGMENTED bytes=18
+20:39:08.627 | RECV ACK_RESULT task=547
+20:39:08.634 | RECV ACK_RESULT task=547 worker=3 attempt=1
+20:39:08.642 | task 547 acknowledged explicitly.
+20:39:08.992 | SEND HEARTBEAT worker=3
+20:39:09.130 | RECV TASK_DISPATCH task=551
+20:39:09.134 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=68639.532
+20:39:09.135 | task 551: starting at 100, adding task ID 551 5 times
+20:39:09.139 | SEND TASK_RESULT task=551 attempt=1 retry=1 result=2855
+20:39:09.141 | SEND TASK_RESULT task=551 flag=NOT_FRAGMENTED bytes=18
+20:39:09.295 | RECV ACK_RESULT task=551
+20:39:09.303 | RECV ACK_RESULT task=551 worker=3 attempt=1
+20:39:09.310 | task 551 acknowledged explicitly.
+20:39:09.809 | RECV TASK_DISPATCH task=555
+20:39:09.816 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=69140.242
+20:39:09.822 | task 555: starting at 100, adding task ID 555 5 times
+20:39:09.824 | SEND TASK_RESULT task=555 attempt=1 retry=1 result=2875
+20:39:09.826 | SEND TASK_RESULT task=555 flag=NOT_FRAGMENTED bytes=18
+20:39:09.979 | RECV ACK_RESULT task=555
+20:39:09.983 | RECV ACK_RESULT task=555 worker=3 attempt=1
+20:39:09.984 | task 555 acknowledged explicitly.
+20:39:09.994 | SEND HEARTBEAT worker=3
+20:39:10.477 | RECV TASK_DISPATCH task=559
+20:39:10.478 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=69632.883
+20:39:10.483 | task 559: starting at 100, adding task ID 559 5 times
+20:39:10.485 | SEND TASK_RESULT task=559 attempt=1 retry=1 result=2895
+20:39:10.486 | SEND TASK_RESULT task=559 flag=NOT_FRAGMENTED bytes=18
+20:39:10.640 | RECV ACK_RESULT task=559
+20:39:10.644 | RECV ACK_RESULT task=559 worker=3 attempt=1
+20:39:10.646 | task 559 acknowledged explicitly.
+20:39:10.996 | SEND HEARTBEAT worker=3
+20:39:11.129 | RECV TASK_DISPATCH task=563
+20:39:11.132 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=70117.526
+20:39:11.133 | task 563: starting at 100, adding task ID 563 5 times
+20:39:11.135 | SEND TASK_RESULT task=563 attempt=1 retry=1 result=2915
+20:39:11.136 | SEND TASK_RESULT task=563 flag=NOT_FRAGMENTED bytes=18
+20:39:11.289 | RECV ACK_RESULT task=563
+20:39:11.298 | RECV ACK_RESULT task=563 worker=3 attempt=1
+20:39:11.306 | task 563 acknowledged explicitly.
+20:39:11.785 | RECV TASK_DISPATCH task=567
+20:39:11.791 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=70598.128
+20:39:11.793 | task 567: starting at 100, adding task ID 567 5 times
+20:39:11.795 | SEND TASK_RESULT task=567 attempt=1 retry=1 result=2935
+20:39:11.797 | SEND TASK_RESULT task=567 flag=NOT_FRAGMENTED bytes=18
+20:39:11.950 | RECV ACK_RESULT task=567
+20:39:11.957 | RECV ACK_RESULT task=567 worker=3 attempt=1
+20:39:11.964 | task 567 acknowledged explicitly.
+20:39:11.999 | SEND HEARTBEAT worker=3
+20:39:12.474 | RECV TASK_DISPATCH task=571
+20:39:12.476 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=71107.871
+20:39:12.478 | task 571: starting at 100, adding task ID 571 5 times
+20:39:12.479 | SEND TASK_RESULT task=571 attempt=1 retry=1 result=2955
+20:39:12.480 | SEND TASK_RESULT task=571 flag=NOT_FRAGMENTED bytes=18
+20:39:12.633 | RECV ACK_RESULT task=571
+20:39:12.636 | RECV ACK_RESULT task=571 worker=3 attempt=1
+20:39:12.638 | task 571 acknowledged explicitly.
+20:39:13.002 | SEND HEARTBEAT worker=3
+20:39:13.165 | RECV TASK_DISPATCH task=575
+20:39:13.174 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=71642.012
+20:39:13.181 | task 575: starting at 100, adding task ID 575 5 times
+20:39:13.185 | SEND TASK_RESULT task=575 attempt=1 retry=1 result=2975
+20:39:13.186 | SEND TASK_RESULT task=575 flag=NOT_FRAGMENTED bytes=18
+20:39:13.339 | RECV ACK_RESULT task=575
+20:39:13.342 | RECV ACK_RESULT task=575 worker=3 attempt=1
+20:39:13.343 | task 575 acknowledged explicitly.
+20:39:13.836 | RECV TASK_DISPATCH task=579
+20:39:13.843 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=72140.331
+20:39:13.850 | task 579: starting at 100, adding task ID 579 5 times
+20:39:13.856 | SEND TASK_RESULT task=579 attempt=1 retry=1 result=2995
+20:39:13.860 | SEND TASK_RESULT task=579 flag=NOT_FRAGMENTED bytes=18
+20:39:14.007 | SEND HEARTBEAT worker=3
+20:39:14.013 | RECV ACK_RESULT task=579
+20:39:14.015 | RECV ACK_RESULT task=579 worker=3 attempt=1
+20:39:14.017 | task 579 acknowledged explicitly.
+20:39:14.499 | RECV TASK_DISPATCH task=583
+20:39:14.502 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=72623.000
+20:39:14.503 | task 583: starting at 100, adding task ID 583 5 times
+20:39:14.505 | SEND TASK_RESULT task=583 attempt=1 retry=1 result=3015
+20:39:14.506 | SEND TASK_RESULT task=583 flag=NOT_FRAGMENTED bytes=18
+20:39:14.659 | RECV ACK_RESULT task=583
+20:39:14.667 | RECV ACK_RESULT task=583 worker=3 attempt=1
+20:39:14.673 | task 583 acknowledged explicitly.
+20:39:15.014 | SEND HEARTBEAT worker=3
+20:39:15.182 | RECV TASK_DISPATCH task=587
+20:39:15.190 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=73137.537
+20:39:15.197 | task 587: starting at 100, adding task ID 587 5 times
+20:39:15.202 | SEND TASK_RESULT task=587 attempt=1 retry=1 result=3035
+20:39:15.204 | SEND TASK_RESULT task=587 flag=NOT_FRAGMENTED bytes=18
+20:39:15.357 | RECV ACK_RESULT task=587
+20:39:15.365 | RECV ACK_RESULT task=587 worker=3 attempt=1
+20:39:15.369 | task 587 acknowledged explicitly.
+20:39:15.861 | RECV TASK_DISPATCH task=591
+20:39:15.862 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=73629.644
+20:39:15.864 | task 591: starting at 100, adding task ID 591 5 times
+20:39:15.866 | SEND TASK_RESULT task=591 attempt=1 retry=1 result=3055
+20:39:15.868 | SEND TASK_RESULT task=591 flag=NOT_FRAGMENTED bytes=18
+20:39:16.022 | RECV ACK_RESULT task=591
+20:39:16.022 | SEND HEARTBEAT worker=3
+20:39:16.033 | RECV ACK_RESULT task=591 worker=3 attempt=1
+20:39:16.043 | task 591 acknowledged explicitly.
+20:39:16.544 | RECV TASK_DISPATCH task=595
+20:39:16.547 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=74131.346
+20:39:16.549 | task 595: starting at 100, adding task ID 595 5 times
+20:39:16.550 | SEND TASK_RESULT task=595 attempt=1 retry=1 result=3075
+20:39:16.552 | SEND TASK_RESULT task=595 flag=NOT_FRAGMENTED bytes=18
+20:39:16.705 | RECV ACK_RESULT task=595
+20:39:16.709 | RECV ACK_RESULT task=595 worker=3 attempt=1
+20:39:16.711 | task 595 acknowledged explicitly.
+20:39:17.039 | SEND HEARTBEAT worker=3
+20:39:17.197 | RECV TASK_DISPATCH task=599
+20:39:17.199 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=74616.924
+20:39:17.200 | task 599: starting at 100, adding task ID 599 5 times
+20:39:17.202 | SEND TASK_RESULT task=599 attempt=1 retry=1 result=3095
+20:39:17.203 | SEND TASK_RESULT task=599 flag=NOT_FRAGMENTED bytes=18
+20:39:17.356 | RECV ACK_RESULT task=599
+20:39:17.359 | RECV ACK_RESULT task=599 worker=3 attempt=1
+20:39:17.360 | task 599 acknowledged explicitly.
+20:39:17.837 | RECV TASK_DISPATCH task=603
+20:39:17.839 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=75094.230
+20:39:17.840 | task 603: starting at 100, adding task ID 603 5 times
+20:39:17.841 | SEND TASK_RESULT task=603 attempt=1 retry=1 result=3115
+20:39:17.843 | SEND TASK_RESULT task=603 flag=NOT_FRAGMENTED bytes=18
+20:39:17.995 | RECV ACK_RESULT task=603
+20:39:17.998 | RECV ACK_RESULT task=603 worker=3 attempt=1
+20:39:17.999 | task 603 acknowledged explicitly.
+20:39:18.041 | SEND HEARTBEAT worker=3
+20:39:18.476 | RECV TASK_DISPATCH task=607
+20:39:18.478 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=75571.156
+20:39:18.482 | task 607: starting at 100, adding task ID 607 5 times
+20:39:18.485 | SEND TASK_RESULT task=607 attempt=1 retry=1 result=3135
+20:39:18.488 | SEND TASK_RESULT task=607 flag=NOT_FRAGMENTED bytes=18
+20:39:18.641 | RECV ACK_RESULT task=607
+20:39:18.643 | RECV ACK_RESULT task=607 worker=3 attempt=1
+20:39:18.645 | task 607 acknowledged explicitly.
+20:39:19.042 | SEND HEARTBEAT worker=3
+20:39:19.160 | RECV TASK_DISPATCH task=611
+20:39:19.168 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=76093.011
+20:39:19.174 | task 611: starting at 100, adding task ID 611 5 times
+20:39:19.176 | SEND TASK_RESULT task=611 attempt=1 retry=1 result=3155
+20:39:19.177 | SEND TASK_RESULT task=611 flag=NOT_FRAGMENTED bytes=18
+20:39:19.331 | RECV ACK_RESULT task=611
+20:39:19.334 | RECV ACK_RESULT task=611 worker=3 attempt=1
+20:39:19.335 | task 611 acknowledged explicitly.
+20:39:19.811 | RECV TASK_DISPATCH task=615
+20:39:19.814 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=76570.242
+20:39:19.815 | task 615: starting at 100, adding task ID 615 5 times
+20:39:19.817 | SEND TASK_RESULT task=615 attempt=1 retry=1 result=3175
+20:39:19.818 | SEND TASK_RESULT task=615 flag=NOT_FRAGMENTED bytes=18
+20:39:19.972 | RECV ACK_RESULT task=615
+20:39:19.977 | RECV ACK_RESULT task=615 worker=3 attempt=1
+20:39:19.979 | task 615 acknowledged explicitly.
+20:39:20.044 | SEND HEARTBEAT worker=3
+20:39:20.485 | RECV TASK_DISPATCH task=619
+20:39:20.488 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=77077.493
+20:39:20.490 | task 619: starting at 100, adding task ID 619 5 times
+20:39:20.492 | SEND TASK_RESULT task=619 attempt=1 retry=1 result=3195
+20:39:20.498 | SEND TASK_RESULT task=619 flag=NOT_FRAGMENTED bytes=18
+20:39:20.651 | RECV ACK_RESULT task=619
+20:39:20.653 | RECV ACK_RESULT task=619 worker=3 attempt=1
+20:39:20.655 | task 619 acknowledged explicitly.
+20:39:21.051 | SEND HEARTBEAT worker=3
+20:39:21.165 | RECV TASK_DISPATCH task=623
+20:39:21.172 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=77593.473
+20:39:21.180 | task 623: starting at 100, adding task ID 623 5 times
+20:39:21.183 | SEND TASK_RESULT task=623 attempt=1 retry=1 result=3215
+20:39:21.184 | SEND TASK_RESULT task=623 flag=NOT_FRAGMENTED bytes=18
+20:39:21.337 | RECV ACK_RESULT task=623
+20:39:21.339 | RECV ACK_RESULT task=623 worker=3 attempt=1
+20:39:21.341 | task 623 acknowledged explicitly.
+20:39:21.823 | RECV TASK_DISPATCH task=627
+20:39:21.830 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=78081.325
+20:39:21.838 | task 627: starting at 100, adding task ID 627 5 times
+20:39:21.841 | SEND TASK_RESULT task=627 attempt=1 retry=1 result=3235
+20:39:21.843 | SEND TASK_RESULT task=627 flag=NOT_FRAGMENTED bytes=18
+20:39:21.996 | RECV ACK_RESULT task=627
+20:39:21.999 | RECV ACK_RESULT task=627 worker=3 attempt=1
+20:39:22.000 | task 627 acknowledged explicitly.
+20:39:22.054 | SEND HEARTBEAT worker=3
+20:39:22.500 | RECV TASK_DISPATCH task=631
+20:39:22.502 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=78581.513
+20:39:22.504 | task 631: starting at 100, adding task ID 631 5 times
+20:39:22.505 | SEND TASK_RESULT task=631 attempt=1 retry=1 result=3255
+20:39:22.506 | SEND TASK_RESULT task=631 flag=NOT_FRAGMENTED bytes=18
+20:39:22.659 | RECV ACK_RESULT task=631
+20:39:22.662 | RECV ACK_RESULT task=631 worker=3 attempt=1
+20:39:22.664 | task 631 acknowledged explicitly.
+20:39:23.062 | SEND HEARTBEAT worker=3
+20:39:23.160 | RECV TASK_DISPATCH task=635
+20:39:23.163 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=79078.734
+20:39:23.164 | task 635: starting at 100, adding task ID 635 5 times
+20:39:23.165 | SEND TASK_RESULT task=635 attempt=1 retry=1 result=3275
+20:39:23.167 | SEND TASK_RESULT task=635 flag=NOT_FRAGMENTED bytes=18
+20:39:23.319 | RECV ACK_RESULT task=635
+20:39:23.322 | RECV ACK_RESULT task=635 worker=3 attempt=1
+20:39:23.324 | task 635 acknowledged explicitly.
+20:39:23.807 | RECV TASK_DISPATCH task=639
+20:39:23.809 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=79561.720
+20:39:23.811 | task 639: starting at 100, adding task ID 639 5 times
+20:39:23.812 | SEND TASK_RESULT task=639 attempt=1 retry=1 result=3295
+20:39:23.813 | SEND TASK_RESULT task=639 flag=NOT_FRAGMENTED bytes=18
+20:39:23.966 | RECV ACK_RESULT task=639
+20:39:23.969 | RECV ACK_RESULT task=639 worker=3 attempt=1
+20:39:23.971 | task 639 acknowledged explicitly.
+20:39:24.072 | SEND HEARTBEAT worker=3
+20:39:24.449 | RECV TASK_DISPATCH task=643
+20:39:24.451 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=80040.217
+20:39:24.453 | task 643: starting at 100, adding task ID 643 5 times
+20:39:24.454 | SEND TASK_RESULT task=643 attempt=1 retry=1 result=3315
+20:39:24.456 | SEND TASK_RESULT task=643 flag=NOT_FRAGMENTED bytes=18
+20:39:24.609 | RECV ACK_RESULT task=643
+20:39:24.611 | RECV ACK_RESULT task=643 worker=3 attempt=1
+20:39:24.613 | task 643 acknowledged explicitly.
+20:39:25.075 | SEND HEARTBEAT worker=3
+20:39:25.095 | RECV TASK_DISPATCH task=647
+20:39:25.097 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=80522.746
+20:39:25.098 | task 647: starting at 100, adding task ID 647 5 times
+20:39:25.099 | SEND TASK_RESULT task=647 attempt=1 retry=1 result=3335
+20:39:25.100 | SEND TASK_RESULT task=647 flag=NOT_FRAGMENTED bytes=18
+20:39:25.254 | RECV ACK_RESULT task=647
+20:39:25.261 | RECV ACK_RESULT task=647 worker=3 attempt=1
+20:39:25.263 | task 647 acknowledged explicitly.
+20:39:25.758 | RECV TASK_DISPATCH task=651
+20:39:25.765 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=81023.552
+20:39:25.774 | task 651: starting at 100, adding task ID 651 5 times
+20:39:25.783 | SEND TASK_RESULT task=651 attempt=1 retry=1 result=3355
+20:39:25.787 | SEND TASK_RESULT task=651 flag=NOT_FRAGMENTED bytes=18
+20:39:25.941 | RECV ACK_RESULT task=651
+20:39:25.949 | RECV ACK_RESULT task=651 worker=3 attempt=1
+20:39:25.952 | task 651 acknowledged explicitly.
+20:39:26.079 | SEND HEARTBEAT worker=3
+20:39:26.428 | RECV TASK_DISPATCH task=655
+20:39:26.436 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=81505.730
+20:39:26.438 | task 655: starting at 100, adding task ID 655 5 times
+20:39:26.440 | SEND TASK_RESULT task=655 attempt=1 retry=1 result=3375
+20:39:26.441 | SEND TASK_RESULT task=655 flag=NOT_FRAGMENTED bytes=18
+20:39:26.595 | RECV ACK_RESULT task=655
+20:39:26.598 | RECV ACK_RESULT task=655 worker=3 attempt=1
+20:39:26.600 | task 655 acknowledged explicitly.
+20:39:27.089 | SEND HEARTBEAT worker=3
+20:39:27.095 | RECV TASK_DISPATCH task=659
+20:39:27.097 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=82001.491
+20:39:27.098 | task 659: starting at 100, adding task ID 659 5 times
+20:39:27.100 | SEND TASK_RESULT task=659 attempt=1 retry=1 result=3395
+20:39:27.101 | SEND TASK_RESULT task=659 flag=NOT_FRAGMENTED bytes=18
+20:39:27.255 | RECV ACK_RESULT task=659
+20:39:27.262 | RECV ACK_RESULT task=659 worker=3 attempt=1
+20:39:27.267 | task 659 acknowledged explicitly.
+20:39:27.768 | RECV TASK_DISPATCH task=663
+20:39:27.776 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=82507.123
+20:39:27.783 | task 663: starting at 100, adding task ID 663 5 times
+20:39:27.788 | SEND TASK_RESULT task=663 attempt=1 retry=1 result=3415
+20:39:27.791 | SEND TASK_RESULT task=663 flag=NOT_FRAGMENTED bytes=18
+20:39:27.944 | RECV ACK_RESULT task=663
+20:39:27.951 | RECV ACK_RESULT task=663 worker=3 attempt=1
+20:39:27.958 | task 663 acknowledged explicitly.
+20:39:28.093 | SEND HEARTBEAT worker=3
+20:39:28.450 | RECV TASK_DISPATCH task=667
+20:39:28.457 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=82998.581
+20:39:28.461 | task 667: starting at 100, adding task ID 667 5 times
+20:39:28.463 | SEND TASK_RESULT task=667 attempt=1 retry=1 result=3435
+20:39:28.464 | SEND TASK_RESULT task=667 flag=NOT_FRAGMENTED bytes=18
+20:39:28.618 | RECV ACK_RESULT task=667
+20:39:28.622 | RECV ACK_RESULT task=667 worker=3 attempt=1
+20:39:28.624 | task 667 acknowledged explicitly.
+20:39:29.104 | SEND HEARTBEAT worker=3
+20:39:29.128 | RECV TASK_DISPATCH task=671
+20:39:29.129 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=83501.674
+20:39:29.131 | task 671: starting at 100, adding task ID 671 5 times
+20:39:29.132 | SEND TASK_RESULT task=671 attempt=1 retry=1 result=3455
+20:39:29.133 | SEND TASK_RESULT task=671 flag=NOT_FRAGMENTED bytes=18
+20:39:29.286 | RECV ACK_RESULT task=671
+20:39:29.290 | RECV ACK_RESULT task=671 worker=3 attempt=1
+20:39:29.291 | task 671 acknowledged explicitly.
+20:39:29.766 | RECV TASK_DISPATCH task=675
+20:39:29.774 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=83983.046
+20:39:29.781 | task 675: starting at 100, adding task ID 675 5 times
+20:39:29.787 | SEND TASK_RESULT task=675 attempt=1 retry=1 result=3475
+20:39:29.790 | SEND TASK_RESULT task=675 flag=NOT_FRAGMENTED bytes=18
+20:39:29.944 | RECV ACK_RESULT task=675
+20:39:29.946 | RECV ACK_RESULT task=675 worker=3 attempt=1
+20:39:29.948 | task 675 acknowledged explicitly.
+20:39:30.110 | SEND HEARTBEAT worker=3
+20:39:30.446 | RECV TASK_DISPATCH task=679
+20:39:30.452 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=84485.562
+20:39:30.454 | task 679: starting at 100, adding task ID 679 5 times
+20:39:30.455 | SEND TASK_RESULT task=679 attempt=1 retry=1 result=3495
+20:39:30.457 | SEND TASK_RESULT task=679 flag=NOT_FRAGMENTED bytes=18
+20:39:30.610 | RECV ACK_RESULT task=679
+20:39:30.614 | RECV ACK_RESULT task=679 worker=3 attempt=1
+20:39:30.616 | task 679 acknowledged explicitly.
+20:39:31.113 | RECV TASK_DISPATCH task=683
+20:39:31.116 | SEND HEARTBEAT worker=3
+20:39:31.123 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=84990.853
+20:39:31.127 | task 683: starting at 100, adding task ID 683 5 times
+20:39:31.129 | SEND TASK_RESULT task=683 attempt=1 retry=1 result=3515
+20:39:31.130 | SEND TASK_RESULT task=683 flag=NOT_FRAGMENTED bytes=18
+20:39:31.284 | RECV ACK_RESULT task=683
+20:39:31.291 | RECV ACK_RESULT task=683 worker=3 attempt=1
+20:39:31.293 | task 683 acknowledged explicitly.
+20:39:31.788 | RECV TASK_DISPATCH task=687
+20:39:31.795 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=85490.782
+20:39:31.803 | task 687: starting at 100, adding task ID 687 5 times
+20:39:31.807 | SEND TASK_RESULT task=687 attempt=1 retry=1 result=3535
+20:39:31.808 | SEND TASK_RESULT task=687 flag=NOT_FRAGMENTED bytes=18
+20:39:31.961 | RECV ACK_RESULT task=687
+20:39:31.969 | RECV ACK_RESULT task=687 worker=3 attempt=1
+20:39:31.977 | task 687 acknowledged explicitly.
+20:39:32.126 | SEND HEARTBEAT worker=3
+20:39:32.477 | RECV TASK_DISPATCH task=691
+20:39:32.484 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=85994.169
+20:39:32.487 | task 691: starting at 100, adding task ID 691 5 times
+20:39:32.492 | SEND TASK_RESULT task=691 attempt=1 retry=1 result=3555
+20:39:32.494 | SEND TASK_RESULT task=691 flag=NOT_FRAGMENTED bytes=18
+20:39:32.648 | RECV ACK_RESULT task=691
+20:39:32.655 | RECV ACK_RESULT task=691 worker=3 attempt=1
+20:39:32.659 | task 691 acknowledged explicitly.
+20:39:33.132 | SEND HEARTBEAT worker=3
+20:39:33.150 | RECV TASK_DISPATCH task=695
+20:39:33.151 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=86484.835
+20:39:33.153 | task 695: starting at 100, adding task ID 695 5 times
+20:39:33.154 | SEND TASK_RESULT task=695 attempt=1 retry=1 result=3575
+20:39:33.155 | SEND TASK_RESULT task=695 flag=NOT_FRAGMENTED bytes=18
+20:39:33.309 | RECV ACK_RESULT task=695
+20:39:33.317 | RECV ACK_RESULT task=695 worker=3 attempt=1
+20:39:33.324 | task 695 acknowledged explicitly.
+20:39:33.816 | RECV TASK_DISPATCH task=699
+20:39:33.821 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=86975.466
+20:39:33.823 | task 699: starting at 100, adding task ID 699 5 times
+20:39:33.825 | SEND TASK_RESULT task=699 attempt=1 retry=1 result=3595
+20:39:33.827 | SEND TASK_RESULT task=699 flag=NOT_FRAGMENTED bytes=18
+20:39:33.983 | RECV ACK_RESULT task=699
+20:39:33.990 | RECV ACK_RESULT task=699 worker=3 attempt=1
+20:39:33.997 | task 699 acknowledged explicitly.
+20:39:34.134 | SEND HEARTBEAT worker=3
+20:39:34.492 | RECV TASK_DISPATCH task=703
+20:39:34.500 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=87475.636
+20:39:34.507 | task 703: starting at 100, adding task ID 703 5 times
+20:39:34.514 | SEND TASK_RESULT task=703 attempt=1 retry=1 result=3615
+20:39:34.516 | SEND TASK_RESULT task=703 flag=NOT_FRAGMENTED bytes=18
+20:39:34.669 | RECV ACK_RESULT task=703
+20:39:34.672 | RECV ACK_RESULT task=703 worker=3 attempt=1
+20:39:34.674 | task 703 acknowledged explicitly.
+20:39:35.138 | SEND HEARTBEAT worker=3
+20:39:35.179 | RECV TASK_DISPATCH task=707
+20:39:35.186 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=87986.819
+20:39:35.194 | task 707: starting at 100, adding task ID 707 5 times
+20:39:35.197 | SEND TASK_RESULT task=707 attempt=1 retry=1 result=3635
+20:39:35.198 | SEND TASK_RESULT task=707 flag=NOT_FRAGMENTED bytes=18
+20:39:35.352 | RECV ACK_RESULT task=707
+20:39:35.361 | RECV ACK_RESULT task=707 worker=3 attempt=1
+20:39:35.368 | task 707 acknowledged explicitly.
+20:39:35.850 | RECV TASK_DISPATCH task=711
+20:39:35.853 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=88466.696
+20:39:35.854 | task 711: starting at 100, adding task ID 711 5 times
+20:39:35.856 | SEND TASK_RESULT task=711 attempt=1 retry=1 result=3655
+20:39:35.857 | SEND TASK_RESULT task=711 flag=NOT_FRAGMENTED bytes=18
+20:39:36.011 | RECV ACK_RESULT task=711
+20:39:36.013 | RECV ACK_RESULT task=711 worker=3 attempt=1
+20:39:36.015 | task 711 acknowledged explicitly.
+20:39:36.146 | SEND HEARTBEAT worker=3
+20:39:36.492 | RECV TASK_DISPATCH task=715
+20:39:36.494 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=88945.049
+20:39:36.496 | task 715: starting at 100, adding task ID 715 5 times
+20:39:36.497 | SEND TASK_RESULT task=715 attempt=1 retry=1 result=3675
+20:39:36.498 | SEND TASK_RESULT task=715 flag=NOT_FRAGMENTED bytes=18
+20:39:36.652 | RECV ACK_RESULT task=715
+20:39:36.655 | RECV ACK_RESULT task=715 worker=3 attempt=1
+20:39:36.658 | task 715 acknowledged explicitly.
+20:39:37.148 | SEND HEARTBEAT worker=3
+20:39:37.163 | RECV TASK_DISPATCH task=719
+20:39:37.165 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=89451.228
+20:39:37.166 | task 719: starting at 100, adding task ID 719 5 times
+20:39:37.168 | SEND TASK_RESULT task=719 attempt=1 retry=1 result=3695
+20:39:37.169 | SEND TASK_RESULT task=719 flag=NOT_FRAGMENTED bytes=18
+20:39:37.322 | RECV ACK_RESULT task=719
+20:39:37.330 | RECV ACK_RESULT task=719 worker=3 attempt=1
+20:39:37.332 | task 719 acknowledged explicitly.
+20:39:37.829 | RECV TASK_DISPATCH task=723
+20:39:37.835 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=89952.969
+20:39:37.837 | task 723: starting at 100, adding task ID 723 5 times
+20:39:37.839 | SEND TASK_RESULT task=723 attempt=1 retry=1 result=3715
+20:39:37.840 | SEND TASK_RESULT task=723 flag=NOT_FRAGMENTED bytes=18
+20:39:37.993 | RECV ACK_RESULT task=723
+20:39:37.996 | RECV ACK_RESULT task=723 worker=3 attempt=1
+20:39:37.997 | task 723 acknowledged explicitly.
+20:39:38.153 | SEND HEARTBEAT worker=3
+20:39:38.475 | RECV TASK_DISPATCH task=727
+20:39:38.477 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=90431.257
+20:39:38.479 | task 727: starting at 100, adding task ID 727 5 times
+20:39:38.480 | SEND TASK_RESULT task=727 attempt=1 retry=1 result=3735
+20:39:38.485 | SEND TASK_RESULT task=727 flag=NOT_FRAGMENTED bytes=18
+20:39:38.639 | RECV ACK_RESULT task=727
+20:39:38.646 | RECV ACK_RESULT task=727 worker=3 attempt=1
+20:39:38.653 | task 727 acknowledged explicitly.
+20:39:39.152 | RECV TASK_DISPATCH task=731
+20:39:39.157 | SEND HEARTBEAT worker=3
+20:39:39.159 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=90932.426
+20:39:39.163 | task 731: starting at 100, adding task ID 731 5 times
+20:39:39.164 | SEND TASK_RESULT task=731 attempt=1 retry=1 result=3755
+20:39:39.166 | SEND TASK_RESULT task=731 flag=NOT_FRAGMENTED bytes=18
+20:39:39.320 | RECV ACK_RESULT task=731
+20:39:39.323 | RECV ACK_RESULT task=731 worker=3 attempt=1
+20:39:39.324 | task 731 acknowledged explicitly.
+20:39:39.805 | RECV TASK_DISPATCH task=735
+20:39:39.892 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=91497.882
+20:39:39.893 | task 735: starting at 100, adding task ID 735 5 times
+20:39:39.896 | SEND TASK_RESULT task=735 attempt=1 retry=1 result=3775
+20:39:39.897 | SEND TASK_RESULT task=735 flag=NOT_FRAGMENTED bytes=18
+20:39:40.050 | RECV ACK_RESULT task=735
+20:39:40.053 | RECV ACK_RESULT task=735 worker=3 attempt=1
+20:39:40.055 | task 735 acknowledged explicitly.
+20:39:40.161 | SEND HEARTBEAT worker=3
+20:39:40.535 | RECV TASK_DISPATCH task=739
+20:39:40.537 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=91978.048
+20:39:40.539 | task 739: starting at 100, adding task ID 739 5 times
+20:39:40.540 | SEND TASK_RESULT task=739 attempt=1 retry=1 result=3795
+20:39:40.541 | SEND TASK_RESULT task=739 flag=NOT_FRAGMENTED bytes=18
+20:39:40.695 | RECV ACK_RESULT task=739
+20:39:40.698 | RECV ACK_RESULT task=739 worker=3 attempt=1
+20:39:40.700 | task 739 acknowledged explicitly.
+20:39:41.165 | SEND HEARTBEAT worker=3
+20:39:41.194 | RECV TASK_DISPATCH task=743
+20:39:41.195 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=92471.981
+20:39:41.196 | task 743: starting at 100, adding task ID 743 5 times
+20:39:41.198 | SEND TASK_RESULT task=743 attempt=1 retry=1 result=3815
+20:39:41.199 | SEND TASK_RESULT task=743 flag=NOT_FRAGMENTED bytes=18
+20:39:41.352 | RECV ACK_RESULT task=743
+20:39:41.354 | RECV ACK_RESULT task=743 worker=3 attempt=1
+20:39:41.356 | task 743 acknowledged explicitly.
+20:39:41.855 | RECV TASK_DISPATCH task=747
+20:39:41.856 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=92971.515
+20:39:41.858 | task 747: starting at 100, adding task ID 747 5 times
+20:39:41.859 | SEND TASK_RESULT task=747 attempt=1 retry=1 result=3835
+20:39:41.860 | SEND TASK_RESULT task=747 flag=NOT_FRAGMENTED bytes=18
+20:39:42.013 | RECV ACK_RESULT task=747
+20:39:42.016 | RECV ACK_RESULT task=747 worker=3 attempt=1
+20:39:42.018 | task 747 acknowledged explicitly.
+20:39:42.176 | SEND HEARTBEAT worker=3
+20:39:42.501 | RECV TASK_DISPATCH task=751
+20:39:42.504 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=93456.375
+20:39:42.506 | task 751: starting at 100, adding task ID 751 5 times
+20:39:42.508 | SEND TASK_RESULT task=751 attempt=1 retry=1 result=3855
+20:39:42.509 | SEND TASK_RESULT task=751 flag=NOT_FRAGMENTED bytes=18
+20:39:42.662 | RECV ACK_RESULT task=751
+20:39:42.670 | RECV ACK_RESULT task=751 worker=3 attempt=1
+20:39:42.677 | task 751 acknowledged explicitly.
+20:39:43.180 | SEND HEARTBEAT worker=3
+20:39:43.186 | RECV TASK_DISPATCH task=755
+20:39:43.194 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=93967.004
+20:39:43.199 | task 755: starting at 100, adding task ID 755 5 times
+20:39:43.200 | SEND TASK_RESULT task=755 attempt=1 retry=1 result=3875
+20:39:43.202 | SEND TASK_RESULT task=755 flag=NOT_FRAGMENTED bytes=18
+20:39:43.356 | RECV ACK_RESULT task=755
+20:39:43.364 | RECV ACK_RESULT task=755 worker=3 attempt=1
+20:39:43.372 | task 755 acknowledged explicitly.
+20:39:43.864 | RECV TASK_DISPATCH task=759
+20:39:43.871 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=94460.544
+20:39:43.879 | task 759: starting at 100, adding task ID 759 5 times
+20:39:43.881 | SEND TASK_RESULT task=759 attempt=1 retry=1 result=3895
+20:39:43.883 | SEND TASK_RESULT task=759 flag=NOT_FRAGMENTED bytes=18
+20:39:44.036 | RECV ACK_RESULT task=759
+20:39:44.043 | RECV ACK_RESULT task=759 worker=3 attempt=1
+20:39:44.051 | task 759 acknowledged explicitly.
+20:39:44.190 | SEND HEARTBEAT worker=3
+20:39:44.529 | RECV TASK_DISPATCH task=763
+20:39:44.532 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=94936.885
+20:39:44.533 | task 763: starting at 100, adding task ID 763 5 times
+20:39:44.535 | SEND TASK_RESULT task=763 attempt=1 retry=1 result=3915
+20:39:44.536 | SEND TASK_RESULT task=763 flag=NOT_FRAGMENTED bytes=18
+20:39:44.689 | RECV ACK_RESULT task=763
+20:39:44.697 | RECV ACK_RESULT task=763 worker=3 attempt=1
+20:39:44.701 | task 763 acknowledged explicitly.
+20:39:45.186 | RECV TASK_DISPATCH task=767
+20:39:45.189 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=95423.063
+20:39:45.191 | task 767: starting at 100, adding task ID 767 5 times
+20:39:45.192 | SEND TASK_RESULT task=767 attempt=1 retry=1 result=3935
+20:39:45.193 | SEND HEARTBEAT worker=320:39:45.193 | SEND TASK_RESULT task=767 flag=NOT_FRAGMENTED bytes=18
+
+20:39:45.348 | RECV ACK_RESULT task=767
+20:39:45.351 | RECV ACK_RESULT task=767 worker=3 attempt=1
+20:39:45.353 | task 767 acknowledged explicitly.
+20:39:45.850 | RECV TASK_DISPATCH task=771
+20:39:45.857 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=95926.278
+20:39:45.865 | task 771: starting at 100, adding task ID 771 5 times
+20:39:45.872 | SEND TASK_RESULT task=771 attempt=1 retry=1 result=3955
+20:39:45.876 | SEND TASK_RESULT task=771 flag=NOT_FRAGMENTED bytes=18
+20:39:46.029 | RECV ACK_RESULT task=771
+20:39:46.037 | RECV ACK_RESULT task=771 worker=3 attempt=1
+20:39:46.045 | task 771 acknowledged explicitly.
+20:39:46.196 | SEND HEARTBEAT worker=3
+20:39:46.541 | RECV TASK_DISPATCH task=775
+20:39:46.548 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=96424.051
+20:39:46.556 | task 775: starting at 100, adding task ID 775 5 times
+20:39:46.563 | SEND TASK_RESULT task=775 attempt=1 retry=1 result=3975
+20:39:46.568 | SEND TASK_RESULT task=775 flag=NOT_FRAGMENTED bytes=18
+20:39:46.722 | RECV ACK_RESULT task=775
+20:39:46.730 | RECV ACK_RESULT task=775 worker=3 attempt=1
+20:39:46.737 | task 775 acknowledged explicitly.
+20:39:47.203 | SEND HEARTBEAT worker=3
+20:39:47.237 | RECV TASK_DISPATCH task=779
+20:39:47.238 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=96918.989
+20:39:47.239 | task 779: starting at 100, adding task ID 779 5 times
+20:39:47.240 | SEND TASK_RESULT task=779 attempt=1 retry=1 result=3995
+20:39:47.242 | SEND TASK_RESULT task=779 flag=NOT_FRAGMENTED bytes=18
+20:39:47.395 | RECV ACK_RESULT task=779
+20:39:47.401 | RECV ACK_RESULT task=779 worker=3 attempt=1
+20:39:47.404 | task 779 acknowledged explicitly.
+20:39:47.906 | RECV TASK_DISPATCH task=783
+20:39:47.908 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=97422.133
+20:39:47.910 | task 783: starting at 100, adding task ID 783 5 times
+20:39:47.911 | SEND TASK_RESULT task=783 attempt=1 retry=1 result=4015
+20:39:47.913 | SEND TASK_RESULT task=783 flag=NOT_FRAGMENTED bytes=18
+20:39:48.066 | RECV ACK_RESULT task=783
+20:39:48.074 | RECV ACK_RESULT task=783 worker=3 attempt=1
+20:39:48.082 | task 783 acknowledged explicitly.
+20:39:48.214 | SEND HEARTBEAT worker=3
+20:39:48.599 | RECV TASK_DISPATCH task=787
+20:39:48.607 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=97939.233
+20:39:48.615 | task 787: starting at 100, adding task ID 787 5 times
+20:39:48.618 | SEND TASK_RESULT task=787 attempt=1 retry=1 result=4035
+20:39:48.619 | SEND TASK_RESULT task=787 flag=NOT_FRAGMENTED bytes=18
+20:39:48.773 | RECV ACK_RESULT task=787
+20:39:48.781 | RECV ACK_RESULT task=787 worker=3 attempt=1
+20:39:48.788 | task 787 acknowledged explicitly.
+20:39:49.221 | SEND HEARTBEAT worker=3
+20:39:49.280 | RECV TASK_DISPATCH task=791
+20:39:49.283 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=98427.815
+20:39:49.285 | task 791: starting at 100, adding task ID 791 5 times
+20:39:49.286 | SEND TASK_RESULT task=791 attempt=1 retry=1 result=4055
+20:39:49.287 | SEND TASK_RESULT task=791 flag=NOT_FRAGMENTED bytes=18
+20:39:49.440 | RECV ACK_RESULT task=791
+20:39:49.441 | RECV ACK_RESULT task=791 worker=3 attempt=1
+20:39:49.442 | task 791 acknowledged explicitly.
+20:39:49.930 | RECV TASK_DISPATCH task=795
+20:39:49.937 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=98921.567
+20:39:49.945 | task 795: starting at 100, adding task ID 795 5 times
+20:39:49.950 | SEND TASK_RESULT task=795 attempt=1 retry=1 result=4075
+20:39:49.951 | SEND TASK_RESULT task=795 flag=NOT_FRAGMENTED bytes=18
+20:39:50.104 | RECV ACK_RESULT task=795
+20:39:50.112 | RECV ACK_RESULT task=795 worker=3 attempt=1
+20:39:50.117 | task 795 acknowledged explicitly.
+20:39:50.229 | SEND HEARTBEAT worker=3
+20:39:50.608 | RECV TASK_DISPATCH task=799
+20:39:50.612 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=99414.277
+20:39:50.613 | task 799: starting at 100, adding task ID 799 5 times
+20:39:50.615 | SEND TASK_RESULT task=799 attempt=1 retry=1 result=4095
+20:39:50.616 | SEND TASK_RESULT task=799 flag=NOT_FRAGMENTED bytes=18
+20:39:50.771 | RECV ACK_RESULT task=799
+20:39:50.779 | RECV ACK_RESULT task=799 worker=3 attempt=1
+20:39:50.786 | task 799 acknowledged explicitly.
+20:39:51.238 | SEND HEARTBEAT worker=3
+20:39:51.275 | RECV TASK_DISPATCH task=803
+20:39:51.277 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=99898.007
+20:39:51.279 | task 803: starting at 100, adding task ID 803 5 times
+20:39:51.280 | SEND TASK_RESULT task=803 attempt=1 retry=1 result=4115
+20:39:51.281 | SEND TASK_RESULT task=803 flag=NOT_FRAGMENTED bytes=18
+20:39:51.434 | RECV ACK_RESULT task=803
+20:39:51.441 | RECV ACK_RESULT task=803 worker=3 attempt=1
+20:39:51.443 | task 803 acknowledged explicitly.
+20:39:51.967 | RECV TASK_DISPATCH task=807
+20:39:51.971 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=100419.709
+20:39:51.974 | task 807: starting at 100, adding task ID 807 5 times
+20:39:51.975 | SEND TASK_RESULT task=807 attempt=1 retry=1 result=4135
+20:39:51.976 | SEND TASK_RESULT task=807 flag=NOT_FRAGMENTED bytes=18
+20:39:52.130 | RECV ACK_RESULT task=807
+20:39:52.137 | RECV ACK_RESULT task=807 worker=3 attempt=1
+20:39:52.144 | task 807 acknowledged explicitly.
+20:39:52.246 | SEND HEARTBEAT worker=3
+20:39:52.639 | RECV TASK_DISPATCH task=811
+20:39:52.647 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=100916.402
+20:39:52.654 | task 811: starting at 100, adding task ID 811 5 times
+20:39:52.659 | SEND TASK_RESULT task=811 attempt=1 retry=1 result=4155
+20:39:52.661 | SEND TASK_RESULT task=811 flag=NOT_FRAGMENTED bytes=18
+20:39:52.814 | RECV ACK_RESULT task=811
+20:39:52.816 | RECV ACK_RESULT task=811 worker=3 attempt=1
+20:39:52.818 | task 811 acknowledged explicitly.
+20:39:53.256 | SEND HEARTBEAT worker=3
+20:39:53.315 | RECV TASK_DISPATCH task=815
+20:39:53.323 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=101419.894
+20:39:53.330 | task 815: starting at 100, adding task ID 815 5 times
+20:39:53.336 | SEND TASK_RESULT task=815 attempt=1 retry=1 result=4175
+20:39:53.339 | SEND TASK_RESULT task=815 flag=NOT_FRAGMENTED bytes=18
+20:39:53.492 | RECV ACK_RESULT task=815
+20:39:53.495 | RECV ACK_RESULT task=815 worker=3 attempt=1
+20:39:53.496 | task 815 acknowledged explicitly.
+20:39:54.001 | RECV TASK_DISPATCH task=819
+20:39:54.009 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=101931.748
+20:39:54.016 | task 819: starting at 100, adding task ID 819 5 times
+20:39:54.021 | SEND TASK_RESULT task=819 attempt=1 retry=1 result=4195
+20:39:54.022 | SEND TASK_RESULT task=819 flag=NOT_FRAGMENTED bytes=18
+20:39:54.176 | RECV ACK_RESULT task=819
+20:39:54.183 | RECV ACK_RESULT task=819 worker=3 attempt=1
+20:39:54.188 | task 819 acknowledged explicitly.
+20:39:54.263 | SEND HEARTBEAT worker=3
+20:39:54.666 | RECV TASK_DISPATCH task=823
+20:39:54.673 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=102414.651
+20:39:54.677 | task 823: starting at 100, adding task ID 823 5 times
+20:39:54.678 | SEND TASK_RESULT task=823 attempt=1 retry=1 result=4215
+20:39:54.679 | SEND TASK_RESULT task=823 flag=NOT_FRAGMENTED bytes=18
+20:39:54.832 | RECV ACK_RESULT task=823
+20:39:54.835 | RECV ACK_RESULT task=823 worker=3 attempt=1
+20:39:54.837 | task 823 acknowledged explicitly.
+20:39:55.268 | SEND HEARTBEAT worker=3
+20:39:55.340 | RECV TASK_DISPATCH task=827
+20:39:55.342 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=102918.713
+20:39:55.343 | task 827: starting at 100, adding task ID 827 5 times
+20:39:55.345 | SEND TASK_RESULT task=827 attempt=1 retry=1 result=4235
+20:39:55.346 | SEND TASK_RESULT task=827 flag=NOT_FRAGMENTED bytes=18
+20:39:55.499 | RECV ACK_RESULT task=827
+20:39:55.501 | RECV ACK_RESULT task=827 worker=3 attempt=1
+20:39:55.503 | task 827 acknowledged explicitly.
+20:39:55.993 | RECV TASK_DISPATCH task=831
+20:39:55.998 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=103412.029
+20:39:56.001 | task 831: starting at 100, adding task ID 831 5 times
+20:39:56.003 | SEND TASK_RESULT task=831 attempt=1 retry=1 result=4255
+20:39:56.004 | SEND TASK_RESULT task=831 flag=NOT_FRAGMENTED bytes=18
+20:39:56.157 | RECV ACK_RESULT task=831
+20:39:56.165 | RECV ACK_RESULT task=831 worker=3 attempt=1
+20:39:56.170 | task 831 acknowledged explicitly.
+20:39:56.274 | SEND HEARTBEAT worker=3
+20:39:56.653 | RECV TASK_DISPATCH task=835
+20:39:56.661 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=103900.802
+20:39:56.668 | task 835: starting at 100, adding task ID 835 5 times
+20:39:56.672 | SEND TASK_RESULT task=835 attempt=1 retry=1 result=4275
+20:39:56.674 | SEND TASK_RESULT task=835 flag=NOT_FRAGMENTED bytes=18
+20:39:56.826 | RECV ACK_RESULT task=835
+20:39:56.829 | RECV ACK_RESULT task=835 worker=3 attempt=1
+20:39:56.830 | task 835 acknowledged explicitly.
+20:39:57.285 | SEND HEARTBEAT worker=3
+20:39:57.332 | RECV TASK_DISPATCH task=839
+20:39:57.334 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=104402.646
+20:39:57.335 | task 839: starting at 100, adding task ID 839 5 times
+20:39:57.336 | SEND TASK_RESULT task=839 attempt=1 retry=1 result=4295
+20:39:57.338 | SEND TASK_RESULT task=839 flag=NOT_FRAGMENTED bytes=18
+20:39:57.491 | RECV ACK_RESULT task=839
+20:39:57.495 | RECV ACK_RESULT task=839 worker=3 attempt=1
+20:39:57.497 | task 839 acknowledged explicitly.
+20:39:57.996 | RECV TASK_DISPATCH task=843
+20:39:58.003 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=104907.411
+20:39:58.011 | task 843: starting at 100, adding task ID 843 5 times
+20:39:58.015 | SEND TASK_RESULT task=843 attempt=1 retry=1 result=4315
+20:39:58.016 | SEND TASK_RESULT task=843 flag=NOT_FRAGMENTED bytes=18
+20:39:58.169 | RECV ACK_RESULT task=843
+20:39:58.173 | RECV ACK_RESULT task=843 worker=3 attempt=1
+20:39:58.175 | task 843 acknowledged explicitly.
+20:39:58.292 | SEND HEARTBEAT worker=3
+20:39:58.652 | RECV TASK_DISPATCH task=847
+20:39:58.659 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=105389.930
+20:39:58.666 | task 847: starting at 100, adding task ID 847 5 times
+20:39:58.672 | SEND TASK_RESULT task=847 attempt=1 retry=1 result=4335
+20:39:58.674 | SEND TASK_RESULT task=847 flag=NOT_FRAGMENTED bytes=18
+20:39:58.827 | RECV ACK_RESULT task=847
+20:39:58.830 | RECV ACK_RESULT task=847 worker=3 attempt=1
+20:39:58.831 | task 847 acknowledged explicitly.
+20:39:59.300 | SEND HEARTBEAT worker=3
+20:39:59.311 | RECV TASK_DISPATCH task=851
+20:39:59.318 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=105874.967
+20:39:59.321 | task 851: starting at 100, adding task ID 851 5 times
+20:39:59.323 | SEND TASK_RESULT task=851 attempt=1 retry=1 result=4355
+20:39:59.324 | SEND TASK_RESULT task=851 flag=NOT_FRAGMENTED bytes=18
+20:39:59.478 | RECV ACK_RESULT task=851
+20:39:59.484 | RECV ACK_RESULT task=851 worker=3 attempt=1
+20:39:59.487 | task 851 acknowledged explicitly.
+20:39:59.980 | RECV TASK_DISPATCH task=855
+20:39:59.982 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=106368.993
+20:39:59.984 | task 855: starting at 100, adding task ID 855 5 times
+20:39:59.985 | SEND TASK_RESULT task=855 attempt=1 retry=1 result=4375
+20:39:59.987 | SEND TASK_RESULT task=855 flag=NOT_FRAGMENTED bytes=18
+20:40:00.140 | RECV ACK_RESULT task=855
+20:40:00.147 | RECV ACK_RESULT task=855 worker=3 attempt=1
+20:40:00.154 | task 855 acknowledged explicitly.
+20:40:00.313 | SEND HEARTBEAT worker=3
+20:40:00.646 | RECV TASK_DISPATCH task=859
+20:40:00.655 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=106862.109
+20:40:00.656 | task 859: starting at 100, adding task ID 859 5 times
+20:40:00.658 | SEND TASK_RESULT task=859 attempt=1 retry=1 result=4395
+20:40:00.659 | SEND TASK_RESULT task=859 flag=NOT_FRAGMENTED bytes=18
+20:40:00.813 | RECV ACK_RESULT task=859
+20:40:00.820 | RECV ACK_RESULT task=859 worker=3 attempt=1
+20:40:00.828 | task 859 acknowledged explicitly.
+20:40:01.317 | SEND HEARTBEAT worker=3
+20:40:01.332 | RECV TASK_DISPATCH task=863
+20:40:01.333 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=107359.843
+20:40:01.335 | task 863: starting at 100, adding task ID 863 5 times
+20:40:01.336 | SEND TASK_RESULT task=863 attempt=1 retry=1 result=4415
+20:40:01.337 | SEND TASK_RESULT task=863 flag=NOT_FRAGMENTED bytes=18
+20:40:01.490 | RECV ACK_RESULT task=863
+20:40:01.493 | RECV ACK_RESULT task=863 worker=3 attempt=1
+20:40:01.494 | task 863 acknowledged explicitly.
+20:40:01.992 | RECV TASK_DISPATCH task=867
+20:40:02.000 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=107864.348
+20:40:02.008 | task 867: starting at 100, adding task ID 867 5 times
+20:40:02.015 | SEND TASK_RESULT task=867 attempt=1 retry=1 result=4435
+20:40:02.019 | SEND TASK_RESULT task=867 flag=NOT_FRAGMENTED bytes=18
+20:40:02.173 | RECV ACK_RESULT task=867
+20:40:02.176 | RECV ACK_RESULT task=867 worker=3 attempt=1
+20:40:02.177 | task 867 acknowledged explicitly.
+20:40:02.321 | SEND HEARTBEAT worker=3
+20:40:02.653 | RECV TASK_DISPATCH task=871
+20:40:02.661 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=108346.598
+20:40:02.668 | task 871: starting at 100, adding task ID 871 5 times
+20:40:02.673 | SEND TASK_RESULT task=871 attempt=1 retry=1 result=4455
+20:40:02.674 | SEND TASK_RESULT task=871 flag=NOT_FRAGMENTED bytes=18
+20:40:02.828 | RECV ACK_RESULT task=871
+20:40:02.835 | RECV ACK_RESULT task=871 worker=3 attempt=1
+20:40:02.843 | task 871 acknowledged explicitly.
+20:40:03.329 | SEND HEARTBEAT worker=3
+20:40:03.357 | RECV TASK_DISPATCH task=875
+20:40:03.359 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=108857.624
+20:40:03.360 | task 875: starting at 100, adding task ID 875 5 times
+20:40:03.362 | SEND TASK_RESULT task=875 attempt=1 retry=1 result=4475
+20:40:03.363 | SEND TASK_RESULT task=875 flag=NOT_FRAGMENTED bytes=18
+20:40:03.516 | RECV ACK_RESULT task=875
+20:40:03.519 | RECV ACK_RESULT task=875 worker=3 attempt=1
+20:40:03.520 | task 875 acknowledged explicitly.
+20:40:04.024 | RECV TASK_DISPATCH task=879
+20:40:04.032 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=109368.237
+20:40:04.040 | task 879: starting at 100, adding task ID 879 5 times
+20:40:04.045 | SEND TASK_RESULT task=879 attempt=1 retry=1 result=4495
+20:40:04.046 | SEND TASK_RESULT task=879 flag=NOT_FRAGMENTED bytes=18
+20:40:04.200 | RECV ACK_RESULT task=879
+20:40:04.207 | RECV ACK_RESULT task=879 worker=3 attempt=1
+20:40:04.214 | task 879 acknowledged explicitly.
+20:40:04.337 | SEND HEARTBEAT worker=3
+20:40:04.732 | RECV TASK_DISPATCH task=883
+20:40:04.740 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=109888.589
+20:40:04.745 | task 883: starting at 100, adding task ID 883 5 times
+20:40:04.747 | SEND TASK_RESULT task=883 attempt=1 retry=1 result=4515
+20:40:04.749 | SEND TASK_RESULT task=883 flag=NOT_FRAGMENTED bytes=18
+20:40:04.901 | RECV ACK_RESULT task=883
+20:40:04.904 | RECV ACK_RESULT task=883 worker=3 attempt=1
+20:40:04.906 | task 883 acknowledged explicitly.
+20:40:05.345 | SEND HEARTBEAT worker=3
+20:40:05.404 | RECV TASK_DISPATCH task=887
+20:40:05.407 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=110388.586
+20:40:05.409 | task 887: starting at 100, adding task ID 887 5 times
+20:40:05.410 | SEND TASK_RESULT task=887 attempt=1 retry=1 result=4535
+20:40:05.411 | SEND TASK_RESULT task=887 flag=NOT_FRAGMENTED bytes=18
+20:40:05.564 | RECV ACK_RESULT task=887
+20:40:05.567 | RECV ACK_RESULT task=887 worker=3 attempt=1
+20:40:05.568 | task 887 acknowledged explicitly.
+20:40:06.072 | RECV TASK_DISPATCH task=891
+20:40:06.076 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=110894.618
+20:40:06.078 | task 891: starting at 100, adding task ID 891 5 times
+20:40:06.079 | SEND TASK_RESULT task=891 attempt=1 retry=1 result=4555
+20:40:06.080 | SEND TASK_RESULT task=891 flag=NOT_FRAGMENTED bytes=18
+20:40:06.233 | RECV ACK_RESULT task=891
+20:40:06.241 | RECV ACK_RESULT task=891 worker=3 attempt=1
+20:40:06.250 | task 891 acknowledged explicitly.
+20:40:06.354 | SEND HEARTBEAT worker=3
+20:40:06.762 | RECV TASK_DISPATCH task=895
+20:40:06.770 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=111407.163
+20:40:06.778 | task 895: starting at 100, adding task ID 895 5 times
+20:40:06.784 | SEND TASK_RESULT task=895 attempt=1 retry=1 result=4575
+20:40:06.785 | SEND TASK_RESULT task=895 flag=NOT_FRAGMENTED bytes=18
+20:40:06.938 | RECV ACK_RESULT task=895
+20:40:06.940 | RECV ACK_RESULT task=895 worker=3 attempt=1
+20:40:06.941 | task 895 acknowledged explicitly.
+20:40:07.365 | SEND HEARTBEAT worker=3
+20:40:07.457 | RECV TASK_DISPATCH task=899
+20:40:07.465 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=111929.633
+20:40:07.472 | task 899: starting at 100, adding task ID 899 5 times
+20:40:07.474 | SEND TASK_RESULT task=899 attempt=1 retry=1 result=4595
+20:40:07.476 | SEND TASK_RESULT task=899 flag=NOT_FRAGMENTED bytes=18
+20:40:07.629 | RECV ACK_RESULT task=899
+20:40:07.637 | RECV ACK_RESULT task=899 worker=3 attempt=1
+20:40:07.644 | task 899 acknowledged explicitly.
+20:40:08.143 | RECV TASK_DISPATCH task=903
+20:40:08.151 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=112434.191
+20:40:08.158 | task 903: starting at 100, adding task ID 903 5 times
+20:40:08.165 | SEND TASK_RESULT task=903 attempt=1 retry=1 result=4615
+20:40:08.166 | SEND TASK_RESULT task=903 flag=NOT_FRAGMENTED bytes=18
+20:40:08.320 | RECV ACK_RESULT task=903
+20:40:08.327 | RECV ACK_RESULT task=903 worker=3 attempt=1
+20:40:08.334 | task 903 acknowledged explicitly.
+20:40:08.374 | SEND HEARTBEAT worker=3
+20:40:08.811 | RECV TASK_DISPATCH task=907
+20:40:08.814 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=112912.162
+20:40:08.815 | task 907: starting at 100, adding task ID 907 5 times
+20:40:08.817 | SEND TASK_RESULT task=907 attempt=1 retry=1 result=4635
+20:40:08.818 | SEND TASK_RESULT task=907 flag=NOT_FRAGMENTED bytes=18
+20:40:08.972 | RECV ACK_RESULT task=907
+20:40:08.974 | RECV ACK_RESULT task=907 worker=3 attempt=1
+20:40:08.977 | task 907 acknowledged explicitly.
+20:40:09.377 | SEND HEARTBEAT worker=3
+20:40:09.457 | RECV TASK_DISPATCH task=911
+20:40:09.458 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=113392.345
+20:40:09.460 | task 911: starting at 100, adding task ID 911 5 times
+20:40:09.462 | SEND TASK_RESULT task=911 attempt=1 retry=1 result=4655
+20:40:09.465 | SEND TASK_RESULT task=911 flag=NOT_FRAGMENTED bytes=18
+20:40:09.619 | RECV ACK_RESULT task=911
+20:40:09.621 | RECV ACK_RESULT task=911 worker=3 attempt=1
+20:40:09.623 | task 911 acknowledged explicitly.
+20:40:10.134 | RECV TASK_DISPATCH task=915
+20:40:10.136 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=113903.620
+20:40:10.138 | task 915: starting at 100, adding task ID 915 5 times
+20:40:10.139 | SEND TASK_RESULT task=915 attempt=1 retry=1 result=4675
+20:40:10.141 | SEND TASK_RESULT task=915 flag=NOT_FRAGMENTED bytes=18
+20:40:10.294 | RECV ACK_RESULT task=915
+20:40:10.297 | RECV ACK_RESULT task=915 worker=3 attempt=1
+20:40:10.300 | task 915 acknowledged explicitly.
+20:40:10.381 | SEND HEARTBEAT worker=3
+20:40:10.778 | RECV TASK_DISPATCH task=919
+20:40:10.785 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=114387.848
+20:40:10.793 | task 919: starting at 100, adding task ID 919 5 times
+20:40:10.799 | SEND TASK_RESULT task=919 attempt=1 retry=1 result=4695
+20:40:10.801 | SEND TASK_RESULT task=919 flag=NOT_FRAGMENTED bytes=18
+20:40:10.955 | RECV ACK_RESULT task=919
+20:40:10.962 | RECV ACK_RESULT task=919 worker=3 attempt=1
+20:40:10.964 | task 919 acknowledged explicitly.
+20:40:11.388 | SEND HEARTBEAT worker=3
+20:40:11.468 | RECV TASK_DISPATCH task=923
+20:40:11.471 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=114892.541
+20:40:11.473 | task 923: starting at 100, adding task ID 923 5 times
+20:40:11.474 | SEND TASK_RESULT task=923 attempt=1 retry=1 result=4715
+20:40:11.475 | SEND TASK_RESULT task=923 flag=NOT_FRAGMENTED bytes=18
+20:40:11.628 | RECV ACK_RESULT task=923
+20:40:11.630 | RECV ACK_RESULT task=923 worker=3 attempt=1
+20:40:11.631 | task 923 acknowledged explicitly.
+20:40:12.120 | RECV TASK_DISPATCH task=927
+20:40:12.122 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=115381.757
+20:40:12.123 | task 927: starting at 100, adding task ID 927 5 times
+20:40:12.124 | SEND TASK_RESULT task=927 attempt=1 retry=1 result=4735
+20:40:12.126 | SEND TASK_RESULT task=927 flag=NOT_FRAGMENTED bytes=18
+20:40:12.279 | RECV ACK_RESULT task=927
+20:40:12.283 | RECV ACK_RESULT task=927 worker=3 attempt=1
+20:40:12.285 | task 927 acknowledged explicitly.
+20:40:12.392 | SEND HEARTBEAT worker=3
+20:40:12.765 | RECV TASK_DISPATCH task=931
+20:40:12.768 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=115862.011
+20:40:12.769 | task 931: starting at 100, adding task ID 931 5 times
+20:40:12.771 | SEND TASK_RESULT task=931 attempt=1 retry=1 result=4755
+20:40:12.772 | SEND TASK_RESULT task=931 flag=NOT_FRAGMENTED bytes=18
+20:40:12.925 | RECV ACK_RESULT task=931
+20:40:12.932 | RECV ACK_RESULT task=931 worker=3 attempt=1
+20:40:12.934 | task 931 acknowledged explicitly.
+20:40:13.395 | SEND HEARTBEAT worker=3
+20:40:13.434 | RECV TASK_DISPATCH task=935
+20:40:13.436 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=116363.626
+20:40:13.438 | task 935: starting at 100, adding task ID 935 5 times
+20:40:13.439 | SEND TASK_RESULT task=935 attempt=1 retry=1 result=4775
+20:40:13.440 | SEND TASK_RESULT task=935 flag=NOT_FRAGMENTED bytes=18
+20:40:13.593 | RECV ACK_RESULT task=935
+20:40:13.598 | RECV ACK_RESULT task=935 worker=3 attempt=1
+20:40:13.601 | task 935 acknowledged explicitly.
+20:40:14.084 | RECV TASK_DISPATCH task=939
+20:40:14.092 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=116852.799
+20:40:14.099 | task 939: starting at 100, adding task ID 939 5 times
+20:40:14.103 | SEND TASK_RESULT task=939 attempt=1 retry=1 result=4795
+20:40:14.105 | SEND TASK_RESULT task=939 flag=NOT_FRAGMENTED bytes=18
+20:40:14.258 | RECV ACK_RESULT task=939
+20:40:14.259 | RECV ACK_RESULT task=939 worker=3 attempt=1
+20:40:14.261 | task 939 acknowledged explicitly.
+20:40:14.398 | SEND HEARTBEAT worker=3
+20:40:14.744 | RECV TASK_DISPATCH task=943
+20:40:14.752 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=117342.285
+20:40:14.759 | task 943: starting at 100, adding task ID 943 5 times
+20:40:14.763 | SEND TASK_RESULT task=943 attempt=1 retry=1 result=4815
+20:40:14.764 | SEND TASK_RESULT task=943 flag=NOT_FRAGMENTED bytes=18
+20:40:14.917 | RECV ACK_RESULT task=943
+20:40:14.919 | RECV ACK_RESULT task=943 worker=3 attempt=1
+20:40:14.920 | task 943 acknowledged explicitly.
+20:40:15.396 | RECV TASK_DISPATCH task=947
+20:40:15.398 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=117818.597
+20:40:15.399 | task 947: starting at 100, adding task ID 947 5 times
+20:40:15.401 | SEND TASK_RESULT task=947 attempt=1 retry=1 result=4835
+20:40:15.401 | SEND HEARTBEAT worker=320:40:15.403 | SEND TASK_RESULT task=947 flag=NOT_FRAGMENTED bytes=18
+
+20:40:15.562 | RECV ACK_RESULT task=947
+20:40:15.565 | RECV ACK_RESULT task=947 worker=3 attempt=1
+20:40:15.566 | task 947 acknowledged explicitly.
+20:40:16.081 | RECV TASK_DISPATCH task=951
+20:40:16.083 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=118333.358
+20:40:16.085 | task 951: starting at 100, adding task ID 951 5 times
+20:40:16.087 | SEND TASK_RESULT task=951 attempt=1 retry=1 result=4855
+20:40:16.088 | SEND TASK_RESULT task=951 flag=NOT_FRAGMENTED bytes=18
+20:40:16.241 | RECV ACK_RESULT task=951
+20:40:16.250 | RECV ACK_RESULT task=951 worker=3 attempt=1
+20:40:16.258 | task 951 acknowledged explicitly.
+20:40:16.405 | SEND HEARTBEAT worker=3
+20:40:16.744 | RECV TASK_DISPATCH task=955
+20:40:16.747 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=118814.054
+20:40:16.748 | task 955: starting at 100, adding task ID 955 5 times
+20:40:16.750 | SEND TASK_RESULT task=955 attempt=1 retry=1 result=4875
+20:40:16.751 | SEND TASK_RESULT task=955 flag=NOT_FRAGMENTED bytes=18
+20:40:16.905 | RECV ACK_RESULT task=955
+20:40:17.004 | RECV ACK_RESULT task=955 worker=3 attempt=1
+20:40:17.006 | task 955 acknowledged explicitly.
+20:40:17.408 | SEND HEARTBEAT worker=3
+20:40:17.507 | RECV TASK_DISPATCH task=959
+20:40:17.514 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=119320.868
+20:40:17.522 | task 959: starting at 100, adding task ID 959 5 times
+20:40:17.527 | SEND TASK_RESULT task=959 attempt=1 retry=1 result=4895
+20:40:17.529 | SEND TASK_RESULT task=959 flag=NOT_FRAGMENTED bytes=18
+20:40:17.682 | RECV ACK_RESULT task=959
+20:40:17.685 | RECV ACK_RESULT task=959 worker=3 attempt=1
+20:40:17.687 | task 959 acknowledged explicitly.
+20:40:18.178 | RECV TASK_DISPATCH task=963
+20:40:18.187 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=119819.347
+20:40:18.191 | task 963: starting at 100, adding task ID 963 5 times
+20:40:18.192 | SEND TASK_RESULT task=963 attempt=1 retry=1 result=4915
+20:40:18.194 | SEND TASK_RESULT task=963 flag=NOT_FRAGMENTED bytes=18
+20:40:18.348 | RECV ACK_RESULT task=963
+20:40:18.351 | RECV ACK_RESULT task=963 worker=3 attempt=1
+20:40:18.352 | task 963 acknowledged explicitly.
+20:40:18.411 | SEND HEARTBEAT worker=3
+20:40:18.851 | RECV TASK_DISPATCH task=967
+20:40:18.853 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=120318.684
+20:40:18.855 | task 967: starting at 100, adding task ID 967 5 times
+20:40:18.856 | SEND TASK_RESULT task=967 attempt=1 retry=1 result=4935
+20:40:18.858 | SEND TASK_RESULT task=967 flag=NOT_FRAGMENTED bytes=18
+20:40:19.012 | RECV ACK_RESULT task=967
+20:40:19.019 | RECV ACK_RESULT task=967 worker=3 attempt=1
+20:40:19.026 | task 967 acknowledged explicitly.
+20:40:19.414 | SEND HEARTBEAT worker=3
+20:40:19.519 | RECV TASK_DISPATCH task=971
+20:40:19.526 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=120812.844
+20:40:19.532 | task 971: starting at 100, adding task ID 971 5 times
+20:40:19.534 | SEND TASK_RESULT task=971 attempt=1 retry=1 result=4955
+20:40:19.535 | SEND TASK_RESULT task=971 flag=NOT_FRAGMENTED bytes=18
+20:40:19.688 | RECV ACK_RESULT task=971
+20:40:19.690 | RECV ACK_RESULT task=971 worker=3 attempt=1
+20:40:19.692 | task 971 acknowledged explicitly.
+20:40:20.194 | RECV TASK_DISPATCH task=975
+20:40:20.196 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=121316.202
+20:40:20.200 | task 975: starting at 100, adding task ID 975 5 times
+20:40:20.202 | SEND TASK_RESULT task=975 attempt=1 retry=1 result=4975
+20:40:20.204 | SEND TASK_RESULT task=975 flag=NOT_FRAGMENTED bytes=18
+20:40:20.357 | RECV ACK_RESULT task=975
+20:40:20.359 | RECV ACK_RESULT task=975 worker=3 attempt=1
+20:40:20.361 | task 975 acknowledged explicitly.
+20:40:20.417 | SEND HEARTBEAT worker=3
+20:40:20.859 | RECV TASK_DISPATCH task=979
+20:40:20.861 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=121815.383
+20:40:20.863 | task 979: starting at 100, adding task ID 979 5 times
+20:40:20.864 | SEND TASK_RESULT task=979 attempt=1 retry=1 result=4995
+20:40:20.866 | SEND TASK_RESULT task=979 flag=NOT_FRAGMENTED bytes=18
+20:40:21.019 | RECV ACK_RESULT task=979
+20:40:21.027 | RECV ACK_RESULT task=979 worker=3 attempt=1
+20:40:21.035 | task 979 acknowledged explicitly.
+20:40:21.421 | SEND HEARTBEAT worker=3
+20:40:21.538 | RECV TASK_DISPATCH task=983
+20:40:21.540 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=122313.757
+20:40:21.542 | task 983: starting at 100, adding task ID 983 5 times
+20:40:21.543 | SEND TASK_RESULT task=983 attempt=1 retry=1 result=5015
+20:40:21.544 | SEND TASK_RESULT task=983 flag=NOT_FRAGMENTED bytes=18
+20:40:21.697 | RECV ACK_RESULT task=983
+20:40:21.700 | RECV ACK_RESULT task=983 worker=3 attempt=1
+20:40:21.702 | task 983 acknowledged explicitly.
+20:40:22.208 | RECV TASK_DISPATCH task=987
+20:40:22.215 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=122825.003
+20:40:22.222 | task 987: starting at 100, adding task ID 987 5 times
+20:40:22.226 | SEND TASK_RESULT task=987 attempt=1 retry=1 result=5035
+20:40:22.227 | SEND TASK_RESULT task=987 flag=NOT_FRAGMENTED bytes=18
+20:40:22.381 | RECV ACK_RESULT task=987
+20:40:22.388 | RECV ACK_RESULT task=987 worker=3 attempt=1
+20:40:22.395 | task 987 acknowledged explicitly.
+20:40:22.424 | SEND HEARTBEAT worker=3
+20:40:22.923 | RECV TASK_DISPATCH task=991
+20:40:22.930 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=123354.204
+20:40:22.938 | task 991: starting at 100, adding task ID 991 5 times
+20:40:22.943 | SEND TASK_RESULT task=991 attempt=1 retry=1 result=5055
+20:40:22.945 | SEND TASK_RESULT task=991 flag=NOT_FRAGMENTED bytes=18
+20:40:23.098 | RECV ACK_RESULT task=991
+20:40:23.107 | RECV ACK_RESULT task=991 worker=3 attempt=1
+20:40:23.112 | task 991 acknowledged explicitly.
+20:40:23.426 | SEND HEARTBEAT worker=3
+20:40:23.608 | RECV TASK_DISPATCH task=995
+20:40:23.614 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=123854.755
+20:40:23.615 | task 995: starting at 100, adding task ID 995 5 times
+20:40:23.617 | SEND TASK_RESULT task=995 attempt=1 retry=1 result=5075
+20:40:23.618 | SEND TASK_RESULT task=995 flag=NOT_FRAGMENTED bytes=18
+20:40:23.771 | RECV ACK_RESULT task=995
+20:40:23.773 | RECV ACK_RESULT task=995 worker=3 attempt=1
+20:40:23.775 | task 995 acknowledged explicitly.
+20:40:24.357 | RECV TASK_DISPATCH task=999
+20:40:24.364 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=124371.600
+20:40:24.372 | task 999: starting at 100, adding task ID 999 5 times
+20:40:24.379 | SEND TASK_RESULT task=999 attempt=1 retry=1 result=5095
+20:40:24.383 | SEND TASK_RESULT task=999 flag=NOT_FRAGMENTED bytes=18
+20:40:24.430 | SEND HEARTBEAT worker=3
+20:40:24.536 | RECV ACK_RESULT task=999
+20:40:24.543 | RECV ACK_RESULT task=999 worker=3 attempt=1
+20:40:24.551 | task 999 acknowledged explicitly.
+20:40:24.715 | RECV SHUTDOWN task=0
+20:40:24.717 | Server requested shutdown.
+20:40:24.719 | METRIC_SNAPSHOT worker_id=3 worker_idle_time_ms=124533.384
+20:40:24.722 | Worker shutting down.
+20:40:24.724 | METRIC worker_id=3 worker_idle_time_ms=124533.384
