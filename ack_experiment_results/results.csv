@@ -1,0 +1,8 @@
+run,tasks_completed,duplicate_results_suppressed,elapsed_seconds,worker_ack_timeouts_and_retries,explicit_acknowledgements,implicit_acknowledgements,worker_errors,exactly_once,baseline_check,server_exit_code,worker_exit_codes,status,dropped_task_check,dropped_ack_evidence,150ms_delayed_ack_count,delayed_ack_evidence,unexpected_ack_retries,retry_limit_check
+Baseline,1000/1000,0,0.197,0,1000,0,0,PASS,PASS,0,"0, 0, 0, 0",PASS,,,,,,
+Dropped ACK,1000/1000,1,0.494,1,1000,0,0,PASS,,0,"0, 0, 0, 0",PASS,PASS,PASS,,,,
+Delayed ACK run 1,1000/1000,0,150.611,0,1000,0,0,PASS,,0,"0, 0, 0, 0",PASS,,,1000,PASS,0,PASS
+Delayed ACK run 2,1000/1000,0,150.651,0,1000,0,0,PASS,,0,"0, 0, 0, 0",PASS,,,1000,PASS,0,PASS
+Delayed ACK run 3,1000/1000,0,150.605,0,1000,0,0,PASS,,0,"0, 0, 0, 0",PASS,,,1000,PASS,0,PASS
+Delayed ACK run 4,1000/1000,0,150.614,0,1000,0,0,PASS,,0,"0, 0, 0, 0",PASS,,,1000,PASS,0,PASS
+Delayed ACK run 5,1000/1000,0,150.606,0,1000,0,0,PASS,,0,"0, 0, 0, 0",PASS,,,1000,PASS,0,PASS

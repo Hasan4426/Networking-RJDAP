@@ -1,0 +1,117 @@
+ACK reliability experiment summary
+Generated: 2026-12-25T15:49:11
+
+Baseline: PASS
+  tasks_completed: 1000/1000
+  duplicate_results_suppressed: 0
+  elapsed_seconds: 0.197
+  worker_ack_timeouts_and_retries: 0
+  explicit_acknowledgements: 1000
+  implicit_acknowledgements: 0
+  worker_errors: 0
+  exactly_once: PASS
+  baseline_check: PASS
+  server_exit_code: 0
+  worker_exit_codes: 0, 0, 0, 0
+  status: PASS
+
+Dropped ACK: PASS
+  tasks_completed: 1000/1000
+  duplicate_results_suppressed: 1
+  elapsed_seconds: 0.494
+  worker_ack_timeouts_and_retries: 1
+  explicit_acknowledgements: 1000
+  implicit_acknowledgements: 0
+  worker_errors: 0
+  exactly_once: PASS
+  dropped_task_check: PASS
+  dropped_ack_evidence: PASS
+  server_exit_code: 0
+  worker_exit_codes: 0, 0, 0, 0
+  status: PASS
+
+Delayed ACK run 1: PASS
+  tasks_completed: 1000/1000
+  duplicate_results_suppressed: 0
+  elapsed_seconds: 150.611
+  worker_ack_timeouts_and_retries: 0
+  explicit_acknowledgements: 1000
+  implicit_acknowledgements: 0
+  worker_errors: 0
+  exactly_once: PASS
+  150ms_delayed_ack_count: 1000
+  delayed_ack_evidence: PASS
+  unexpected_ack_retries: 0
+  retry_limit_check: PASS
+  server_exit_code: 0
+  worker_exit_codes: 0, 0, 0, 0
+  status: PASS
+
+Delayed ACK run 2: PASS
+  tasks_completed: 1000/1000
+  duplicate_results_suppressed: 0
+  elapsed_seconds: 150.651
+  worker_ack_timeouts_and_retries: 0
+  explicit_acknowledgements: 1000
+  implicit_acknowledgements: 0
+  worker_errors: 0
+  exactly_once: PASS
+  150ms_delayed_ack_count: 1000
+  delayed_ack_evidence: PASS
+  unexpected_ack_retries: 0
+  retry_limit_check: PASS
+  server_exit_code: 0
+  worker_exit_codes: 0, 0, 0, 0
+  status: PASS
+
+Delayed ACK run 3: PASS
+  tasks_completed: 1000/1000
+  duplicate_results_suppressed: 0
+  elapsed_seconds: 150.605
+  worker_ack_timeouts_and_retries: 0
+  explicit_acknowledgements: 1000
+  implicit_acknowledgements: 0
+  worker_errors: 0
+  exactly_once: PASS
+  150ms_delayed_ack_count: 1000
+  delayed_ack_evidence: PASS
+  unexpected_ack_retries: 0
+  retry_limit_check: PASS
+  server_exit_code: 0
+  worker_exit_codes: 0, 0, 0, 0
+  status: PASS
+
+Delayed ACK run 4: PASS
+  tasks_completed: 1000/1000
+  duplicate_results_suppressed: 0
+  elapsed_seconds: 150.614
+  worker_ack_timeouts_and_retries: 0
+  explicit_acknowledgements: 1000
+  implicit_acknowledgements: 0
+  worker_errors: 0
+  exactly_once: PASS
+  150ms_delayed_ack_count: 1000
+  delayed_ack_evidence: PASS
+  unexpected_ack_retries: 0
+  retry_limit_check: PASS
+  server_exit_code: 0
+  worker_exit_codes: 0, 0, 0, 0
+  status: PASS
+
+Delayed ACK run 5: PASS
+  tasks_completed: 1000/1000
+  duplicate_results_suppressed: 0
+  elapsed_seconds: 150.606
+  worker_ack_timeouts_and_retries: 0
+  explicit_acknowledgements: 1000
+  implicit_acknowledgements: 0
+  worker_errors: 0
+  exactly_once: PASS
+  150ms_delayed_ack_count: 1000
+  delayed_ack_evidence: PASS
+  unexpected_ack_retries: 0
+  retry_limit_check: PASS
+  server_exit_code: 0
+  worker_exit_codes: 0, 0, 0, 0
+  status: PASS
+
