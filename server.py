@@ -11,6 +11,7 @@ HEARTBEAT_TIMEOUT = 3.0
 JOIN_TIMEOUT = 60
 RESULT_TIMEOUT = 0.5
 LINGER_TIME = 8
+# The experiment script overrides these through environment variables.
 ACK_DELAY_SECONDS = float(os.environ.get("ACK_DELAY_SECONDS", "0.0"))
 ACK_DROP_COUNT = int(os.environ.get("ACK_DROP_COUNT", "0"))
 DROP_ACK_HOLD_SECONDS = float(os.environ.get("DROP_ACK_HOLD_SECONDS", "0.30"))
@@ -123,11 +124,7 @@ def receive_message(server, deadline, workers=None, last_seen=None, suspected=No
                 f"for task={task_id}"
             )
 
-        try:
-            payload = reassemble_payload(list(pieces.values()))
-        except ValueError as error:
-            log(f"DROP invalid fragmented message for task={task_id}: {error}")
-            continue
+        payload= reassemble_payload(list(pieces.values()))
 
         log(f"REASSEMBLED type={message_type.name} "
             f"task={task_id} payload={payload!r}"
@@ -157,6 +154,7 @@ def send_ack(server, address, task_id, worker_id, attempt_num):
     if ack_attempt_count <= ACK_DROP_COUNT:
         log(f"TEST: intentionally dropped ACK_RESULT task={task_id} "
             f"worker={worker_id} attempt={attempt_num}")
+        print(f"EVENT ack_dropped task={task_id}", flush=True)
         # Allow the worker's ACK timer to expire and trigger a result retry.
         time.sleep(DROP_ACK_HOLD_SECONDS)
         return
@@ -280,6 +278,7 @@ def main():
                                 and received_task_id in completed_tasks
                                 and workers.get(received_worker_id) == address):
                             duplicate_results_dropped += 1
+                            print(f"EVENT duplicate task={received_task_id}", flush=True)
                             log(f"DUPLICATE: task {received_task_id} is already complete; "
                                 f"re-sending ACK_RESULT (attempt {received_attempt})")
                             send_ack(server, address, received_task_id,
@@ -310,6 +309,7 @@ def main():
                             continue
 
                         completed_tasks.add(task_id)
+                        print(f"EVENT accepted task={task_id}", flush=True)
                         tasks_per_worker[worker_id] += 1
                         log(f"Task {task_id} completed: start={number}, "
                             f"task_id={task_id}, iterations={iterations}, result={result}")
@@ -321,7 +321,7 @@ def main():
                     if task_id in completed_tasks:
                         break
                 else:
-                    log(f"ERROR: Maximum attempts reached for task {task_id}")
+                    log(f"ERROR: Task {task_id} failed after {MAX_TASK_ATTEMPTS} attempts")
                     return 1
 
             elapsed = time.monotonic() - started
@@ -350,6 +350,7 @@ def main():
                         and workers.get(received_worker_id) == address
                         and assignment_history[received_task_id].get(received_attempt) == received_worker_id):
                     duplicate_results_dropped += 1
+                    print(f"EVENT duplicate task={received_task_id}", flush=True)
                     log(f"DUPLICATE: task {received_task_id} is already complete; "
                         f"re-sending ACK_RESULT and SHUTDOWN (attempt {received_attempt})")
                     send_ack(server, address, received_task_id,
