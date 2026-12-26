@@ -25,10 +25,10 @@ FRAG_HEADER_SIZE=struct.calcsize(FRAG_FORMAT)
 MAX_FRAG_DATA_SIZE=MAX_PAYLOAD_SIZE-FRAG_HEADER_SIZE
 MAX_FRAGMENTS=65535
 
-def calculate_checksum(payload: bytes)->int:
+def calculate_checksum(payload: bytes)->int:  # CRC32 integrity checksum
     return zlib.crc32(payload) & 0xFFFFFFFF
 
-def create_packet(message_type,Task_id,worker_id,attempt_num,payload=b"" ,fragmentation_flag=FragmentationFlag.NOT_FRAGMENTED):
+def create_packet(message_type,Task_id,worker_id,attempt_num,payload=b"" ,fragmentation_flag=FragmentationFlag.NOT_FRAGMENTED):  # pack 14B header + CRC32
 
     if not isinstance(payload,bytes):
         raise TypeError("Payload must be bytes")
@@ -45,7 +45,7 @@ def create_packet(message_type,Task_id,worker_id,attempt_num,payload=b"" ,fragme
 
     return header+ payload
 
-def decode_packet(packet):
+def decode_packet(packet):  # unpack header, validate 512B limit, version & CRC32 corruption check
     if not isinstance(packet, bytes):
         raise TypeError("Packet must be bytes")
 
@@ -74,7 +74,7 @@ def decode_packet(packet):
     return(version, message_type, Task_id, worker_id, attempt_num,fragmentation_flag, payload)
 
 
-def split_payload(payload: bytes) -> list[tuple[FragmentationFlag, bytes]]:
+def split_payload(payload: bytes) -> list[tuple[FragmentationFlag, bytes]]:  # fragmentation: split payload > 498B into 494B chunks
     if not isinstance(payload, bytes):
         raise TypeError("Payload must be bytes")
     if len(payload) <= MAX_PAYLOAD_SIZE:
@@ -99,7 +99,7 @@ def split_payload(payload: bytes) -> list[tuple[FragmentationFlag, bytes]]:
 
     return fragments
 
-def get_fragment_info(fragment: bytes):
+def get_fragment_info(fragment: bytes):  # parse 4B fragment header (index, total)
     if not isinstance(fragment, bytes):
         raise TypeError("Fragment must be bytes")
 
@@ -121,7 +121,7 @@ def get_fragment_info(fragment: bytes):
 
     return index, total
 
-def reassemble_payload(fragments: list[bytes]) -> bytes:
+def reassemble_payload(fragments: list[bytes]) -> bytes:  # out-of-order fragment reassembly & malformed/conflict check
         if not fragments:
             raise ValueError("No fragments received")
 

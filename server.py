@@ -23,12 +23,12 @@ MAX_TASK_ATTEMPTS = 8
 
 
 
-def log(message):
+def log(message):  # timestamped server logger
     timestamp = datetime.now().astimezone().isoformat(timespec="milliseconds")
     print(f"[{timestamp}] {message}", flush=True)
 
 
-def receive_packet(server, deadline, workers=None, last_seen=None, suspected=None):
+def receive_packet(server, deadline, workers=None, last_seen=None, suspected=None):  # recv UDP, heartbeat timeout (3s), suspected workers, resume, drop corrupt
     while True:
         now = time.monotonic()
         if last_seen is not None:
@@ -69,7 +69,7 @@ def receive_packet(server, deadline, workers=None, last_seen=None, suspected=Non
         return message, address
 
 
-def receive_message(server, deadline, workers=None, last_seen=None, suspected=None):
+def receive_message(server, deadline, workers=None, last_seen=None, suspected=None):  # receive normal or reassemble fragmented message
     while True:
         message, address = receive_packet(server, deadline, workers, last_seen, suspected)
         (version, message_type, task_id, worker_id, attempt_num,fragmentation_flag, payload )= message
@@ -137,7 +137,7 @@ def receive_message(server, deadline, workers=None, last_seen=None, suspected=No
 
         return complete_message, address
 
-def send_message(server, address, message_type, task_id, worker_id,attempt_num, payload=b""):
+def send_message(server, address, message_type, task_id, worker_id,attempt_num, payload=b""):  # fragment, pack, and send UDP packet
 
     fragments = split_payload(payload)
     for fragmentation_flag, fragment_payload in fragments:
@@ -149,7 +149,7 @@ def send_message(server, address, message_type, task_id, worker_id,attempt_num, 
 
 
 
-def send_ack(server, address, task_id, worker_id, attempt_num):
+def send_ack(server, address, task_id, worker_id, attempt_num):  # send ACK_RESULT (with optional test delay/drop injection)
     """Send ACK_RESULT, optionally injecting loss/delay for reliability tests."""
     global ack_attempt_count
     ack_attempt_count += 1
@@ -171,14 +171,14 @@ def send_ack(server, address, task_id, worker_id, attempt_num):
                  task_id, worker_id, attempt_num)
 
 
-def select_worker(worker_ids, suspected, start_index, previous_worker=None):
+def select_worker(worker_ids, suspected, start_index, previous_worker=None):  # round-robin worker selection (skips suspected & previous_worker)
     for offset in range(len(worker_ids)):
         worker_id = worker_ids[(start_index + offset) % len(worker_ids)]
         if worker_id not in suspected and worker_id != previous_worker:
             return worker_id
     return None
 
-def compute_task(task_id, number, iterations):
+def compute_task(task_id, number, iterations):  # compute expected task result for verification
     result = number
 
     for i in range(iterations):
@@ -186,7 +186,7 @@ def compute_task(task_id, number, iterations):
 
     return result
 
-def main():
+def main():  # server lifecycle: join, 1000-task dispatch, timeout reassignment, dedup, shutdown linger
 
     if not hasattr(MessageTypes, "SHUTDOWN"):
         log("ERROR: add SHUTDOWN = 6 to MessageTypes in Protocol.py before running")
@@ -241,7 +241,7 @@ def main():
                 previous_worker = None
                 start_index = (task_id - 1) % len(worker_ids)
 
-                for attempt_num in range(1, MAX_TASK_ATTEMPTS + 1):
+                for attempt_num in range(1, MAX_TASK_ATTEMPTS + 1):  # timeout-based task reassignment loop (max 8 attempts)
                     worker_id = select_worker(worker_ids, suspected, start_index, previous_worker)
                     if worker_id is None:
                         log(f"ERROR: No available alternative for task {task_id}")
@@ -279,7 +279,7 @@ def main():
                             continue
                         if (message_type == MessageTypes.TASK_RESULT
                                 and received_task_id in completed_tasks
-                                and workers.get(received_worker_id) == address):
+                                and workers.get(received_worker_id) == address):  # duplicate result suppression (exactly-once) & re-ACK
                             duplicate_results_dropped += 1
                             print(f"EVENT duplicate task={received_task_id}", flush=True)
                             log(f"DUPLICATE: task {received_task_id} is already complete; "
@@ -288,7 +288,7 @@ def main():
                                      received_worker_id, received_attempt)
                             continue
                         if (message_type == MessageTypes.TASK_RESULT and received_task_id == task_id
-                                and received_attempt < attempt_num):
+                                and received_attempt < attempt_num):  # late result from old attempt after reassignment
                             log(f"LATE RESULT: task={task_id} worker={received_worker_id} attempt={received_attempt}")
                             send_ack(server, address, task_id,
                                      received_worker_id, received_attempt)
@@ -340,7 +340,7 @@ def main():
             log(f"Completed {len(completed_tasks)}/{TASK_COUNT} tasks in {elapsed:.3f} seconds")
             for worker_id, count in tasks_per_worker.items():
                 log(f"Worker {worker_id} completed {count} tasks")
-            linger_deadline = time.monotonic() + LINGER_TIME
+            linger_deadline = time.monotonic() + LINGER_TIME  # 8s shutdown linger window to re-ACK stragglers
             while True:
                 try:
                     message, address = receive_message(server, linger_deadline)

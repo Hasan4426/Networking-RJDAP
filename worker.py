@@ -18,21 +18,21 @@ MAX_ATTEMPTS = 8
 logfile = None
 
 
-def log(text):
+def log(text):  # timestamped worker console + file logger
     line = datetime.now().strftime("%H:%M:%S.%f")[:-3] + " | " + text
     print(line)
     if logfile and not logfile.closed:
         logfile.write(line + "\n")
         logfile.flush()
 
-def compute_task(task_id, number, iterations):
+def compute_task(task_id, number, iterations):  # execute task computation loop
     result = number
 
     for i in range(iterations):
         result += task_id
 
     return result
-def send_message(sock, message_type, task_id, attempt_num, payload=b""):
+def send_message(sock, message_type, task_id, attempt_num, payload=b""):  # fragment, pack with WORKER_ID, and send UDP packet
     fragments = p.split_payload(payload)
     for fragmentation_flag, fragment_payload in fragments:
         packet = p.create_packet(message_type,task_id,WORKER_ID,attempt_num,fragment_payload,fragmentation_flag)
@@ -45,7 +45,7 @@ def send_message(sock, message_type, task_id, attempt_num, payload=b""):
             f"bytes={len(packet)}"
         )
 
-def receive_message(sock,deadline,expected_task_id=None,expected_attempt=None):
+def receive_message(sock,deadline,expected_task_id=None,expected_attempt=None):  # recv, validate, and reassemble fragmented message (2s frag timeout)
     while True:
         remaining = deadline - time.monotonic()
 
@@ -150,7 +150,7 @@ def receive_message(sock,deadline,expected_task_id=None,expected_attempt=None):
 
         return msg_type, task_id, attempt, payload
 
-def send_and_wait(sock, message_type, task_id,attempt_num,payload, expected_type, expected_task_id=None, expected_attempt=None):
+def send_and_wait(sock, message_type, task_id,attempt_num,payload, expected_type, expected_task_id=None, expected_attempt=None):  # generic send/wait helper (unused)
     deadline = time.monotonic() + sock.gettimeout()
     send_message(sock,message_type,task_id,attempt_num,payload)
 
@@ -169,7 +169,7 @@ def send_and_wait(sock, message_type, task_id,attempt_num,payload, expected_type
             f"waiting for {expected_type.name}"
         )
 
-def join_and_wait_for_task(sock):
+def join_and_wait_for_task(sock):  # WORKER_JOIN retry loop (every 1s) until first TASK_DISPATCH
     deadline = time.monotonic() + JOIN_TIMEOUT
     retry = 0
     while time.monotonic() < deadline:
@@ -190,7 +190,7 @@ def join_and_wait_for_task(sock):
     return "timeout", None
 
 
-def receive_next_task(sock):
+def receive_next_task(sock):  # wait for next TASK_DISPATCH or SHUTDOWN (300s idle timeout)
     deadline = time.monotonic() + IDLE_TIMEOUT
     while True:
         reply = receive_message(sock, deadline)
@@ -211,7 +211,7 @@ def receive_next_task(sock):
         log(f"ignored {msg_type.name}")
 
 def validate_packet(addr, worker_id, task_id, attempt,
-                    expected_task_id=None, expected_attempt=None):
+                    expected_task_id=None, expected_attempt=None):  # verify server IP/port & WORKER_ID
 
 
     expected_ip = socket.gethostbyname(SERVER[0])
@@ -237,7 +237,7 @@ def validate_packet(addr, worker_id, task_id, attempt,
     return True
 
 
-def wait_for_ack(sock, task_id, sent_attempt, timeout):
+def wait_for_ack(sock, task_id, sent_attempt, timeout):  # wait for explicit ACK_RESULT or implicit ACK (newer task / shutdown)
 
     deadline = time.monotonic() + timeout
     while True:
@@ -263,7 +263,7 @@ def wait_for_ack(sock, task_id, sent_attempt, timeout):
 
 
 
-def send_heartbeats(sock, stop):
+def send_heartbeats(sock, stop):  # background heartbeat thread (every 1s)
     packet = p.create_packet(p.MessageTypes.HEARTBEAT, 0, WORKER_ID, 0)
     while not stop.wait(HEARTBEAT_INTERVAL):
         try:
@@ -274,7 +274,7 @@ def send_heartbeats(sock, stop):
         log(f"SEND HEARTBEAT worker={WORKER_ID}")
 
 
-def main():
+def main():  # worker lifecycle: heartbeat thread, join, compute, ACK exponential backoff, idle_time metric
     global logfile
     idle_time_s = 0.0
     logfile = open(f"client_{WORKER_ID}.log", "w")
@@ -326,7 +326,7 @@ def main():
             timeout = ACK_TIMEOUT
 
             # If no ACK arrives in time the result is sent again, waiting twice as long each time.
-            for retry_no in range(1, MAX_ATTEMPTS + 1):
+            for retry_no in range(1, MAX_ATTEMPTS + 1):  # TASK_RESULT exponential backoff retry (0.2s -> 1.0s)
                 log(f"SEND TASK_RESULT task={task_id} attempt={attempt} retry={retry_no} result={result}")
                 send_message(sock, p.MessageTypes.TASK_RESULT, task_id,
                              attempt, result_payload)
